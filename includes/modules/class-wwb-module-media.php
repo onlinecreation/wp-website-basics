@@ -419,7 +419,7 @@ class WWB_Module_Media extends WWB_Module {
 			return $caps;
 		}
 
-		if ( $this->owns_attachment( $post, (int) $user_id ) ) {
+		if ( (int) $post->post_author === (int) $user_id ) {
 			return $caps;
 		}
 
