@@ -350,7 +350,7 @@ class WWB_Module_Media extends WWB_Module {
 
 		global $wpdb;
 
-		$cache_key = 'wwb_media_counts_' . $user_id . '_' . (int) $this->get_setting( 'include_attached', 1 );
+		$cache_key = 'wwb_media_counts_' . $user_id . '_' . (int) $this->get_setting( 'include_attached', 1 ) . '_' . wp_cache_get_last_changed( 'posts' );
 		$rows      = wp_cache_get( $cache_key, 'counts' );
 
 		if ( false === $rows ) {
