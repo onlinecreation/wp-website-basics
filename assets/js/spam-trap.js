@@ -10,6 +10,7 @@
 	var events = {};
 	var total = 0;
 	var lastMove = 0;
+	var lastSign = 0;
 
 	/**
 	 * Register an interaction.
@@ -18,8 +19,16 @@
 	 * @return {void}
 	 */
 	function record( type ) {
+		var now = Date.now();
+
 		events[ type ] = ( events[ type ] || 0 ) + 1;
 		total++;
+
+		// Ajax forms are read without a submit event, so the fields are kept fresh.
+		if ( now - lastSign > 500 ) {
+			lastSign = now;
+			sign();
+		}
 	}
 
 	/**
@@ -112,8 +121,7 @@
 	);
 
 	document.addEventListener( 'submit', sign, true );
+	document.addEventListener( 'wpcf7beforesubmit', sign );
 
-	// Contact Form 7 and other Ajax forms read the fields without a submit event.
-	window.setInterval( sign, 1000 );
 	sign();
 } )();

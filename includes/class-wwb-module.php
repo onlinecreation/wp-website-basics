@@ -199,6 +199,18 @@ abstract class WWB_Module {
 	}
 
 	/**
+	 * Remove the X-Pingback header advertising the XML-RPC endpoint.
+	 *
+	 * @param array $headers HTTP headers.
+	 * @return array
+	 */
+	public function remove_pingback_header( $headers ) {
+		unset( $headers['X-Pingback'] );
+
+		return $headers;
+	}
+
+	/**
 	 * Hooks registered on every request when the module is enabled.
 	 *
 	 * @return void

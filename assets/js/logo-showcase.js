@@ -32,7 +32,7 @@
 		columns = Math.max( 1, parseInt( options.slidesColumn, 10 ) || 1 );
 
 		config = {
-			slidesPerView: Math.min( columns, 2 ),
+			slidesPerView: 1,
 			spaceBetween: 20,
 			watchOverflow: true,
 			loop: slides > columns,

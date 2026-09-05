@@ -138,18 +138,6 @@ class WWB_Module_Comments extends WWB_Module {
 	}
 
 	/**
-	 * Remove the X-Pingback header.
-	 *
-	 * @param array $headers HTTP headers.
-	 * @return array
-	 */
-	public function remove_pingback_header( $headers ) {
-		unset( $headers['X-Pingback'] );
-
-		return $headers;
-	}
-
-	/**
 	 * Remove the Really Simple Discovery link, advertising the XML-RPC endpoint.
 	 *
 	 * @return void

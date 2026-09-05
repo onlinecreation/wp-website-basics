@@ -126,18 +126,6 @@ class WWB_Module_Api extends WWB_Module {
 	}
 
 	/**
-	 * Remove the X-Pingback header.
-	 *
-	 * @param array $headers HTTP headers.
-	 * @return array
-	 */
-	public function remove_pingback_header( $headers ) {
-		unset( $headers['X-Pingback'] );
-
-		return $headers;
-	}
-
-	/**
 	 * Namespaces that stay public.
 	 *
 	 * @return string[]
@@ -169,7 +157,13 @@ class WWB_Module_Api extends WWB_Module {
 		$route = ltrim( $route, '/' );
 
 		foreach ( $this->get_allowed_namespaces() as $namespace ) {
-			if ( 0 === strpos( $route, ltrim( $namespace, '/' ) ) ) {
+			$namespace = trim( $namespace, '/' );
+
+			if ( '' === $namespace ) {
+				continue;
+			}
+
+			if ( $route === $namespace || 0 === strpos( $route, $namespace . '/' ) ) {
 				return $result;
 			}
 		}
