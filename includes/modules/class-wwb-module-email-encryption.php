@@ -215,7 +215,7 @@ class WWB_Module_Email_Encryption extends WWB_Module {
 
 		// 1. Existing mailto links, replaced as a whole.
 		$chunk = preg_replace_callback(
-			'#<a\b[^>]*href=(["\'])\s*mailto:(' . self::EMAIL_PATTERN . ')[^"\']*\1[^>]*>(.*?)</a>#is',
+			'#(<a\b[^>]*?href=(["\'])\s*mailto:(' . self::EMAIL_PATTERN . ')([^"\']*)\2[^>]*>)(.*?)</a>#is',
 			array( $this, 'replace_mailto_link' ),
 			$chunk
 		);
@@ -245,18 +245,45 @@ class WWB_Module_Email_Encryption extends WWB_Module {
 	/**
 	 * Callback replacing a mailto link.
 	 *
+	 * The mailto query string (subject, body, …) and the original attributes
+	 * (class, rel, target, aria-*, …) travel with the placeholder so that the
+	 * restored link keeps them.
+	 *
 	 * @param array $matches Regex matches.
 	 * @return string
 	 */
 	protected function replace_mailto_link( $matches ) {
-		$email = $matches[2];
-		$label = wp_strip_all_tags( $matches[3] );
+		$email = $matches[3];
+		$suffix = html_entity_decode( $matches[4], ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+		$label = trim( $matches[5] );
 
-		if ( preg_match( '#^' . self::EMAIL_PATTERN . '$#', trim( $label ) ) ) {
+		if ( preg_match( '#^' . self::EMAIL_PATTERN . '$#', wp_strip_all_tags( $label ) ) ) {
 			$label = '';
 		}
 
-		return $this->render_placeholder( $email, $label );
+		return $this->render_placeholder(
+			$email,
+			$label,
+			array(
+				'href'       => $suffix,
+				'attributes' => self::link_attributes( $matches[1], $matches[2] ),
+			)
+		);
+	}
+
+	/**
+	 * Extract the attributes of a mailto opening tag, without its href.
+	 *
+	 * @param string $tag   Opening anchor tag.
+	 * @param string $quote Quote character wrapping the href value.
+	 * @return string
+	 */
+	protected static function link_attributes( $tag, $quote ) {
+		$tag = preg_replace( '#^<a\b#i', '', $tag, 1 );
+		$tag = preg_replace( '#\bhref=' . $quote . '.*?' . $quote . '#is', '', $tag, 1 );
+		$tag = rtrim( $tag, "> \t\r\n/" );
+
+		return trim( $tag );
 	}
 
 	/**
@@ -272,19 +299,22 @@ class WWB_Module_Email_Encryption extends WWB_Module {
 	/**
 	 * Build the markup replacing an email address.
 	 *
-	 * @param string $email Email address.
-	 * @param string $label Optional visible label.
+	 * @param string $email  Email address.
+	 * @param string $label  Optional visible label.
+	 * @param array  $extras Optional extra data ('href' suffix, 'attributes' string).
 	 * @return string
 	 */
-	public function render_placeholder( $email, $label = '' ) {
+	public function render_placeholder( $email, $label = '', $extras = array() ) {
 		$encoded     = self::encode( $email );
 		$placeholder = (string) $this->get_setting( 'placeholder' );
 		$visible     = '' === $placeholder ? $encoded : $placeholder;
 
 		$attributes = array(
-			'class'           => 'wwb-email',
-			'data-wwb-email'  => $encoded,
-			'data-wwb-label'  => '' === $label ? '' : self::encode( $label ),
+			'class'                => 'wwb-email',
+			'data-wwb-email'       => $encoded,
+			'data-wwb-label'       => '' === $label ? '' : self::encode( $label ),
+			'data-wwb-href'        => empty( $extras['href'] ) ? '' : self::encode( $extras['href'] ),
+			'data-wwb-attributes'  => empty( $extras['attributes'] ) ? '' : self::encode( $extras['attributes'] ),
 		);
 
 		$html = '<span';

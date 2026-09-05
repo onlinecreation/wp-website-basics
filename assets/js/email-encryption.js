@@ -82,7 +82,6 @@
 				resolve();
 			} catch ( error ) {
 				reject( error );
-			}
 			} finally {
 				document.body.removeChild( field );
 			}
@@ -125,6 +124,48 @@
 	}
 
 	/**
+	 * Decode a placeholder attribute and validate it against a pattern.
+	 *
+	 * @param {HTMLElement} element Placeholder element.
+	 * @param {string}      name    Attribute name.
+	 * @param {RegExp}      pattern Pattern the decoded value must match.
+	 * @return {string} Decoded value, or an empty string.
+	 */
+	function decodedAttribute( element, name, pattern ) {
+		var value = decode( element.getAttribute( name ) );
+
+		return pattern.test( value ) ? value : '';
+	}
+
+	/**
+	 * Re-apply the attributes of the original mailto link.
+	 *
+	 * @param {HTMLElement} link       Restored link.
+	 * @param {string}      attributes Attribute list copied from the original tag.
+	 * @return {void}
+	 */
+	function restoreAttributes( link, attributes ) {
+		var template = document.createElement( 'a' );
+
+		template.innerHTML = '<a ' + attributes + '></a>';
+
+		Array.prototype.forEach.call( template.firstChild.attributes, function ( attribute ) {
+			var name = attribute.name.toLowerCase();
+
+			if ( 'href' === name || 'src' === name || 0 === name.indexOf( 'on' ) ) {
+				return;
+			}
+
+			if ( 'style' === name ) {
+				link.style.cssText = attribute.value;
+				return;
+			}
+
+			link.setAttribute( attribute.name, attribute.value );
+		} );
+	}
+
+	/**
 	 * Reveal a single placeholder.
 	 *
 	 * @param {HTMLElement} element Placeholder element.
@@ -133,6 +174,8 @@
 	function reveal( element ) {
 		var email = decode( element.getAttribute( 'data-wwb-email' ) );
 		var label = decode( element.getAttribute( 'data-wwb-label' ) );
+		var suffix = decodedAttribute( element, 'data-wwb-href', /^[?#][^\s"'>]*$/ );
+		var attributes = decodedAttribute( element, 'data-wwb-attributes', /^[^<>]*$/ );
 		var link;
 
 		if ( ! EMAIL_RE.test( email ) ) {
@@ -140,9 +183,20 @@
 		}
 
 		link = document.createElement( 'a' );
-		link.className = ( 'wwb-email-link ' + ( settings.linkClass || '' ) ).trim();
-		link.setAttribute( 'href', 'mailto:' + email );
-		link.textContent = label || email;
+		link.setAttribute( 'href', 'mailto:' + email + suffix );
+
+		if ( attributes ) {
+			restoreAttributes( link, attributes );
+		}
+
+		link.className = ( link.getAttribute( 'class' ) ? link.getAttribute( 'class' ) + ' ' : '' ) + 'wwb-email-link';
+		link.className = ( link.className + ' ' + ( settings.linkClass || '' ) ).trim();
+
+		if ( label ) {
+			link.innerHTML = label;
+		} else {
+			link.textContent = email;
+		}
 
 		element.textContent = '';
 		element.appendChild( link );
