@@ -292,6 +292,8 @@ class WWB_Module_Logo_Showcase extends WWB_Module {
 			return;
 		}
 
+		update_option( self::USED_OPTION, '1' );
+
 		if ( ! isset( $_POST['wwb_logo_nonce'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['wwb_logo_nonce'] ) ), 'wwb_save_logo' ) ) {
 			return;
 		}
@@ -299,8 +301,6 @@ class WWB_Module_Logo_Showcase extends WWB_Module {
 		if ( ! current_user_can( 'edit_post', $post_id ) ) {
 			return;
 		}
-
-		update_option( self::USED_OPTION, '1' );
 
 		$url = isset( $_POST['wwb_logo_url'] ) ? esc_url_raw( wp_unslash( $_POST['wwb_logo_url'] ) ) : '';
 
