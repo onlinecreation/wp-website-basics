@@ -76,10 +76,13 @@
 			field.select();
 
 			try {
-				document.execCommand( 'copy' );
+				if ( ! document.execCommand( 'copy' ) ) {
+					throw new Error( 'Copy command failed.' );
+				}
 				resolve();
 			} catch ( error ) {
 				reject( error );
+			}
 			} finally {
 				document.body.removeChild( field );
 			}
