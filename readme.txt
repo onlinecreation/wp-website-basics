@@ -61,7 +61,7 @@ Gives every user a private media library: authors only browse, edit and delete t
 
 = Privacy =
 
-The plugin does not send any data to third-party services. The Swiper library is loaded from a CDN by default; the URL is a setting, so you can serve it from your own server.
+The plugin does not submit site content to third-party services. By default, visitors’ browsers fetch Swiper from a CDN, which discloses standard request metadata such as their IP address to that provider; configure local Swiper URLs to avoid this transfer.
 
 == Installation ==
 
