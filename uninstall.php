@@ -17,6 +17,8 @@ $wwb_options = array(
 	'wwb_spam_trap',
 	'wwb_opcache',
 	'wwb_smtp',
+	'wwb_logo_showcase_used',
+	'wwb_smtp_archive_used',
 );
 
 foreach ( $wwb_options as $wwb_option ) {

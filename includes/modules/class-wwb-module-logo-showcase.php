@@ -41,6 +41,13 @@ class WWB_Module_Logo_Showcase extends WWB_Module {
 	const META_URL = '_wwb_logo_url';
 
 	/**
+	 * Option flagging that logos have already been created.
+	 *
+	 * @var string
+	 */
+	const USED_OPTION = 'wwb_logo_showcase_used';
+
+	/**
 	 * Module title.
 	 *
 	 * @return string
@@ -152,12 +159,8 @@ class WWB_Module_Logo_Showcase extends WWB_Module {
 	 * @return void
 	 */
 	public function boot() {
-		add_action( 'add_meta_boxes', array( $this, 'add_meta_box' ) );
-		add_action( 'save_post_' . self::POST_TYPE, array( $this, 'save_meta' ), 10, 2 );
 		add_action( 'wp_enqueue_scripts', array( $this, 'register_assets' ) );
 		add_shortcode( 'logoshowcase', array( $this, 'render_shortcode' ) );
-		add_filter( 'manage_' . self::POST_TYPE . '_posts_columns', array( $this, 'admin_columns' ) );
-		add_action( 'manage_' . self::POST_TYPE . '_posts_custom_column', array( $this, 'admin_column_content' ), 10, 2 );
 	}
 
 	/**
@@ -167,7 +170,17 @@ class WWB_Module_Logo_Showcase extends WWB_Module {
 	 * @return void
 	 */
 	public function always_boot() {
+		// The post type stays registered once logos exist, so that disabling the
+		// module never makes the existing content unreachable.
+		if ( ! $this->is_enabled() && ! get_option( self::USED_OPTION ) ) {
+			return;
+		}
+
 		add_action( 'init', array( $this, 'register_post_type' ) );
+		add_action( 'add_meta_boxes', array( $this, 'add_meta_box' ) );
+		add_action( 'save_post_' . self::POST_TYPE, array( $this, 'save_meta' ), 10, 2 );
+		add_filter( 'manage_' . self::POST_TYPE . '_posts_columns', array( $this, 'admin_columns' ) );
+		add_action( 'manage_' . self::POST_TYPE . '_posts_custom_column', array( $this, 'admin_column_content' ), 10, 2 );
 	}
 
 	/**
@@ -286,6 +299,8 @@ class WWB_Module_Logo_Showcase extends WWB_Module {
 		if ( ! current_user_can( 'edit_post', $post_id ) ) {
 			return;
 		}
+
+		update_option( self::USED_OPTION, '1' );
 
 		$url = isset( $_POST['wwb_logo_url'] ) ? esc_url_raw( wp_unslash( $_POST['wwb_logo_url'] ) ) : '';
 

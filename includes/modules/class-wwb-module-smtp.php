@@ -34,6 +34,13 @@ class WWB_Module_Smtp extends WWB_Module {
 	const CRON_HOOK = 'wwb_cleanup_email_archive';
 
 	/**
+	 * Option flagging that emails have already been archived.
+	 *
+	 * @var string
+	 */
+	const USED_OPTION = 'wwb_smtp_archive_used';
+
+	/**
 	 * Id of the last archived email, used to flag a failure.
 	 *
 	 * @var int
@@ -183,6 +190,7 @@ class WWB_Module_Smtp extends WWB_Module {
 
 		if ( $this->get_setting( 'archive' ) ) {
 			add_filter( 'wp_mail', array( $this, 'archive_email' ), 99 );
+			add_action( 'wp_mail_succeeded', array( $this, 'archive_success' ) );
 			add_action( 'wp_mail_failed', array( $this, 'archive_failure' ) );
 			add_action( 'admin_init', array( $this, 'schedule_cleanup' ) );
 			add_action( self::CRON_HOOK, array( $this, 'cleanup_archive' ) );
@@ -193,15 +201,17 @@ class WWB_Module_Smtp extends WWB_Module {
 	}
 
 	/**
-	 * Keep the archive available even when the module is disabled, so that the
-	 * already archived emails stay reachable in the administration.
+	 * Keep the archive post type registered even when the module or the archive
+	 * option is disabled, so that the already archived emails stay reachable.
 	 *
 	 * @return void
 	 */
 	public function always_boot() {
-		if ( $this->get_setting( 'archive' ) ) {
-			add_action( 'init', array( $this, 'register_post_type' ) );
+		if ( ! $this->get_setting( 'archive' ) && ! get_option( self::USED_OPTION ) ) {
+			return;
 		}
+
+		add_action( 'init', array( $this, 'register_post_type' ) );
 	}
 
 	/**
@@ -332,15 +342,33 @@ class WWB_Module_Smtp extends WWB_Module {
 		if ( ! is_wp_error( $post_id ) ) {
 			$this->last_archive_id = (int) $post_id;
 
+			update_option( self::USED_OPTION, '1' );
+
 			update_post_meta( $post_id, '_wwb_email_to', sanitize_text_field( $to ) );
-			update_post_meta( $post_id, '_wwb_email_status', 'sent' );
+			update_post_meta( $post_id, '_wwb_email_status', 'pending' );
 		}
 
 		return $args;
 	}
 
 	/**
-	 * Flag the last archived email as failed.
+	 * Flag the archived email as sent.
+	 *
+	 * @param array $args wp_mail() arguments (unused).
+	 * @return void
+	 */
+	public function archive_success( $args = array() ) {
+		unset( $args );
+
+		if ( ! $this->last_archive_id ) {
+			return;
+		}
+
+		update_post_meta( $this->last_archive_id, '_wwb_email_status', 'sent' );
+	}
+
+	/**
+	 * Flag the archived email as failed.
 	 *
 	 * @param WP_Error $error Mail error.
 	 * @return void
