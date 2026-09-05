@@ -86,12 +86,12 @@ class WWB_Module_Email_Encryption extends WWB_Module {
 			'copy_label'   => array(
 				'label'   => __( 'Copy button label', 'wp-website-basics' ),
 				'type'    => 'text',
-				'default' => 'Copy',
+				'default' => __( 'Copy', 'wp-website-basics' ),
 			),
 			'copied_label' => array(
 				'label'   => __( 'Confirmation label', 'wp-website-basics' ),
 				'type'    => 'text',
-				'default' => 'Copied!',
+				'default' => __( 'Copied!', 'wp-website-basics' ),
 			),
 			'link_class'   => array(
 				'label'       => __( 'Link CSS classes', 'wp-website-basics' ),

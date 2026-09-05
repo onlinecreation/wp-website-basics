@@ -191,6 +191,14 @@ msgstr "Libellé de confirmation"
 msgid "Copy button label"
 msgstr "Libellé du bouton de copie"
 
+#: includes/modules/class-wwb-module-email-encryption.php:89
+msgid "Copy"
+msgstr "Copier"
+
+#: includes/modules/class-wwb-module-email-encryption.php:94
+msgid "Copied!"
+msgstr "Copié !"
+
 #: includes/modules/class-wwb-module-api.php:48
 msgid "Disable XML-RPC"
 msgstr "Désactiver XML-RPC"
