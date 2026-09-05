@@ -34,6 +34,13 @@ class WWB_Module_Smtp extends WWB_Module {
 	const CRON_HOOK = 'wwb_cleanup_email_archive';
 
 	/**
+	 * Maximum number of archived emails deleted per cleanup batch.
+	 *
+	 * @var int
+	 */
+	const CLEANUP_BATCH = 200;
+
+	/**
 	 * Option flagging that emails have already been archived.
 	 *
 	 * @var string
@@ -438,7 +445,10 @@ class WWB_Module_Smtp extends WWB_Module {
 	}
 
 	/**
-	 * Delete the archived emails older than the retention delay.
+	 * Delete the archived emails older than the retention delay, in bounded
+	 * batches: when a full batch has been processed, a single continuation
+	 * event is scheduled so a large backlog keeps shrinking instead of
+	 * falling further behind every day.
 	 *
 	 * @return void
 	 */
@@ -453,7 +463,7 @@ class WWB_Module_Smtp extends WWB_Module {
 			array(
 				'post_type'      => self::POST_TYPE,
 				'post_status'    => 'any',
-				'posts_per_page' => 200,
+				'posts_per_page' => self::CLEANUP_BATCH,
 				'fields'         => 'ids',
 				'no_found_rows'  => true,
 				'date_query'     => array(
@@ -464,6 +474,10 @@ class WWB_Module_Smtp extends WWB_Module {
 
 		foreach ( $posts as $post_id ) {
 			wp_delete_post( $post_id, true );
+		}
+
+		if ( count( $posts ) >= self::CLEANUP_BATCH ) {
+			wp_schedule_single_event( time() + MINUTE_IN_SECONDS, self::CRON_HOOK );
 		}
 	}
 
