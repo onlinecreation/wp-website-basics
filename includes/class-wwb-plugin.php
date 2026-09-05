@@ -70,6 +70,7 @@ class WWB_Plugin {
 			'WWB_Module_Spam_Trap',
 			'WWB_Module_Opcache',
 			'WWB_Module_Smtp',
+			'WWB_Module_Media',
 		);
 
 		/**

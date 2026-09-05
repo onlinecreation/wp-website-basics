@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       All-in-one basics showcase website
  * Plugin URI:        https://onlc.pro/wp-website-basics
- * Description:       Why should you install several plugins when you can install just one that do all you need? Captcha, email encryption, unsecure API and comments disabling, logo showcase, opcache clearing, smtp email sending.
+ * Description:       Why should you install several plugins when you can install just one that do all you need? Captcha, email encryption, unsecure API and comments disabling, logo showcase, opcache clearing, smtp email sending, per-user media separation.
  * Version:           1.0.0
  * Requires at least: 5.6
  * Requires PHP:      7.4
@@ -34,6 +34,7 @@ require_once WWB_PATH . 'includes/modules/class-wwb-module-logo-showcase.php';
 require_once WWB_PATH . 'includes/modules/class-wwb-module-spam-trap.php';
 require_once WWB_PATH . 'includes/modules/class-wwb-module-opcache.php';
 require_once WWB_PATH . 'includes/modules/class-wwb-module-smtp.php';
+require_once WWB_PATH . 'includes/modules/class-wwb-module-media.php';
 
 /**
  * Main plugin instance.

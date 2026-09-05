@@ -2,7 +2,7 @@
 
 > Why should you install several plugins when you can install just one that do all you need?
 
-WordPress plugin bundling the seven features every showcase website ends up needing: captcha-free spam trap, email encryption, unsecure API and comments disabling, logo showcase, OPcache clearing and SMTP email sending.
+WordPress plugin bundling the eight features every showcase website ends up needing: captcha-free spam trap, email encryption, unsecure API and comments disabling, logo showcase, OPcache clearing, SMTP email sending and per-user media separation.
 
 * **Slug:** `wp-website-basics`
 * **Author:** OnlineCreation (Raphaël Renaudon) – [onlc.pro](https://onlc.pro)
@@ -22,6 +22,7 @@ Every feature has its own settings panel in *Settings → Website Basics*, and *
 | **Spam trap** | Honeypot + nonce + behaviour JSON + signature checksum added to Contact Form 7 and the login forms, verified on submission. |
 | **OPcache** | A *Clear OPcache* button in the admin toolbar for administrators and editors, running `opcache_reset()`. |
 | **SMTP** | Replaces `mail()` by your SMTP server (host, port, authentication, security, user, encrypted password), with a test email tool and an optional email archive post type. |
+| **Media separation** | Every user only sees, edits and deletes the media he uploaded: list mode, grid mode, media modal and REST route filtered, counters fixed, capabilities mapped. |
 
 ## The `[logoshowcase]` shortcode
 
@@ -54,6 +55,22 @@ Omitted parameters fall back to the values configured in the settings panel.
 2. Each byte is written with two katakana characters taken from a 64 characters alphabet, where the index modulo 16 gives the value: four different characters can encode the same value, so the output is different on every page load.
 3. The result is printed inside a `<span class="wwb-email" data-wwb-email="…">` element.
 4. `assets/js/email-encryption.js` decodes it in the browser and builds the `mailto:` link and its copy button.
+
+## How the media separation works
+
+Once enabled, a restricted user only reaches his own attachments through:
+
+* `pre_get_posts` – the media library in list mode and the other admin attachment queries;
+* `ajax_query_attachments_args` – the grid mode and the media modal of the classic editor;
+* `rest_attachment_query` – `/wp-json/wp/v2/media`, used by the block editor;
+* `wp_count_attachments` – the *All / Images / Audio…* counters of the media screen;
+* `map_meta_cap` – `edit_post`, `delete_post` and the post meta capabilities of an attachment, so that guessing an identifier is not enough to touch somebody else's file.
+
+Filtering the lists alone would only be cosmetic: the capability mapping is what actually protects the files, and it is why it should stay enabled.
+
+Administrators are always exempt. A setting chooses the capability granting the full library (administrators only, editors and administrators, …) and an extra list of role slugs can be exempted. When *Include media attached to my content* is on, a media uploaded by somebody else but attached to a post the user owns stays visible, so that existing content keeps working. Attachment pages can optionally return a 404 to anybody but the owner and the exempt users.
+
+Two filters are available for the edge cases: `wwb_media_user_is_exempt` and the generic `wwb_module_enabled`.
 
 ## How the spam trap works
 

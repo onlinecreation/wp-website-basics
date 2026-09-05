@@ -1,8 +1,8 @@
-=== All-in-one basics showcase website - captcha, email encryption, unsecure API and comments disabling, logo showcase, opcache clearing, smtp email sending ===
+=== All-in-one basics showcase website - captcha, email encryption, unsecure API and comments disabling, logo showcase, opcache clearing, smtp email sending, media separation ===
 Contributors: onlinecreation
 Author: OnlineCreation (Raphaël Renaudon)
 Author URI: https://onlc.pro
-Tags: comments, security, email, logo showcase, smtp
+Tags: comments, security, email, logo showcase, smtp, media library
 Requires at least: 5.6
 Tested up to: 6.8
 Requires PHP: 7.4
@@ -14,7 +14,7 @@ Why should you install several plugins when you can install just one that do all
 
 == Description ==
 
-Most showcase websites need the same handful of things: no comments, no open API, protected email addresses, a logo carousel, a working contact form that robots cannot flood, a way to clear the PHP OPcache and a reliable SMTP configuration. Instead of installing (and updating, and trusting) seven plugins, **All-in-one basics showcase website** brings those seven features together, each of them with its own settings panel, and **each of them disabled by default**: you only turn on what you really need.
+Most showcase websites need the same handful of things: no comments, no open API, protected email addresses, a logo carousel, a working contact form that robots cannot flood, a way to clear the PHP OPcache, a reliable SMTP configuration and, as soon as several people write on the site, a media library where everybody only sees his own files. Instead of installing (and updating, and trusting) eight plugins, **All-in-one basics showcase website** brings those eight features together, each of them with its own settings panel, and **each of them disabled by default**: you only turn on what you really need.
 
 = Features =
 
@@ -56,6 +56,9 @@ Adds a *Clear OPcache* button in the admin toolbar for administrators (and edito
 **7. SMTP replacement**
 Replaces the PHP `mail()` function by your own SMTP server: host, port, authentication mode, security, username and password (stored encrypted with your WordPress salts, or defined with the `WWB_SMTP_PASSWORD` constant). A test email tool is included, and every sent message can be archived as a private **Emails** post type, with a configurable retention.
 
+**8. Media separation**
+Gives every user a private media library: authors only browse, edit and delete the files they uploaded themselves. The list mode, the grid mode, the media modal of the editor and the `/wp/v2/media` REST route are filtered, the counters of the media screen are recalculated, and the capabilities are mapped so that a media belonging to somebody else cannot be edited or deleted even when its identifier is guessed. Administrators are always exempt, and you can exempt editors or any list of roles. Media attached to a post the user owns can stay visible so that existing content keeps working, and attachment pages can return a 404 to anybody but their owner.
+
 = Privacy =
 
 The plugin does not send any data to third-party services. The Swiper library is loaded from a CDN by default; the URL is a setting, so you can serve it from your own server.
@@ -76,6 +79,10 @@ No. Every feature is disabled by default, you choose the ones you want in *Setti
 
 No, and that is the point: without JavaScript the address stays a katakana string. You can display a custom placeholder instead of the katakana characters.
 
+= Does the media separation hide the files from the front-end? =
+
+No. It separates the *library*: what a user can browse, edit and delete in the administration and through the REST API. Files stay readable through their direct URL, as with any WordPress installation. Only attachment pages can optionally be turned into a 404.
+
 = Does the spam trap work with a full page cache? =
 
 Yes, but the nonce check must be disabled if your pages are cached for more than 24 hours, because the nonce would be expired. All the other checks (honeypot, behaviour, filling time, signature) keep working.
@@ -93,4 +100,4 @@ Contact Form 7 forms, the login form, and optionally the registration and lost p
 == Changelog ==
 
 = 1.0.0 =
-* Initial release: comments disabling, unsecure API disabling, email encryption, logo showcase, spam trap, OPcache clearing and SMTP sending.
+* Initial release: comments disabling, unsecure API disabling, email encryption, logo showcase, spam trap, OPcache clearing, SMTP sending and media separation.
