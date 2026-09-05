@@ -41,11 +41,12 @@ class WWB_Module_Smtp extends WWB_Module {
 	const USED_OPTION = 'wwb_smtp_archive_used';
 
 	/**
-	 * Id of the last archived email, used to flag a failure.
+	 * Stack of archived email ids, one per wp_mail() call, so that nested
+	 * sends correlate the status callbacks with their own archive record.
 	 *
-	 * @var int
+	 * @var int[]
 	 */
-	protected $last_archive_id = 0;
+	protected $archive_ids = array();
 
 	/**
 	 * Module title.
@@ -379,7 +380,7 @@ class WWB_Module_Smtp extends WWB_Module {
 		);
 
 		if ( ! is_wp_error( $post_id ) ) {
-			$this->last_archive_id = (int) $post_id;
+			$this->archive_ids[] = (int) $post_id;
 
 			update_option( self::USED_OPTION, '1' );
 
@@ -399,11 +400,13 @@ class WWB_Module_Smtp extends WWB_Module {
 	public function archive_success( $args = array() ) {
 		unset( $args );
 
-		if ( ! $this->last_archive_id ) {
+		$archive_id = array_pop( $this->archive_ids );
+
+		if ( ! $archive_id ) {
 			return;
 		}
 
-		update_post_meta( $this->last_archive_id, '_wwb_email_status', 'sent' );
+		update_post_meta( $archive_id, '_wwb_email_status', 'sent' );
 	}
 
 	/**
@@ -413,12 +416,14 @@ class WWB_Module_Smtp extends WWB_Module {
 	 * @return void
 	 */
 	public function archive_failure( $error ) {
-		if ( ! $this->last_archive_id ) {
+		$archive_id = array_pop( $this->archive_ids );
+
+		if ( ! $archive_id ) {
 			return;
 		}
 
-		update_post_meta( $this->last_archive_id, '_wwb_email_status', 'failed' );
-		update_post_meta( $this->last_archive_id, '_wwb_email_error', sanitize_text_field( $error->get_error_message() ) );
+		update_post_meta( $archive_id, '_wwb_email_status', 'failed' );
+		update_post_meta( $archive_id, '_wwb_email_error', sanitize_text_field( $error->get_error_message() ) );
 	}
 
 	/**
