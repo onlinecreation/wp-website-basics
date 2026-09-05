@@ -351,13 +351,23 @@ class WWB_Module_Media extends WWB_Module {
 		global $wpdb;
 
 		$cache_key = 'wwb_media_counts_' . $user_id . '_' . (int) $this->get_setting( 'include_attached', 1 ) . '_' . wp_cache_get_last_changed( 'posts' );
-		$rows      = wp_cache_get( $cache_key, 'counts' );
+		$cached    = wp_cache_get( $cache_key, 'counts' );
 
-		if ( false === $rows ) {
+		if ( is_array( $cached ) && isset( $cached['rows'], $cached['trash'] ) ) {
+			$rows  = $cached['rows'];
+			$trash = (int) $cached['trash'];
+		} else {
 			if ( $this->get_setting( 'include_attached', 1 ) ) {
 				$rows = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Cached right below, no core API can count attachments per user.
 					$wpdb->prepare(
 						"SELECT post_mime_type, COUNT( * ) AS num_posts FROM {$wpdb->posts} WHERE post_type = 'attachment' AND post_status != 'trash' AND ( post_author = %d OR post_parent IN ( SELECT wwb_parent.ID FROM {$wpdb->posts} AS wwb_parent WHERE wwb_parent.post_author = %d ) ) GROUP BY post_mime_type",
+						$user_id,
+						$user_id
+					)
+				);
+				$trash = (int) $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Cached right below, no core API can count attachments per user.
+					$wpdb->prepare(
+						"SELECT COUNT( * ) FROM {$wpdb->posts} WHERE post_type = 'attachment' AND post_status = 'trash' AND ( post_author = %d OR post_parent IN ( SELECT wwb_parent.ID FROM {$wpdb->posts} AS wwb_parent WHERE wwb_parent.post_author = %d ) )",
 						$user_id,
 						$user_id
 					)
@@ -369,11 +379,24 @@ class WWB_Module_Media extends WWB_Module {
 						$user_id
 					)
 				);
+				$trash = (int) $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Cached right below, no core API can count attachments per user.
+					$wpdb->prepare(
+						"SELECT COUNT( * ) FROM {$wpdb->posts} WHERE post_type = 'attachment' AND post_status = 'trash' AND post_author = %d",
+						$user_id
+					)
+				);
 			}
 
 			$rows = is_array( $rows ) ? $rows : array();
 
-			wp_cache_set( $cache_key, $rows, 'counts' );
+			wp_cache_set(
+				$cache_key,
+				array(
+					'rows'  => $rows,
+					'trash' => $trash,
+				),
+				'counts'
+			);
 		}
 
 		$totals = array();
@@ -392,7 +415,7 @@ class WWB_Module_Media extends WWB_Module {
 			$output->$mime_type = $count;
 		}
 
-		$output->trash = 0;
+		$output->trash = $trash;
 
 		return $output;
 	}
