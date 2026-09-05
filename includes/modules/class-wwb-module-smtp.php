@@ -228,6 +228,30 @@ class WWB_Module_Smtp extends WWB_Module {
 	}
 
 	/**
+	 * Reject plaintext SMTP passwords when OpenSSL is unavailable.
+	 *
+	 * @param array $input Raw values.
+	 * @return array
+	 */
+	public function sanitize( $input ) {
+		$input = is_array( $input ) ? $input : array();
+
+		if ( ! empty( $input['password'] ) && ! function_exists( 'openssl_encrypt' ) ) {
+			add_settings_error(
+				'wwb_group_smtp',
+				'wwb_smtp_password_no_openssl',
+				__( 'OpenSSL is not available on this server. Define the SMTP password with the WWB_SMTP_PASSWORD constant in wp-config.php instead.', 'wp-website-basics' ),
+				'error'
+			);
+
+			$current = $this->get_settings();
+			$input['password'] = isset( $current['password'] ) ? $current['password'] : '';
+		}
+
+		return parent::sanitize( $input );
+	}
+
+	/**
 	 * Configure PHPMailer to use the SMTP server.
 	 *
 	 * @param PHPMailer\PHPMailer\PHPMailer $phpmailer Mailer instance.

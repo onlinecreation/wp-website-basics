@@ -30,8 +30,12 @@ class WWB_Crypto {
 	 * @return string Encrypted value, or the plain value when OpenSSL is unavailable.
 	 */
 	public static function encrypt( $value ) {
-		if ( '' === $value || ! function_exists( 'openssl_encrypt' ) ) {
+		if ( '' === $value ) {
 			return $value;
+		}
+
+		if ( ! function_exists( 'openssl_encrypt' ) ) {
+			return '';
 		}
 
 		$iv        = random_bytes( 16 );

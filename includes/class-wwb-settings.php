@@ -134,6 +134,8 @@ class WWB_Settings {
 				<p class="description wwb-module-description"><?php echo wp_kses_post( $current->get_description() ); ?></p>
 			<?php endif; ?>
 
+			<?php settings_errors( 'wwb_group_' . $current->get_id() ); ?>
+
 			<form action="options.php" method="post">
 				<?php settings_fields( 'wwb_group_' . $current->get_id() ); ?>
 				<table class="form-table" role="presentation">
