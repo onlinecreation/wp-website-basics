@@ -655,6 +655,10 @@ msgstr ""
 msgid "Yes"
 msgstr ""
 
+#: includes/modules/class-wwb-module-spam-trap.php:94
+msgid "Your submission looks automated. Please try again."
+msgstr ""
+
 #: includes/modules/class-wwb-module-opcache.php:123
 msgid "You are not allowed to clear the OPcache."
 msgstr ""

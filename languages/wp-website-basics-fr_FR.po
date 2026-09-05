@@ -659,6 +659,10 @@ msgstr "Écrit la conversation SMTP dans le journal de débogage de WordPress, u
 msgid "Yes"
 msgstr "Oui"
 
+#: includes/modules/class-wwb-module-spam-trap.php:94
+msgid "Your submission looks automated. Please try again."
+msgstr "Votre envoi semble automatisé. Veuillez réessayer."
+
 #: includes/modules/class-wwb-module-opcache.php:123
 msgid "You are not allowed to clear the OPcache."
 msgstr "Vous n’avez pas l’autorisation de vider l’OPcache."

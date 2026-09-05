@@ -91,7 +91,7 @@ class WWB_Module_Spam_Trap extends WWB_Module {
 			'error_message'    => array(
 				'label'   => __( 'Error message', 'wp-website-basics' ),
 				'type'    => 'text',
-				'default' => 'Your submission looks automated. Please try again.',
+				'default' => __( 'Your submission looks automated. Please try again.', 'wp-website-basics' ),
 			),
 		);
 	}
