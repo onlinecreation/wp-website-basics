@@ -461,7 +461,7 @@ class WWB_Module_Logo_Showcase extends WWB_Module {
 			$image_size,
 			array(
 				'class'   => 'wwb-logoshowcase__image',
-				'alt'     => esc_attr( $title ),
+				'alt'     => $title,
 				'loading' => 'lazy',
 			)
 		);
