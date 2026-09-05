@@ -212,7 +212,7 @@ class WWB_Module_Spam_Trap extends WWB_Module {
 	public function check_login( $user, $username, $password ) {
 		unset( $password );
 
-		if ( is_wp_error( $user ) || '' === $username || ! $this->is_form_post() ) {
+		if ( '' === $username || ! $this->is_form_post() ) {
 			return $user;
 		}
 
