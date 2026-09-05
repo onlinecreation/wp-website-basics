@@ -98,7 +98,7 @@ assets/                        Front end scripts and styles
 languages/                     Translations (English source, French)
 ```
 
-Requires WordPress 5.6+ and PHP 7.4+.
+Requires WordPress 5.9+ and PHP 7.4+.
 
 ## License
 

@@ -3,7 +3,7 @@ Contributors: onlinecreation
 Author: OnlineCreation (Raphaël Renaudon)
 Author URI: https://onlc.pro
 Tags: comments, security, email, logo showcase, smtp, media library
-Requires at least: 5.6
+Requires at least: 5.9
 Tested up to: 6.8
 Requires PHP: 7.4
 Stable tag: 1.0.0
