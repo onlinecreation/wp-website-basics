@@ -216,7 +216,14 @@ class WWB_Module_Api extends WWB_Module {
 			status_header( 404 );
 			nocache_headers();
 
-			include get_query_template( '404' );
+			$template = get_query_template( '404' );
+
+			if ( $template && file_exists( $template ) ) {
+				include $template;
+			} else {
+				wp_die( esc_html__( 'Not found.', 'wp-website-basics' ), '', array( 'response' => 404 ) );
+			}
+
 			exit;
 		}
 	}

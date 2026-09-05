@@ -58,9 +58,10 @@ class WWB_Module_Opcache extends WWB_Module {
 				'description' => __( 'Administrators always see the button. Uncheck to hide it from editors.', 'wp-website-basics' ),
 			),
 			'flush_object_cache' => array(
-				'label'   => __( 'Also flush the WordPress object cache', 'wp-website-basics' ),
-				'type'    => 'checkbox',
-				'default' => 0,
+				'label'       => __( 'Also flush the WordPress object cache', 'wp-website-basics' ),
+				'type'        => 'checkbox',
+				'default'     => 0,
+				'description' => __( 'Only administrators flush the object cache, editors always stay limited to the OPcache.', 'wp-website-basics' ),
 			),
 		);
 	}
@@ -130,7 +131,7 @@ class WWB_Module_Opcache extends WWB_Module {
 			$status = opcache_reset() ? 'success' : 'failed';
 		}
 
-		if ( $this->get_setting( 'flush_object_cache' ) ) {
+		if ( $this->get_setting( 'flush_object_cache' ) && current_user_can( 'manage_options' ) ) {
 			wp_cache_flush();
 		}
 

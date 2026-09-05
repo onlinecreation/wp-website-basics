@@ -34,6 +34,13 @@ class WWB_Module_Smtp extends WWB_Module {
 	const CRON_HOOK = 'wwb_cleanup_email_archive';
 
 	/**
+	 * Id of the last archived email, used to flag a failure.
+	 *
+	 * @var int
+	 */
+	protected $last_archive_id = 0;
+
+	/**
 	 * Module title.
 	 *
 	 * @return string
@@ -100,7 +107,7 @@ class WWB_Module_Smtp extends WWB_Module {
 				'label'       => __( 'Password', 'wp-website-basics' ),
 				'type'        => 'password',
 				'default'     => '',
-				'description' => __( 'Stored encrypted with your WordPress salts. Leave empty to keep the current password. It can also be defined with the WWB_SMTP_PASSWORD constant in wp-config.php.', 'wp-website-basics' ),
+				'description' => $this->get_password_description(),
 			),
 			'from_email'    => array(
 				'label'   => __( 'From address', 'wp-website-basics' ),
@@ -147,6 +154,21 @@ class WWB_Module_Smtp extends WWB_Module {
 	}
 
 	/**
+	 * Description of the password field, warning when OpenSSL is missing.
+	 *
+	 * @return string
+	 */
+	protected function get_password_description() {
+		$description = __( 'Stored encrypted with your WordPress salts. Leave empty to keep the current password. It can also be defined with the WWB_SMTP_PASSWORD constant in wp-config.php.', 'wp-website-basics' );
+
+		if ( ! function_exists( 'openssl_encrypt' ) ) {
+			$description = __( 'OpenSSL is not available on this server, the password would be stored in clear text in the database: define it with the WWB_SMTP_PASSWORD constant in wp-config.php instead.', 'wp-website-basics' );
+		}
+
+		return $description;
+	}
+
+	/**
 	 * Register hooks.
 	 *
 	 * @return void
@@ -160,7 +182,6 @@ class WWB_Module_Smtp extends WWB_Module {
 		}
 
 		if ( $this->get_setting( 'archive' ) ) {
-			add_action( 'init', array( $this, 'register_post_type' ) );
 			add_filter( 'wp_mail', array( $this, 'archive_email' ), 99 );
 			add_action( 'wp_mail_failed', array( $this, 'archive_failure' ) );
 			add_action( 'admin_init', array( $this, 'schedule_cleanup' ) );
@@ -169,6 +190,18 @@ class WWB_Module_Smtp extends WWB_Module {
 
 		add_action( 'wwb_after_settings_form_smtp', array( $this, 'render_test_tool' ) );
 		add_action( 'admin_post_wwb_send_test_email', array( $this, 'send_test_email' ) );
+	}
+
+	/**
+	 * Keep the archive available even when the module is disabled, so that the
+	 * already archived emails stay reachable in the administration.
+	 *
+	 * @return void
+	 */
+	public function always_boot() {
+		if ( $this->get_setting( 'archive' ) ) {
+			add_action( 'init', array( $this, 'register_post_type' ) );
+		}
 	}
 
 	/**
@@ -297,6 +330,8 @@ class WWB_Module_Smtp extends WWB_Module {
 		);
 
 		if ( ! is_wp_error( $post_id ) ) {
+			$this->last_archive_id = (int) $post_id;
+
 			update_post_meta( $post_id, '_wwb_email_to', sanitize_text_field( $to ) );
 			update_post_meta( $post_id, '_wwb_email_status', 'sent' );
 		}
@@ -311,24 +346,12 @@ class WWB_Module_Smtp extends WWB_Module {
 	 * @return void
 	 */
 	public function archive_failure( $error ) {
-		$posts = get_posts(
-			array(
-				'post_type'      => self::POST_TYPE,
-				'post_status'    => 'private',
-				'posts_per_page' => 1,
-				'orderby'        => 'ID',
-				'order'          => 'DESC',
-				'fields'         => 'ids',
-				'no_found_rows'  => true,
-			)
-		);
-
-		if ( empty( $posts ) ) {
+		if ( ! $this->last_archive_id ) {
 			return;
 		}
 
-		update_post_meta( $posts[0], '_wwb_email_status', 'failed' );
-		update_post_meta( $posts[0], '_wwb_email_error', sanitize_text_field( $error->get_error_message() ) );
+		update_post_meta( $this->last_archive_id, '_wwb_email_status', 'failed' );
+		update_post_meta( $this->last_archive_id, '_wwb_email_error', sanitize_text_field( $error->get_error_message() ) );
 	}
 
 	/**

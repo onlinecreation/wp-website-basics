@@ -102,7 +102,7 @@ class WWB_Module_Spam_Trap extends WWB_Module {
 	 * @return void
 	 */
 	public function boot() {
-		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_assets' ) );
+		add_action( 'wp_enqueue_scripts', array( $this, 'register_assets' ) );
 		add_action( 'login_enqueue_scripts', array( $this, 'enqueue_assets' ) );
 
 		if ( $this->get_setting( 'protect_cf7' ) ) {
@@ -124,12 +124,26 @@ class WWB_Module_Spam_Trap extends WWB_Module {
 	}
 
 	/**
+	 * Register the behaviour recorder, enqueued only where a protected form is
+	 * printed.
+	 *
+	 * @return void
+	 */
+	public function register_assets() {
+		wp_register_script( 'wwb-spam-trap', WWB_URL . 'assets/js/spam-trap.js', array(), WWB_VERSION, true );
+	}
+
+	/**
 	 * Enqueue the behaviour recorder.
 	 *
 	 * @return void
 	 */
 	public function enqueue_assets() {
-		wp_enqueue_script( 'wwb-spam-trap', WWB_URL . 'assets/js/spam-trap.js', array(), WWB_VERSION, true );
+		if ( ! wp_script_is( 'wwb-spam-trap', 'registered' ) ) {
+			$this->register_assets();
+		}
+
+		wp_enqueue_script( 'wwb-spam-trap' );
 	}
 
 	/**
@@ -138,6 +152,8 @@ class WWB_Module_Spam_Trap extends WWB_Module {
 	 * @return string
 	 */
 	public function get_fields_markup() {
+		$this->enqueue_assets();
+
 		$html  = '<div class="wwb-trap" aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden">';
 		$html .= '<label>' . esc_html__( 'Leave this field empty', 'wp-website-basics' );
 		$html .= '<input type="text" name="wwb_hp" value="" tabindex="-1" autocomplete="off" /></label>';

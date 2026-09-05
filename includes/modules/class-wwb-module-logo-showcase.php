@@ -152,13 +152,22 @@ class WWB_Module_Logo_Showcase extends WWB_Module {
 	 * @return void
 	 */
 	public function boot() {
-		add_action( 'init', array( $this, 'register_post_type' ) );
 		add_action( 'add_meta_boxes', array( $this, 'add_meta_box' ) );
 		add_action( 'save_post_' . self::POST_TYPE, array( $this, 'save_meta' ), 10, 2 );
 		add_action( 'wp_enqueue_scripts', array( $this, 'register_assets' ) );
 		add_shortcode( 'logoshowcase', array( $this, 'render_shortcode' ) );
 		add_filter( 'manage_' . self::POST_TYPE . '_posts_columns', array( $this, 'admin_columns' ) );
 		add_action( 'manage_' . self::POST_TYPE . '_posts_custom_column', array( $this, 'admin_column_content' ), 10, 2 );
+	}
+
+	/**
+	 * Keep the Logos post type available even when the module is disabled, so
+	 * that the already published logos stay reachable in the administration.
+	 *
+	 * @return void
+	 */
+	public function always_boot() {
+		add_action( 'init', array( $this, 'register_post_type' ) );
 	}
 
 	/**
@@ -392,10 +401,10 @@ class WWB_Module_Logo_Showcase extends WWB_Module {
 		$max_height  = max( 1, (int) $atts['max_height'] );
 		$classes     = 'wwb-logoshowcase';
 		$classes    .= $this->to_bool( $atts['hide_border'] ) ? ' wwb-logoshowcase--borderless' : ' wwb-logoshowcase--bordered';
-		$extra_class = sanitize_html_class( $atts['class'] );
+		$extra_classes = array_filter( array_map( 'sanitize_html_class', preg_split( '#\s+#', trim( (string) $atts['class'] ) ) ) );
 
-		if ( $extra_class ) {
-			$classes .= ' ' . $extra_class;
+		if ( $extra_classes ) {
+			$classes .= ' ' . implode( ' ', $extra_classes );
 		}
 
 		ob_start();
@@ -486,11 +495,14 @@ class WWB_Module_Logo_Showcase extends WWB_Module {
 		}
 
 		if ( '' !== $atts['group'] ) {
+			$terms   = array_filter( array_map( 'trim', explode( ',', $atts['group'] ) ) );
+			$numeric = $terms === array_filter( $terms, 'is_numeric' );
+
 			$args['tax_query'] = array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
 				array(
 					'taxonomy' => self::TAXONOMY,
-					'field'    => is_numeric( $atts['group'] ) ? 'term_id' : 'slug',
-					'terms'    => array_map( 'trim', explode( ',', $atts['group'] ) ),
+					'field'    => $numeric ? 'term_id' : 'slug',
+					'terms'    => $numeric ? array_map( 'intval', $terms ) : $terms,
 				),
 			);
 		}

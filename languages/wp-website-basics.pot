@@ -4,18 +4,18 @@ msgid ""
 msgstr ""
 "Project-Id-Version: All-in-one basics showcase website 1.0.0\n"
 "Report-Msgid-Bugs-To: https://onlc.pro\n"
-"POT-Creation-Date: 2026-09-05 21:01+0000\n"
+"POT-Creation-Date: 2026-09-05 21:05+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Domain: wp-website-basics\n"
 
-#: includes/modules/class-wwb-module-smtp.php:293
+#: includes/modules/class-wwb-module-smtp.php:326
 msgid "(no subject)"
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:133
+#: includes/modules/class-wwb-module-smtp.php:140
 msgid "0 keeps the archive forever."
 msgstr ""
 
@@ -23,7 +23,7 @@ msgstr ""
 msgid "A form submitted faster than this is considered as spam."
 msgstr ""
 
-#: includes/class-wwb-settings.php:141
+#: includes/class-wwb-settings.php:145
 msgid "Active"
 msgstr ""
 
@@ -31,11 +31,11 @@ msgstr ""
 msgid "Add a copy button"
 msgstr ""
 
-#: includes/modules/class-wwb-module-logo-showcase.php:201
+#: includes/modules/class-wwb-module-logo-showcase.php:210
 msgid "Add a group"
 msgstr ""
 
-#: includes/modules/class-wwb-module-logo-showcase.php:176
+#: includes/modules/class-wwb-module-logo-showcase.php:185
 msgid "Add a logo"
 msgstr ""
 
@@ -55,7 +55,7 @@ msgstr ""
 msgid "Administrators always see the button. Uncheck to hide it from editors."
 msgstr ""
 
-#: includes/class-wwb-settings.php:115
+#: includes/class-wwb-settings.php:119
 msgid "All-in-one basics showcase website"
 msgstr ""
 
@@ -79,15 +79,15 @@ msgstr ""
 msgid "Any registered WordPress image size: thumbnail, medium, large, full…"
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:128
+#: includes/modules/class-wwb-module-smtp.php:135
 msgid "Archive retention (days)"
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:136
+#: includes/modules/class-wwb-module-smtp.php:143
 msgid "Archive the message body"
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:122
+#: includes/modules/class-wwb-module-smtp.php:129
 msgid "Archive the sent emails"
 msgstr ""
 
@@ -95,7 +95,7 @@ msgstr ""
 msgid "Arrows"
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:84
+#: includes/modules/class-wwb-module-smtp.php:91
 msgid "Authentication"
 msgstr ""
 
@@ -127,7 +127,7 @@ msgstr ""
 msgid "Clean the administration"
 msgstr ""
 
-#: includes/modules/class-wwb-module-opcache.php:108
+#: includes/modules/class-wwb-module-opcache.php:109
 msgid "Clear OPcache"
 msgstr ""
 
@@ -183,11 +183,11 @@ msgstr ""
 msgid "Dots"
 msgstr ""
 
-#: includes/modules/class-wwb-module-logo-showcase.php:177
+#: includes/modules/class-wwb-module-logo-showcase.php:186
 msgid "Edit logo"
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:259
+#: includes/modules/class-wwb-module-smtp.php:292
 msgid "Email"
 msgstr ""
 
@@ -195,11 +195,11 @@ msgstr ""
 msgid "Email encryption"
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:258 includes/modules/class-wwb-module-smtp.php:260
+#: includes/modules/class-wwb-module-smtp.php:291 includes/modules/class-wwb-module-smtp.php:293
 msgid "Emails"
 msgstr ""
 
-#: includes/class-wwb-settings.php:137
+#: includes/class-wwb-settings.php:141
 msgid "Enable this feature"
 msgstr ""
 
@@ -211,7 +211,7 @@ msgstr ""
 msgid "Every email address found in the page is reversed and replaced by random katakana characters before the page is sent. Visitors get the address back through JavaScript, with a mailto link and a one click copy button, while harvesting robots only read Japanese noise."
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:125
+#: includes/modules/class-wwb-module-smtp.php:132
 msgid "Every message is stored as a private \"Emails\" post, together with its sending status."
 msgstr ""
 
@@ -219,23 +219,23 @@ msgstr ""
 msgid "Extra classes added to the restored mailto links."
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:116
+#: includes/modules/class-wwb-module-smtp.php:123
 msgid "Force the from address"
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:106
+#: includes/modules/class-wwb-module-smtp.php:113
 msgid "From address"
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:111
+#: includes/modules/class-wwb-module-smtp.php:118
 msgid "From name"
 msgstr ""
 
-#: includes/modules/class-wwb-module-logo-showcase.php:200
+#: includes/modules/class-wwb-module-logo-showcase.php:209
 msgid "Group"
 msgstr ""
 
-#: includes/modules/class-wwb-module-logo-showcase.php:199 includes/modules/class-wwb-module-logo-showcase.php:202
+#: includes/modules/class-wwb-module-logo-showcase.php:208 includes/modules/class-wwb-module-logo-showcase.php:211
 msgid "Groups"
 msgstr ""
 
@@ -247,7 +247,7 @@ msgstr ""
 msgid "Hide the border"
 msgstr ""
 
-#: includes/modules/class-wwb-module-logo-showcase.php:303
+#: includes/modules/class-wwb-module-logo-showcase.php:312
 msgid "Image"
 msgstr ""
 
@@ -255,11 +255,11 @@ msgstr ""
 msgid "Image size"
 msgstr ""
 
-#: includes/modules/class-wwb-module-spam-trap.php:142
+#: includes/modules/class-wwb-module-spam-trap.php:158
 msgid "Leave this field empty"
 msgstr ""
 
-#: includes/modules/class-wwb-module-logo-showcase.php:304
+#: includes/modules/class-wwb-module-logo-showcase.php:313
 msgid "Link"
 msgstr ""
 
@@ -271,15 +271,15 @@ msgstr ""
 msgid "Link target"
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:141
+#: includes/modules/class-wwb-module-smtp.php:148
 msgid "Log the SMTP dialog"
 msgstr ""
 
-#: includes/modules/class-wwb-module-logo-showcase.php:175
+#: includes/modules/class-wwb-module-logo-showcase.php:184
 msgid "Logo"
 msgstr ""
 
-#: includes/modules/class-wwb-module-logo-showcase.php:235
+#: includes/modules/class-wwb-module-logo-showcase.php:244
 msgid "Logo link"
 msgstr ""
 
@@ -287,7 +287,7 @@ msgstr ""
 msgid "Logo showcase"
 msgstr ""
 
-#: includes/modules/class-wwb-module-logo-showcase.php:174 includes/modules/class-wwb-module-logo-showcase.php:182
+#: includes/modules/class-wwb-module-logo-showcase.php:183 includes/modules/class-wwb-module-logo-showcase.php:191
 msgid "Logos"
 msgstr ""
 
@@ -307,24 +307,28 @@ msgstr ""
 msgid "Minimum number of interactions"
 msgstr ""
 
-#: includes/modules/class-wwb-module-logo-showcase.php:178
+#: includes/modules/class-wwb-module-logo-showcase.php:187
 msgid "New logo"
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:262
+#: includes/modules/class-wwb-module-smtp.php:295
 msgid "No email archived"
 msgstr ""
 
-#: includes/modules/class-wwb-module-logo-showcase.php:180
+#: includes/modules/class-wwb-module-logo-showcase.php:189
 msgid "No logo found"
 msgstr ""
 
-#: includes/modules/class-wwb-module-logo-showcase.php:181
+#: includes/modules/class-wwb-module-logo-showcase.php:190
 msgid "No logo found in the bin"
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:78 includes/modules/class-wwb-module-smtp.php:88
+#: includes/modules/class-wwb-module-smtp.php:85 includes/modules/class-wwb-module-smtp.php:95
 msgid "None"
+msgstr ""
+
+#: includes/modules/class-wwb-module-api.php:224
+msgid "Not found."
 msgstr ""
 
 #: includes/modules/class-wwb-module-logo-showcase.php:133
@@ -335,15 +339,15 @@ msgstr ""
 msgid "OPcache"
 msgstr ""
 
-#: includes/modules/class-wwb-module-opcache.php:158
+#: includes/modules/class-wwb-module-opcache.php:159
 msgid "OPcache cleared."
 msgstr ""
 
-#: includes/modules/class-wwb-module-opcache.php:159
+#: includes/modules/class-wwb-module-opcache.php:160
 msgid "OPcache could not be cleared."
 msgstr ""
 
-#: includes/modules/class-wwb-module-opcache.php:160
+#: includes/modules/class-wwb-module-opcache.php:161
 msgid "OPcache is not enabled on this server."
 msgstr ""
 
@@ -351,11 +355,19 @@ msgstr ""
 msgid "One click and nobody will be able to comment anything: comments and pingbacks are closed everywhere, existing discussions are hidden and the comment screens are removed from the admin."
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:119
+#: includes/modules/class-wwb-module-opcache.php:64
+msgid "Only administrators flush the object cache, editors always stay limited to the OPcache."
+msgstr ""
+
+#: includes/modules/class-wwb-module-smtp.php:165
+msgid "OpenSSL is not available on this server, the password would be stored in clear text in the database: define it with the WWB_SMTP_PASSWORD constant in wp-config.php instead."
+msgstr ""
+
+#: includes/modules/class-wwb-module-smtp.php:126
 msgid "Override the sender chosen by the other plugins, which is often required by SMTP providers."
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:100
+#: includes/modules/class-wwb-module-smtp.php:107
 msgid "Password"
 msgstr ""
 
@@ -363,7 +375,7 @@ msgstr ""
 msgid "Placeholder"
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:67
+#: includes/modules/class-wwb-module-smtp.php:74
 msgid "Port"
 msgstr ""
 
@@ -383,7 +395,7 @@ msgstr ""
 msgid "Protect the registration and lost password forms"
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:397
+#: includes/modules/class-wwb-module-smtp.php:420
 msgid "Recipient"
 msgstr ""
 
@@ -407,7 +419,7 @@ msgstr ""
 msgid "Requests such as /?author=1 no longer reveal user login names."
 msgstr ""
 
-#: includes/modules/class-wwb-module-opcache.php:110
+#: includes/modules/class-wwb-module-opcache.php:111
 msgid "Reset the PHP OPcache of this website"
 msgstr ""
 
@@ -419,19 +431,19 @@ msgstr ""
 msgid "Robots posting directly to wp-login.php are rejected. JavaScript is required to log in when this option is active."
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:42
+#: includes/modules/class-wwb-module-smtp.php:49
 msgid "SMTP"
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:62
+#: includes/modules/class-wwb-module-smtp.php:69
 msgid "SMTP host"
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:80
+#: includes/modules/class-wwb-module-smtp.php:87
 msgid "SSL/TLS"
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:79
+#: includes/modules/class-wwb-module-smtp.php:86
 msgid "STARTTLS"
 msgstr ""
 
@@ -439,27 +451,27 @@ msgstr ""
 msgid "Scope"
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:261
+#: includes/modules/class-wwb-module-smtp.php:294
 msgid "Search emails"
 msgstr ""
 
-#: includes/modules/class-wwb-module-logo-showcase.php:179
+#: includes/modules/class-wwb-module-logo-showcase.php:188
 msgid "Search logos"
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:74
+#: includes/modules/class-wwb-module-smtp.php:81
 msgid "Security"
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:387
+#: includes/modules/class-wwb-module-smtp.php:410
 msgid "Send a test email"
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:51
+#: includes/modules/class-wwb-module-smtp.php:58
 msgid "Send the WordPress emails through your own SMTP server instead of the PHP mail() function, which improves deliverability, and optionally keep a copy of every message as a private post type."
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:400
+#: includes/modules/class-wwb-module-smtp.php:423
 msgid "Send the test email"
 msgstr ""
 
@@ -471,7 +483,7 @@ msgstr ""
 msgid "Spam trap"
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:103
+#: includes/modules/class-wwb-module-smtp.php:162
 msgid "Stored encrypted with your WordPress salts. Leave empty to keep the current password. It can also be defined with the WWB_SMTP_PASSWORD constant in wp-config.php."
 msgstr ""
 
@@ -487,11 +499,11 @@ msgstr ""
 msgid "Swiper stylesheet URL"
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:423
+#: includes/modules/class-wwb-module-smtp.php:446
 msgid "Test email from your website"
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:389
+#: includes/modules/class-wwb-module-smtp.php:412
 msgid "Test email sent."
 msgstr ""
 
@@ -503,7 +515,7 @@ msgstr ""
 msgid "The REST API is restricted to authenticated users on this website."
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:391
+#: includes/modules/class-wwb-module-smtp.php:414
 msgid "The test email could not be sent, check your settings and your debug log."
 msgstr ""
 
@@ -511,11 +523,11 @@ msgstr ""
 msgid "The whole page mode buffers the front end output and protects addresses printed by the theme too."
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:424
+#: includes/modules/class-wwb-module-smtp.php:447
 msgid "This test email confirms that your SMTP settings are working."
 msgstr ""
 
-#: includes/modules/class-wwb-module-logo-showcase.php:254
+#: includes/modules/class-wwb-module-logo-showcase.php:263
 msgid "URL"
 msgstr ""
 
@@ -523,11 +535,11 @@ msgstr ""
 msgid "Unsecure API"
 msgstr ""
 
-#: includes/modules/class-wwb-module-logo-showcase.php:257
+#: includes/modules/class-wwb-module-logo-showcase.php:266
 msgid "Use the featured image for the logo and the \"Order\" attribute to sort the slides."
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:95
+#: includes/modules/class-wwb-module-smtp.php:102
 msgid "Username"
 msgstr ""
 
@@ -543,18 +555,18 @@ msgstr ""
 msgid "Whole page (recommended)"
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:144
+#: includes/modules/class-wwb-module-smtp.php:151
 msgid "Writes the SMTP conversation in the WordPress debug log, useful to troubleshoot a connection."
 msgstr ""
 
-#: includes/class-wwb-settings.php:190
+#: includes/class-wwb-settings.php:194
 msgid "Yes"
 msgstr ""
 
-#: includes/modules/class-wwb-module-opcache.php:122
+#: includes/modules/class-wwb-module-opcache.php:123
 msgid "You are not allowed to clear the OPcache."
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:412
+#: includes/modules/class-wwb-module-smtp.php:435
 msgid "You are not allowed to send a test email."
 msgstr ""

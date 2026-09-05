@@ -85,7 +85,7 @@ class WWB_Settings {
 	/**
 	 * Currently displayed module.
 	 *
-	 * @return WWB_Module
+	 * @return WWB_Module|false
 	 */
 	protected function get_current_module() {
 		$requested = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -110,6 +110,10 @@ class WWB_Settings {
 		}
 
 		$current = $this->get_current_module();
+
+		if ( ! $current instanceof WWB_Module ) {
+			return;
+		}
 		?>
 		<div class="wrap wwb-settings">
 			<h1><?php echo esc_html__( 'All-in-one basics showcase website', 'wp-website-basics' ); ?></h1>
@@ -230,7 +234,7 @@ class WWB_Settings {
 					'<input type="password" class="regular-text" id="%1$s" name="%2$s" value="" autocomplete="new-password" placeholder="%3$s" />',
 					esc_attr( $id ),
 					esc_attr( $name ),
-					esc_attr( '' === WWB_Crypto::decrypt( $value ) ? '' : '••••••••' )
+					esc_attr( '' === (string) $value ? '' : '••••••••' )
 				);
 				break;
 

@@ -141,8 +141,9 @@ abstract class WWB_Module {
 		$output = array( 'enabled' => empty( $input['enabled'] ) ? 0 : 1 );
 
 		foreach ( $this->get_fields() as $key => $field ) {
-			$type  = isset( $field['type'] ) ? $field['type'] : 'text';
-			$value = isset( $input[ $key ] ) ? $input[ $key ] : null;
+			$type    = isset( $field['type'] ) ? $field['type'] : 'text';
+			$value   = isset( $input[ $key ] ) ? $input[ $key ] : null;
+			$fallback = isset( $field['default'] ) ? $field['default'] : '';
 
 			switch ( $type ) {
 				case 'checkbox':
@@ -150,7 +151,7 @@ abstract class WWB_Module {
 					break;
 
 				case 'number':
-					$number = null === $value || '' === $value ? $field['default'] : (int) $value;
+					$number = null === $value || '' === $value ? (int) $fallback : (int) $value;
 
 					if ( isset( $field['min'] ) ) {
 						$number = max( (int) $field['min'], $number );
@@ -165,7 +166,7 @@ abstract class WWB_Module {
 
 				case 'select':
 					$choices        = isset( $field['options'] ) ? array_keys( $field['options'] ) : array();
-					$output[ $key ] = in_array( $value, $choices, true ) ? $value : $field['default'];
+					$output[ $key ] = in_array( $value, $choices, true ) ? $value : $fallback;
 					break;
 
 				case 'textarea':

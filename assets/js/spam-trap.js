@@ -29,12 +29,22 @@
 	 * @return {string} Hexadecimal checksum.
 	 */
 	function checksum( payload ) {
-		var bytes = unescape( encodeURIComponent( payload ) );
+		var bytes;
 		var hash = 0x811c9dc5;
 		var i;
 
+		if ( 'function' === typeof window.TextEncoder ) {
+			bytes = new window.TextEncoder().encode( payload );
+		} else {
+			bytes = unescape( encodeURIComponent( payload ) )
+				.split( '' )
+				.map( function ( character ) {
+					return character.charCodeAt( 0 );
+				} );
+		}
+
 		for ( i = 0; i < bytes.length; i++ ) {
-			hash ^= bytes.charCodeAt( i ) & 0xff;
+			hash ^= bytes[ i ] & 0xff;
 			hash = Math.imul( hash, 0x01000193 ) >>> 0;
 		}
 

@@ -66,6 +66,8 @@ Each protected form receives four fields:
 
 A submission is rejected when the honeypot is filled, a field is missing, the nonce is invalid, the checksum does not match, the form was filled too fast or the visitor did not interact enough with the page.
 
+The signature is a plain checksum, not a cryptographic proof: since it is computed in the browser, a determined attacker can reproduce it. Its purpose is to stop the naive robots that post directly to the form endpoint without executing any JavaScript.
+
 ## Development
 
 ```

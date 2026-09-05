@@ -86,7 +86,7 @@ class WWB_Module_Comments extends WWB_Module {
 			add_filter( 'pings_open', '__return_false', 100 );
 			add_filter( 'xmlrpc_methods', array( $this, 'remove_pingback_methods' ) );
 			add_filter( 'wp_headers', array( $this, 'remove_pingback_header' ) );
-			add_action( 'wp_head', array( $this, 'remove_pingback_link' ), 0 );
+			add_action( 'wp_head', array( $this, 'remove_rsd_link' ), 0 );
 		}
 
 		if ( $this->get_setting( 'close_rest_api' ) ) {
@@ -150,11 +150,11 @@ class WWB_Module_Comments extends WWB_Module {
 	}
 
 	/**
-	 * Remove the pingback link tag.
+	 * Remove the Really Simple Discovery link, advertising the XML-RPC endpoint.
 	 *
 	 * @return void
 	 */
-	public function remove_pingback_link() {
+	public function remove_rsd_link() {
 		remove_action( 'wp_head', 'rsd_link' );
 	}
 
