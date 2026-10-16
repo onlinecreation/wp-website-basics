@@ -70,28 +70,70 @@ class WWB_Module_Logo_Showcase extends WWB_Module {
 	}
 
 	/**
+	 * Settings tab icon.
+	 *
+	 * @return string
+	 */
+	public function get_icon() {
+		return 'dashicons-images-alt2';
+	}
+
+	/**
+	 * Settings sections.
+	 *
+	 * @return array
+	 */
+	public function get_sections() {
+		return array(
+			'slider'  => array(
+				'title' => __( 'Slider', 'wp-website-basics' ),
+			),
+			'logos'   => array(
+				'title' => __( 'Logos', 'wp-website-basics' ),
+			),
+			'library' => array(
+				'title' => __( 'Swiper library', 'wp-website-basics' ),
+			),
+		);
+	}
+
+	/**
 	 * Settings fields.
 	 *
 	 * @return array
 	 */
 	public function get_fields() {
 		return array(
-			'dots'              => array(
-				'label'   => __( 'Dots', 'wp-website-basics' ),
-				'type'    => 'checkbox',
-				'default' => 0,
+			'slides_column'     => array(
+				'section'     => 'slider',
+				'label'       => __( 'Logos per view', 'wp-website-basics' ),
+				'type'        => 'number',
+				'default'     => 5,
+				'min'         => 1,
+				'max'         => 20,
+				'description' => __( 'Number of logos displayed on desktop. Smaller screens automatically show fewer logos.', 'wp-website-basics' ),
 			),
 			'arrows'            => array(
+				'section' => 'slider',
 				'label'   => __( 'Arrows', 'wp-website-basics' ),
 				'type'    => 'checkbox',
 				'default' => 1,
 			),
+			'dots'              => array(
+				'section' => 'slider',
+				'label'   => __( 'Dots', 'wp-website-basics' ),
+				'type'    => 'checkbox',
+				'default' => 0,
+			),
 			'autoplay'          => array(
+				'section' => 'slider',
 				'label'   => __( 'Autoplay', 'wp-website-basics' ),
 				'type'    => 'checkbox',
 				'default' => 1,
 			),
 			'autoplay_interval' => array(
+				'section' => 'slider',
+				'depends' => 'autoplay',
 				'label'   => __( 'Autoplay interval (ms)', 'wp-website-basics' ),
 				'type'    => 'number',
 				'default' => 3000,
@@ -99,11 +141,35 @@ class WWB_Module_Logo_Showcase extends WWB_Module {
 				'max'     => 60000,
 			),
 			'center_mode'       => array(
+				'section' => 'slider',
 				'label'   => __( 'Center mode', 'wp-website-basics' ),
 				'type'    => 'checkbox',
 				'default' => 0,
 			),
+			'image_size'        => array(
+				'section'     => 'logos',
+				'label'       => __( 'Image size', 'wp-website-basics' ),
+				'type'        => 'text',
+				'default'     => 'medium',
+				'description' => __( 'Any registered WordPress image size: thumbnail, medium, large, full…', 'wp-website-basics' ),
+			),
+			'max_height'        => array(
+				'section' => 'logos',
+				'label'   => __( 'Maximum logo height (px)', 'wp-website-basics' ),
+				'type'    => 'number',
+				'default' => 80,
+				'min'     => 10,
+				'max'     => 2000,
+			),
+			'hide_border'       => array(
+				'section'     => 'logos',
+				'label'       => __( 'Hide the border', 'wp-website-basics' ),
+				'type'        => 'checkbox',
+				'default'     => 1,
+				'description' => __( 'When unchecked, a border is displayed around each logo.', 'wp-website-basics' ),
+			),
 			'link_target'       => array(
+				'section' => 'logos',
 				'label'   => __( 'Link target', 'wp-website-basics' ),
 				'type'    => 'select',
 				'default' => '_self',
@@ -112,40 +178,15 @@ class WWB_Module_Logo_Showcase extends WWB_Module {
 					'_blank' => '_blank',
 				),
 			),
-			'image_size'        => array(
-				'label'       => __( 'Image size', 'wp-website-basics' ),
-				'type'        => 'text',
-				'default'     => 'medium',
-				'description' => __( 'Any registered WordPress image size: thumbnail, medium, large, full…', 'wp-website-basics' ),
-			),
-			'hide_border'       => array(
-				'label'       => __( 'Hide the border', 'wp-website-basics' ),
-				'type'        => 'checkbox',
-				'default'     => 1,
-				'description' => __( 'When unchecked, a border is displayed around each logo.', 'wp-website-basics' ),
-			),
-			'max_height'        => array(
-				'label'   => __( 'Maximum logo height (px)', 'wp-website-basics' ),
-				'type'    => 'number',
-				'default' => 80,
-				'min'     => 10,
-				'max'     => 2000,
-			),
-			'slides_column'     => array(
-				'label'       => __( 'Logos per view', 'wp-website-basics' ),
-				'type'        => 'number',
-				'default'     => 5,
-				'min'         => 1,
-				'max'         => 20,
-				'description' => __( 'Number of logos displayed on desktop. Smaller screens automatically show fewer logos.', 'wp-website-basics' ),
-			),
 			'swiper_js_url'     => array(
+				'section'     => 'library',
 				'label'       => __( 'Swiper script URL', 'wp-website-basics' ),
 				'type'        => 'text',
 				'default'     => 'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js',
 				'description' => __( 'Swiper is only loaded on the pages containing the shortcode.', 'wp-website-basics' ),
 			),
 			'swiper_css_url'    => array(
+				'section' => 'library',
 				'label'   => __( 'Swiper stylesheet URL', 'wp-website-basics' ),
 				'type'    => 'text',
 				'default' => 'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css',

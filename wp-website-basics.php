@@ -31,7 +31,7 @@ require_once WWB_PATH . 'includes/modules/class-wwb-module-comments.php';
 require_once WWB_PATH . 'includes/modules/class-wwb-module-api.php';
 require_once WWB_PATH . 'includes/modules/class-wwb-module-email-encryption.php';
 require_once WWB_PATH . 'includes/modules/class-wwb-module-logo-showcase.php';
-require_once WWB_PATH . 'includes/modules/class-wwb-module-spam-trap.php';
+require_once WWB_PATH . 'includes/modules/class-wwb-module-bot-filter.php';
 require_once WWB_PATH . 'includes/modules/class-wwb-module-opcache.php';
 require_once WWB_PATH . 'includes/modules/class-wwb-module-smtp.php';
 require_once WWB_PATH . 'includes/modules/class-wwb-module-media.php';

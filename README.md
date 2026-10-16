@@ -2,7 +2,7 @@
 
 > Why should you install several plugins when you can install just one that do all you need?
 
-WordPress plugin bundling the eight features every showcase website ends up needing: captcha-free spam trap, email encryption, unsecure API and comments disabling, logo showcase, OPcache clearing, SMTP email sending and per-user media separation.
+WordPress plugin bundling the eight features every showcase website ends up needing: captcha-free bot filter, email encryption, unsecure API and comments disabling, logo showcase, OPcache clearing, SMTP email sending and per-user media separation.
 
 * **Slug:** `wp-website-basics`
 * **Author:** OnlineCreation (Raphaël Renaudon) – [onlc.pro](https://onlc.pro)
@@ -19,7 +19,7 @@ Every feature has its own settings panel in *Settings → Website Basics*, and *
 | **Unsecure API** | Disables XML-RPC, restricts the REST API to logged in users (with an allowed namespaces list), blocks the users route and the `?author=1` enumeration, removes the API traces from the `<head>`, can disable application passwords. |
 | **Email encryption** | Every email address is reversed and replaced by random katakana characters server-side, then restored by JavaScript as a `mailto:` link with a copy button. |
 | **Logo showcase** | A *Logos* post type (title, image, url, order) with a *Group* taxonomy and the `[logoshowcase]` shortcode, rendered with [SwiperJS](https://swiperjs.com/), loaded only where the shortcode is used. |
-| **Spam trap** | Honeypot + nonce + behaviour JSON + signature checksum added to Contact Form 7 and the login forms, verified on submission. |
+| **Bot filter** | [onlcBotFilter](https://github.com/onlinecreation/onlcBotFilter) on Contact Form 7 and the login, registration and lost password forms: a signed single-use proof of how the form was used, an accessible fallback challenge only when the signals are weak, and an optional honeypot. |
 | **OPcache** | A *Clear OPcache* button in the admin toolbar for administrators and editors, running `opcache_reset()`. |
 | **SMTP** | Replaces `mail()` by your SMTP server (host, port, authentication, security, user, encrypted password), with a test email tool and an optional email archive post type. |
 | **Media separation** | Every user only sees, edits and deletes the media he uploaded: list mode, grid mode, media modal and REST route filtered, counters fixed, capabilities mapped. |
@@ -72,18 +72,25 @@ Administrators are always exempt. A setting chooses the capability granting the 
 
 Two filters are available for the edge cases: `wwb_media_user_is_exempt` and the generic `wwb_module_enabled`.
 
-## How the spam trap works
+## How the bot filter works
 
-Each protected form receives four fields:
+The module bundles [onlcBotFilter](https://github.com/onlinecreation/onlcBotFilter) 1.0.0 in `lib/onlc-bot-filter/` (PHP verifier and prebuilt browser client). It requires **PHP 8.2**; on older servers the module stays inactive and its settings tab says so.
 
-* `wwb_hp`: honeypot, hidden and always empty for a human;
-* `wwb_token`: a WordPress nonce;
-* `wwb_behaviour`: a JSON summary of the user interactions (keystrokes, mouse moves, touches, clicks, scrolls, focus, paste), the filling time and the screen size;
-* `wwb_signature`: an FNV-1a 32 bits checksum of the token and the behaviour, computed by JavaScript and recomputed on the server.
+1. A protected form receives a hidden marker and, optionally, a honeypot field (`wwb_hp`). `assets/js/bot-filter.js` attaches the onlcBotFilter client to it.
+2. The client asks `GET /wp-json/wwb-bot-filter/v1/key?action=…` for a **single-use key** (the route stays public when the *Unsecure API* module restricts the REST API). Keys are fetched by JavaScript, so a full page cache is not a problem.
+3. It counts the interactions with the form (numbers only, never what is typed) and, before sending, puts a proof signed with the key (HMAC-SHA256) in the `onlc-bot-filter` field.
+4. When the signals are weak (very quick submission, few interactions, automated browser), an accessible challenge opens first: a slider, or a key to hold for keyboard and screen reader users.
+5. The server checks the proof: unknown, replayed, expired or forged proofs and failed challenges are rejected; suspicious but plausible ones ask for the challenge (Contact Form 7 opens it right away, the login forms on the next submission).
 
-A submission is rejected when the honeypot is filled, a field is missing, the nonce is invalid, the checksum does not match, the form was filled too fast or the visitor did not interact enough with the page.
+Actions: `cf7`, `login`, `register`, `lostpassword`. The login forms are only checked on `wp-login.php`, so WooCommerce or other forms using the same hooks are not affected.
 
-The signature is a plain checksum, not a cryptographic proof: since it is computed in the browser, a determined attacker can reproduce it. Its purpose is to stop the naive robots that post directly to the form endpoint without executing any JavaScript.
+Keys are stored in the persistent object cache when there is one, otherwise in APCu, otherwise as files in `wp-content/uploads/wwb-bot-filter/` (web access denied, purged daily). Filters:
+
+* `wwb_bot_filter_key_store`: return your own `\OnlineCreation\BotFilter\KeyStore` (its `consume()` must be atomic);
+* `wwb_bot_filter_policy`: change the verifier settings (`minSeconds`, `minInteractions`, `maxSeconds`… see `lib/onlc-bot-filter/php/Policy.php`);
+* `wwb_bot_filter_result`: final `true|WP_Error` result, with the action and the raw verifier decision.
+
+The settings of the former *Spam trap* module are imported automatically.
 
 ## Development
 
@@ -93,12 +100,14 @@ includes/class-wwb-plugin.php  Module loader
 includes/class-wwb-settings.php Settings screen (one tab per module)
 includes/class-wwb-module.php  Base module class (settings, defaults, sanitization)
 includes/class-wwb-crypto.php  Encryption of the sensitive settings
+includes/class-wwb-bot-filter-cache-store.php  Object cache key store of the bot filter
 includes/modules/              One file per feature
-assets/                        Front end scripts and styles
+assets/                        Front end and settings screen scripts and styles
+lib/onlc-bot-filter/           Bundled onlcBotFilter library (do not edit)
 languages/                     Translations (English source, French)
 ```
 
-Requires WordPress 5.9+ and PHP 7.4+.
+Requires WordPress 5.9+ and PHP 7.4+ (PHP 8.2+ for the bot filter).
 
 ## License
 

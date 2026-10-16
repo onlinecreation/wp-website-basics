@@ -1,0 +1,467 @@
+/**
+ * Settings screen of Website Basics.
+ *
+ * @package WP_Website_Basics
+ */
+
+.wwb-settings {
+	--wwb-border: #dcdcde;
+	--wwb-soft: #f0f0f1;
+	--wwb-muted: #646970;
+	--wwb-text: #1d2327;
+	--wwb-accent: var(--wp-admin-theme-color, #2271b1);
+	--wwb-on: #00a32a;
+	--wwb-radius: 8px;
+	max-width: 1180px;
+}
+
+/* Header */
+
+.wwb-header {
+	margin: 8px 0 20px;
+}
+
+.wwb-header h1 {
+	padding: 0;
+	margin: 0 0 4px;
+	font-size: 23px;
+	line-height: 1.3;
+}
+
+.wwb-header p {
+	margin: 0;
+	color: var(--wwb-muted);
+	font-size: 14px;
+}
+
+/* Layout: navigation on the left, panel on the right */
+
+.wwb-layout {
+	display: grid;
+	grid-template-columns: 260px minmax(0, 1fr);
+	gap: 24px;
+	align-items: start;
+}
+
+/* Navigation */
+
+.wwb-nav {
+	position: sticky;
+	top: 48px;
+	background: #fff;
+	border: 1px solid var(--wwb-border);
+	border-radius: var(--wwb-radius);
+	padding: 6px;
+}
+
+.wwb-nav ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.wwb-nav li {
+	margin: 0;
+}
+
+.wwb-nav__item {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 9px 10px;
+	border-radius: 6px;
+	color: var(--wwb-text);
+	text-decoration: none;
+	font-size: 13px;
+	line-height: 1.4;
+}
+
+.wwb-nav__item:hover {
+	background: var(--wwb-soft);
+	color: var(--wwb-text);
+}
+
+.wwb-nav__item:focus {
+	box-shadow: 0 0 0 2px var(--wwb-accent);
+	outline: 2px solid transparent;
+}
+
+.wwb-nav__item.is-current {
+	background: var(--wwb-accent);
+	color: #fff;
+	font-weight: 600;
+}
+
+.wwb-nav__icon {
+	flex: none;
+	color: var(--wwb-muted);
+}
+
+.wwb-nav__item.is-current .wwb-nav__icon {
+	color: #fff;
+}
+
+.wwb-nav__label {
+	flex: 1;
+	min-width: 0;
+}
+
+/* On / Off badges */
+
+.wwb-state {
+	flex: none;
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	padding: 1px 8px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 18px;
+	background: var(--wwb-soft);
+	color: var(--wwb-muted);
+}
+
+.wwb-state::before {
+	content: "";
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: currentColor;
+}
+
+.wwb-state--on {
+	background: #edfaef;
+	color: #007017;
+}
+
+.is-current .wwb-state {
+	background: rgba(255, 255, 255, 0.2);
+	color: #fff;
+}
+
+/* Cards */
+
+.wwb-main {
+	min-width: 0;
+	max-width: 860px;
+}
+
+.wwb-main > .notice,
+.wwb-main > .settings-error {
+	margin: 0 0 16px;
+}
+
+.wwb-card {
+	background: #fff;
+	border: 1px solid var(--wwb-border);
+	border-radius: var(--wwb-radius);
+	padding: 20px 24px;
+	margin: 0 0 16px;
+}
+
+.wwb-card__header {
+	margin: 0 0 4px;
+	padding: 0 0 14px;
+	border-bottom: 1px solid var(--wwb-soft);
+}
+
+.wwb-card__header h3 {
+	margin: 0;
+	font-size: 15px;
+	line-height: 1.4;
+}
+
+.wwb-card__header p {
+	margin: 4px 0 0;
+	color: var(--wwb-muted);
+	max-width: 70ch;
+}
+
+/* Module introduction and main switch */
+
+.wwb-intro__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px 14px;
+}
+
+.wwb-intro__icon {
+	width: 36px;
+	height: 36px;
+	border-radius: 8px;
+	background: var(--wwb-soft);
+	color: var(--wwb-accent);
+	font-size: 20px;
+	line-height: 36px;
+	text-align: center;
+}
+
+.wwb-intro__title {
+	flex: 1;
+	margin: 0;
+	font-size: 18px;
+	line-height: 1.4;
+}
+
+.wwb-intro__text {
+	margin: 14px 0 0;
+	font-size: 14px;
+	line-height: 1.6;
+	color: #3c434a;
+	max-width: 75ch;
+}
+
+.wwb-intro__text code {
+	font-size: 12px;
+}
+
+.wwb-switch {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	cursor: pointer;
+	font-weight: 600;
+}
+
+.wwb-switch input {
+	position: absolute;
+	opacity: 0;
+	width: 1px;
+	height: 1px;
+	margin: 0;
+}
+
+.wwb-switch__track {
+	position: relative;
+	flex: none;
+	width: 40px;
+	height: 22px;
+	border-radius: 999px;
+	background: #8c8f94;
+	transition: background-color 0.15s ease;
+}
+
+.wwb-switch__track::after {
+	content: "";
+	position: absolute;
+	top: 3px;
+	left: 3px;
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	background: #fff;
+	transition: transform 0.15s ease;
+}
+
+.wwb-switch input:checked + .wwb-switch__track {
+	background: var(--wwb-on);
+}
+
+.wwb-switch input:checked + .wwb-switch__track::after {
+	transform: translateX(18px);
+}
+
+.wwb-switch input:focus-visible + .wwb-switch__track {
+	box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--wwb-accent);
+}
+
+/* Notices inside the introduction */
+
+.wwb-notice {
+	margin: 16px 0 0;
+	padding: 10px 14px;
+	border-left: 4px solid var(--wwb-accent);
+	border-radius: 0 6px 6px 0;
+	background: #f0f6fc;
+}
+
+.wwb-notice p {
+	margin: 0;
+}
+
+.wwb-notice--success {
+	border-color: var(--wwb-on);
+	background: #edfaef;
+}
+
+.wwb-notice--warning {
+	border-color: #dba617;
+	background: #fcf9e8;
+}
+
+.wwb-notice--error {
+	border-color: #d63638;
+	background: #fcf0f1;
+}
+
+/* A disabled module keeps its settings editable, but they look inactive */
+
+.wwb-form.is-off .wwb-section {
+	opacity: 0.65;
+}
+
+.wwb-form.is-off .wwb-section:focus-within,
+.wwb-form.is-off .wwb-section:hover {
+	opacity: 1;
+}
+
+/* Fields */
+
+.wwb-field {
+	padding: 16px 0;
+	border-top: 1px solid var(--wwb-soft);
+}
+
+.wwb-field:first-child {
+	border-top: 0;
+}
+
+.wwb-field:last-child {
+	padding-bottom: 4px;
+}
+
+.wwb-field[hidden] {
+	display: none;
+}
+
+.wwb-field__label {
+	display: block;
+	margin: 0 0 6px;
+	font-weight: 600;
+	color: var(--wwb-text);
+}
+
+.wwb-field__control {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.wwb-field__control input.regular-text,
+.wwb-field__control select {
+	width: 100%;
+	max-width: 40rem;
+}
+
+.wwb-field__control textarea.large-text {
+	max-width: 40rem;
+}
+
+.wwb-field__unit {
+	color: var(--wwb-muted);
+}
+
+.wwb-field__help {
+	margin: 6px 0 0;
+	color: var(--wwb-muted);
+	line-height: 1.5;
+	max-width: 70ch;
+}
+
+.wwb-field--checkbox {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: 0 10px;
+	align-items: start;
+}
+
+.wwb-field--checkbox input[type="checkbox"] {
+	margin: 2px 0 0;
+}
+
+.wwb-field--checkbox .wwb-field__label {
+	margin: 0;
+	cursor: pointer;
+}
+
+.wwb-field--checkbox .wwb-field__help {
+	margin-top: 2px;
+}
+
+/* Save bar */
+
+.wwb-actions {
+	position: sticky;
+	bottom: 0;
+	z-index: 2;
+	display: flex;
+	justify-content: flex-end;
+	margin: 0 0 24px;
+	padding: 12px 24px;
+	background: rgba(255, 255, 255, 0.92);
+	border: 1px solid var(--wwb-border);
+	border-radius: var(--wwb-radius);
+	backdrop-filter: blur(4px);
+}
+
+/* Extra tools displayed after the form (SMTP test…) */
+
+.wwb-tool {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 12px;
+	padding-top: 16px;
+}
+
+.wwb-tool .wwb-field {
+	flex: 1 1 18rem;
+	padding: 0;
+	border: 0;
+}
+
+.wwb-tool .notice {
+	flex-basis: 100%;
+	margin: 0;
+}
+
+/* Small screens: the navigation becomes a wrapping list of chips */
+
+@media screen and (max-width: 960px) {
+	.wwb-layout {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 16px;
+	}
+
+	.wwb-nav {
+		position: static;
+	}
+
+	.wwb-nav ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px;
+	}
+
+	.wwb-nav__item {
+		padding: 7px 10px;
+	}
+}
+
+@media screen and (max-width: 600px) {
+	.wwb-card {
+		padding: 16px;
+	}
+
+	.wwb-actions {
+		padding: 10px 16px;
+	}
+
+	.wwb-actions .button {
+		width: 100%;
+	}
+
+	.wwb-nav__icon {
+		display: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wwb-switch__track,
+	.wwb-switch__track::after {
+		transition: none;
+	}
+}

@@ -38,6 +38,28 @@ class WWB_Module_Comments extends WWB_Module {
 	}
 
 	/**
+	 * Settings tab icon.
+	 *
+	 * @return string
+	 */
+	public function get_icon() {
+		return 'dashicons-admin-comments';
+	}
+
+	/**
+	 * Settings sections.
+	 *
+	 * @return array
+	 */
+	public function get_sections() {
+		return array(
+			'options' => array(
+				'title' => __( 'Options', 'wp-website-basics' ),
+			),
+		);
+	}
+
+	/**
 	 * Settings fields.
 	 *
 	 * @return array
@@ -45,23 +67,27 @@ class WWB_Module_Comments extends WWB_Module {
 	public function get_fields() {
 		return array(
 			'hide_existing'  => array(
+				'section'     => 'options',
 				'label'       => __( 'Hide existing comments', 'wp-website-basics' ),
 				'type'        => 'checkbox',
 				'default'     => 1,
 				'description' => __( 'Comments already published are not displayed on the front end anymore.', 'wp-website-basics' ),
 			),
 			'clean_admin'    => array(
+				'section'     => 'options',
 				'label'       => __( 'Clean the administration', 'wp-website-basics' ),
 				'type'        => 'checkbox',
 				'default'     => 1,
 				'description' => __( 'Remove the comments menu, the dashboard widget and the admin bar bubble.', 'wp-website-basics' ),
 			),
 			'disable_pings'  => array(
-				'label'       => __( 'Disable pingbacks and trackbacks', 'wp-website-basics' ),
-				'type'        => 'checkbox',
-				'default'     => 1,
+				'section' => 'options',
+				'label'   => __( 'Disable pingbacks and trackbacks', 'wp-website-basics' ),
+				'type'    => 'checkbox',
+				'default' => 1,
 			),
 			'close_rest_api' => array(
+				'section'     => 'options',
 				'label'       => __( 'Close the comments REST endpoints', 'wp-website-basics' ),
 				'type'        => 'checkbox',
 				'default'     => 1,

@@ -47,8 +47,8 @@ Shortcode parameters (their default value is set in the settings panel):
 
 Example: `[logoshowcase group="partners" arrows="true" dots="false" autoplay="true" autoplay_interval="2500" slides_column="6" max_height="60" link_target="_blank"]`
 
-**5. Contact Form 7 and login simple spam trap**
-Adds to the protected forms a honeypot, a hidden nonce, a hidden "behaviour" field containing a JSON summary of the user interactions (keystrokes, mouse moves, touches, clicks, scrolls, focus, paste) and the time taken to fill the form, plus a "signature" field containing a checksum of all those fields, verified on submission. This is not meant to be the best anti-spam ever, but it is a very good trap for naive robots, and your visitors never see a captcha.
+**5. Bot filter for Contact Form 7 and the login forms**
+Powered by onlcBotFilter: the browser counts how the form is used (numbers only, never what is typed) and signs that count with a single-use key checked by the server. Most visitors never see anything; only when the signals are weak does a short accessible challenge appear (a slider, or a key to hold for keyboard and screen reader users). No third party, no cookie. Protects Contact Form 7, the login, registration and lost password forms, with an optional honeypot. Requires PHP 8.2.
 
 **6. Clear OPcache**
 Adds a *Clear OPcache* button in the admin toolbar for administrators (and editors, optionally) which simply runs `opcache_reset()`, with an optional object cache flush.
@@ -83,13 +83,13 @@ No, and that is the point: without JavaScript the address stays a katakana strin
 
 No. It separates the *library*: what a user can browse, edit and delete in the administration and through the REST API. Files stay readable through their direct URL, as with any WordPress installation. Only attachment pages can optionally be turned into a 404.
 
-= Does the spam trap work with a full page cache? =
+= Does the bot filter work with a full page cache? =
 
-Yes, but the nonce check must be disabled if your pages are cached for more than 24 hours, because the nonce would be expired. All the other checks (honeypot, behaviour, filling time, signature) keep working.
+Yes: the single-use keys are requested by JavaScript when the page is displayed, never cached in the page.
 
-= Which forms are protected by the spam trap? =
+= Which forms are protected by the bot filter? =
 
-Contact Form 7 forms, the login form, and optionally the registration and lost password forms.
+Contact Form 7 forms, and the login, registration and lost password forms of wp-login.php, each one optional.
 
 == Screenshots ==
 
@@ -98,6 +98,10 @@ Contact Form 7 forms, the login form, and optionally the registration and lost p
 3. The "Clear OPcache" button in the admin toolbar.
 
 == Changelog ==
+
+= Unreleased =
+* The spam trap is replaced by the onlcBotFilter bot filter (PHP 8.2+), its settings are imported.
+* New settings screen: navigation with the state of every feature, settings grouped in sections, main switch, dependent options hidden.
 
 = 1.0.0 =
 * Initial release: comments disabling, unsecure API disabling, email encryption, logo showcase, spam trap, OPcache clearing, SMTP sending and media separation.
