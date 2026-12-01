@@ -908,3 +908,83 @@ msgstr "Version installée : %s, à jour."
 #: includes/modules/class-wwb-module-updates.php:392
 msgid "You are not allowed to update plugins."
 msgstr "Vous n’avez pas l’autorisation de mettre à jour les extensions."
+
+#: includes/modules/class-wwb-module-smtp.php:188
+msgid "Roles allowed to read the archive"
+msgstr "Rôles autorisés à consulter l’archive"
+
+#: includes/modules/class-wwb-module-smtp.php:192
+msgid "Selected roles can read all archived emails. Users who can manage settings always have access and can also delete emails."
+msgstr "Les rôles sélectionnés peuvent consulter tous les e-mails archivés. Les personnes autorisées à gérer les réglages ont toujours accès à l’archive et peuvent aussi supprimer les e-mails."
+
+#: includes/modules/class-wwb-module-smtp.php:210
+msgid "Also keeps the original MIME source of successful sends, including any encoded attachments."
+msgstr "Conserve aussi la source MIME d’origine des messages acceptés par le serveur d’envoi, pièces jointes encodées comprises."
+
+#: includes/class-wwb-email-archive.php:65
+msgid "You cannot read the email archive."
+msgstr "Vous ne pouvez pas consulter l’archive des e-mails."
+
+#: includes/class-wwb-email-archive.php:88
+msgid "Archived email not found."
+msgstr "E-mail archivé introuvable."
+
+#: includes/class-wwb-email-archive.php:127
+msgid "Archived email deleted."
+msgstr "E-mail archivé supprimé."
+
+#: includes/class-wwb-email-archive.php:132
+msgid "Subject"
+msgstr "Objet"
+
+#: includes/class-wwb-email-archive.php:134 includes/class-wwb-email-archive.php:190
+msgid "Date"
+msgstr "Date"
+
+#: includes/class-wwb-email-archive.php:161
+msgid "Email archive pages"
+msgstr "Pages de l’archive des e-mails"
+
+#: includes/class-wwb-email-archive.php:183
+msgid "Back to emails"
+msgstr "Retour aux e-mails"
+
+#: includes/class-wwb-email-archive.php:187 includes/class-wwb-email-archive.php:189
+msgid "Unavailable"
+msgstr "Indisponible"
+
+#: includes/class-wwb-email-archive.php:197
+msgid "Message body"
+msgstr "Corps du message"
+
+#: includes/class-wwb-email-archive.php:199
+msgid "No message body was archived."
+msgstr "Le corps de ce message n’a pas été archivé."
+
+#: includes/class-wwb-email-archive.php:212
+msgid "Other headers"
+msgstr "Autres en-têtes"
+
+#: includes/class-wwb-email-archive.php:217
+msgid "No additional headers were archived."
+msgstr "Aucun autre en-tête n’a été archivé."
+
+#: includes/class-wwb-email-archive.php:223
+msgid "Raw message source"
+msgstr "Source brute du message"
+
+#: includes/class-wwb-email-archive.php:227
+msgid "No raw source was archived for this email."
+msgstr "La source brute de cet e-mail n’a pas été archivée."
+
+#: includes/class-wwb-email-archive.php:236
+msgid "Delete permanently"
+msgstr "Supprimer définitivement"
+
+#: includes/class-wwb-email-archive.php:245
+msgid "You cannot delete archived emails."
+msgstr "Vous ne pouvez pas supprimer les e-mails archivés."
+
+#: includes/class-wwb-email-archive.php:253
+msgid "The archived email could not be deleted."
+msgstr "La suppression de l’e-mail archivé a échoué."

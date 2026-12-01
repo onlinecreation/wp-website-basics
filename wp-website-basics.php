@@ -27,6 +27,7 @@ define( 'WWB_URL', plugin_dir_url( __FILE__ ) );
 require_once WWB_PATH . 'includes/class-wwb-crypto.php';
 require_once WWB_PATH . 'includes/class-wwb-module.php';
 require_once WWB_PATH . 'includes/class-wwb-settings.php';
+require_once WWB_PATH . 'includes/class-wwb-email-archive.php';
 require_once WWB_PATH . 'includes/class-wwb-plugin.php';
 require_once WWB_PATH . 'includes/modules/class-wwb-module-comments.php';
 require_once WWB_PATH . 'includes/modules/class-wwb-module-api.php';

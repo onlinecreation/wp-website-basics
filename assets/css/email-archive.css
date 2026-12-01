@@ -1,0 +1,85 @@
+.wwb-email-archive {
+	max-width: 1030px;
+}
+
+.wwb-email-archive h1 {
+	overflow-wrap: anywhere;
+}
+
+.wwb-email-list {
+	table-layout: auto;
+	margin-top: 16px;
+}
+
+.wwb-email-list td {
+	overflow-wrap: anywhere;
+}
+
+.wwb-email-list td:first-child {
+	font-weight: 600;
+}
+
+.wwb-email-list td:last-child {
+	white-space: nowrap;
+}
+
+.wwb-email-pagination {
+	margin: 16px 0;
+}
+
+.wwb-email-pagination .page-numbers {
+	display: inline-block;
+	margin-right: 4px;
+	padding: 4px 8px;
+}
+
+.wwb-email-addresses {
+	display: grid;
+	grid-template-columns: max-content minmax(0, 1fr);
+	gap: 8px 18px;
+	margin: 16px 0;
+	font-size: 14px;
+}
+
+.wwb-email-addresses dt {
+	font-weight: 600;
+}
+
+.wwb-email-addresses dd {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+.wwb-email-body,
+.wwb-email-source {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	padding: 16px;
+	margin: 16px 0;
+	overflow: auto;
+}
+
+.wwb-email-archive pre {
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+.wwb-email-headers h2 {
+	margin: 0;
+	padding: 10px 12px;
+}
+
+.wwb-email-source summary {
+	cursor: pointer;
+	font-weight: 600;
+}
+
+.wwb-email-source textarea {
+	display: block;
+	margin-top: 12px;
+	resize: vertical;
+}
+
+.wwb-email-delete {
+	margin-top: 20px;
+}
