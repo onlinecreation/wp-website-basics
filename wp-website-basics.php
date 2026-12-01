@@ -12,6 +12,7 @@
  * License URI:       https://opensource.org/licenses/MIT
  * Text Domain:       wp-website-basics
  * Domain Path:       /languages
+ * Update URI:        https://github.com/onlinecreation/wp-website-basics
  *
  * @package WP_Website_Basics
  */
@@ -35,6 +36,7 @@ require_once WWB_PATH . 'includes/modules/class-wwb-module-bot-filter.php';
 require_once WWB_PATH . 'includes/modules/class-wwb-module-opcache.php';
 require_once WWB_PATH . 'includes/modules/class-wwb-module-smtp.php';
 require_once WWB_PATH . 'includes/modules/class-wwb-module-media.php';
+require_once WWB_PATH . 'includes/modules/class-wwb-module-updates.php';
 
 /**
  * Main plugin instance.

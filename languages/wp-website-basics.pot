@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-16T13:50:32+00:00\n"
+"POT-Creation-Date: 2026-12-01T08:46:42+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wp-website-basics\n"
@@ -51,7 +51,7 @@ msgid "Settings"
 msgstr ""
 
 #: includes/class-wwb-settings.php:203
-msgid "Every feature is independent and disabled by default: only turn on what your website needs."
+msgid "Every feature is independent and, apart from the updates, disabled by default: only turn on what your website needs."
 msgstr ""
 
 #: includes/class-wwb-settings.php:208
@@ -264,25 +264,25 @@ msgstr ""
 msgid "Contact Form 7 is not active: its forms will be protected as soon as it is."
 msgstr ""
 
-#: includes/modules/class-wwb-module-bot-filter.php:432
+#: includes/modules/class-wwb-module-bot-filter.php:433
 msgid "Single-use keys storage: provided by the wwb_bot_filter_key_store filter."
 msgstr ""
 
-#: includes/modules/class-wwb-module-bot-filter.php:437
+#: includes/modules/class-wwb-module-bot-filter.php:438
 msgid "Single-use keys storage: persistent object cache."
 msgstr ""
 
-#: includes/modules/class-wwb-module-bot-filter.php:440
+#: includes/modules/class-wwb-module-bot-filter.php:441
 msgid "Single-use keys storage: APCu."
 msgstr ""
 
 #. translators: %s: directory path.
-#: includes/modules/class-wwb-module-bot-filter.php:445
+#: includes/modules/class-wwb-module-bot-filter.php:446
 #, php-format
 msgid "Single-use keys storage: files in %s, expired keys are purged every day. A persistent object cache or APCu is faster."
 msgstr ""
 
-#: includes/modules/class-wwb-module-bot-filter.php:630
+#: includes/modules/class-wwb-module-bot-filter.php:631
 msgid "Leave this field empty"
 msgstr ""
 
@@ -857,4 +857,58 @@ msgstr ""
 
 #: includes/modules/class-wwb-module-smtp.php:587
 msgid "This test email confirms that your SMTP settings are working."
+msgstr ""
+
+#: includes/modules/class-wwb-module-updates.php:67
+msgid "Updates"
+msgstr ""
+
+#: includes/modules/class-wwb-module-updates.php:85
+msgid "New versions are published as releases of the plugin GitHub repository and appear in Dashboard → Updates like any other plugin, automatic updates included. This is the only feature enabled by default: disable it to stop looking for new versions."
+msgstr ""
+
+#: includes/modules/class-wwb-module-updates.php:96
+msgid "Update channel"
+msgstr ""
+
+#: includes/modules/class-wwb-module-updates.php:110
+msgid "Channel"
+msgstr ""
+
+#: includes/modules/class-wwb-module-updates.php:114
+msgid "Stable: final versions only (recommended)"
+msgstr ""
+
+#: includes/modules/class-wwb-module-updates.php:115
+msgid "Beta: also the pre-release versions, to test them before everybody"
+msgstr ""
+
+#: includes/modules/class-wwb-module-updates.php:117
+msgid "A beta version can contain bugs: only choose this channel on a test website."
+msgstr ""
+
+#: includes/modules/class-wwb-module-updates.php:143
+msgid "Check now"
+msgstr ""
+
+#. translators: %s: installed version.
+#: includes/modules/class-wwb-module-updates.php:151
+#, php-format
+msgid "Installed version: %s. The releases could not be read from GitHub, the next attempt is in 30 minutes."
+msgstr ""
+
+#. translators: 1: installed version, 2: available version, 3: updates screen URL.
+#: includes/modules/class-wwb-module-updates.php:164
+#, php-format
+msgid "Installed version: %1$s. Version %2$s is available in <a href=\"%3$s\">Dashboard → Updates</a>."
+msgstr ""
+
+#. translators: %s: installed version.
+#: includes/modules/class-wwb-module-updates.php:178
+#, php-format
+msgid "Installed version: %s, up to date."
+msgstr ""
+
+#: includes/modules/class-wwb-module-updates.php:392
+msgid "You are not allowed to update plugins."
 msgstr ""

@@ -9,7 +9,9 @@ WordPress plugin bundling the eight features every showcase website ends up need
 * **License:** MIT
 * **Languages:** English (main), French
 
-Every feature has its own settings panel in *Settings → Website Basics*, and **every feature is disabled by default**.
+Every feature has its own settings panel in *Settings → Website Basics*, and **every feature is disabled by default**, except the updates.
+
+**Install:** download `wp-website-basics.zip` from the [latest release](https://github.com/onlinecreation/wp-website-basics/releases/latest) (not the "Source code" archives) and upload it in *Plugins → Add New → Upload Plugin*.
 
 ## Features
 
@@ -92,6 +94,27 @@ Keys are stored in the persistent object cache when there is one, otherwise in A
 
 The settings of the former *Spam trap* module are imported automatically.
 
+## Releases and update channels
+
+The plugin is not on wordpress.org. Its header declares `Update URI: https://github.com/onlinecreation/wp-website-basics`, so WordPress never asks wordpress.org about it (no risk of being replaced by a homonym) and calls the `update_plugins_github.com` filter, answered by the *Updates* module from the GitHub releases API (cached 6 hours, 30 minutes after a failure). Updates then appear in *Dashboard → Updates* and work with WordPress automatic updates.
+
+| Channel | Offered versions |
+| --- | --- |
+| `stable` (default) | The latest release (`/releases/latest`): never drafts nor pre-releases. |
+| `beta` | The highest version among the last 20 releases, pre-releases included. |
+
+The channel is chosen per website in *Settings → Website Basics → Updates*, or forced with the `wwb_update_channel` filter.
+
+To publish a version:
+
+1. Set the version in the plugin header **and** in `WWB_VERSION` (`wp-website-basics.php`), and `Stable tag` in `readme.txt` for a stable version.
+2. Add a `= X.Y.Z =` entry to the changelog of `readme.txt`: it becomes the release notes.
+3. Merge into `main`, then tag and push: `git tag v1.1.0 && git push origin v1.1.0`. A beta is tagged `v1.1.0-beta.1` and published as a pre-release.
+
+The *Release* workflow checks that the tag matches the version, lints the PHP files, builds `wp-website-basics.zip` (with a `wp-website-basics/` folder, `.github` left out) and publishes the release. A release without this asset is ignored by the websites. Never move or reuse a published tag.
+
+The repository must be **public**: websites download the releases anonymously.
+
 ## Development
 
 ```
@@ -102,6 +125,7 @@ includes/class-wwb-module.php  Base module class (settings, defaults, sanitizati
 includes/class-wwb-crypto.php  Encryption of the sensitive settings
 includes/class-wwb-bot-filter-cache-store.php  Object cache key store of the bot filter
 includes/modules/              One file per feature
+.github/workflows/release.yml  Release publication on version tags
 assets/                        Front end and settings screen scripts and styles
 lib/onlc-bot-filter/           Bundled onlcBotFilter library (do not edit)
 languages/                     Translations (English source, French)

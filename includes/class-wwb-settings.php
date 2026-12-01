@@ -200,7 +200,7 @@ class WWB_Settings {
 		<div class="wrap wwb-settings">
 			<header class="wwb-header">
 				<h1><?php esc_html_e( 'Website Basics', 'wp-website-basics' ); ?></h1>
-				<p><?php esc_html_e( 'Every feature is independent and disabled by default: only turn on what your website needs.', 'wp-website-basics' ); ?></p>
+				<p><?php esc_html_e( 'Every feature is independent and, apart from the updates, disabled by default: only turn on what your website needs.', 'wp-website-basics' ); ?></p>
 			</header>
 			<hr class="wp-header-end" />
 

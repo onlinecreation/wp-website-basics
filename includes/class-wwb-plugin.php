@@ -71,6 +71,7 @@ class WWB_Plugin {
 			'WWB_Module_Opcache',
 			'WWB_Module_Smtp',
 			'WWB_Module_Media',
+			'WWB_Module_Updates',
 		);
 
 		/**

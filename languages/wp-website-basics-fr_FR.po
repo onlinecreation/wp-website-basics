@@ -299,7 +299,7 @@ msgstr "Taille de l’image"
 msgid "Include media attached to my content"
 msgstr "Inclure les médias attachés à mes contenus"
 
-#: includes/modules/class-wwb-module-bot-filter.php:630
+#: includes/modules/class-wwb-module-bot-filter.php:631
 msgid "Leave this field empty"
 msgstr "Laissez ce champ vide"
 
@@ -645,10 +645,6 @@ msgstr ""
 msgid "https://onlc.pro"
 msgstr ""
 
-#: includes/class-wwb-settings.php:203
-msgid "Every feature is independent and disabled by default: only turn on what your website needs."
-msgstr "Chaque fonctionnalité est indépendante et désactivée par défaut : n’activez que ce dont votre site a besoin."
-
 #: includes/class-wwb-settings.php:208
 msgid "Features"
 msgstr "Fonctionnalités"
@@ -787,20 +783,20 @@ msgstr "Le filtre anti-robots nécessite PHP 8.2 ou plus récent et ce serveur u
 msgid "Contact Form 7 is not active: its forms will be protected as soon as it is."
 msgstr "Contact Form 7 n’est pas actif : ses formulaires seront protégés dès qu’il le sera."
 
-#: includes/modules/class-wwb-module-bot-filter.php:432
+#: includes/modules/class-wwb-module-bot-filter.php:433
 msgid "Single-use keys storage: provided by the wwb_bot_filter_key_store filter."
 msgstr "Stockage des clés à usage unique : fourni par le filtre wwb_bot_filter_key_store."
 
-#: includes/modules/class-wwb-module-bot-filter.php:437
+#: includes/modules/class-wwb-module-bot-filter.php:438
 msgid "Single-use keys storage: persistent object cache."
 msgstr "Stockage des clés à usage unique : cache objet persistant."
 
-#: includes/modules/class-wwb-module-bot-filter.php:440
+#: includes/modules/class-wwb-module-bot-filter.php:441
 msgid "Single-use keys storage: APCu."
 msgstr "Stockage des clés à usage unique : APCu."
 
 #. translators: %s: directory path.
-#: includes/modules/class-wwb-module-bot-filter.php:445
+#: includes/modules/class-wwb-module-bot-filter.php:446
 #, php-format
 msgid "Single-use keys storage: files in %s, expired keys are purged every day. A persistent object cache or APCu is faster."
 msgstr "Stockage des clés à usage unique : fichiers dans %s, les clés expirées sont purgées chaque jour. Un cache objet persistant ou APCu est plus rapide."
@@ -857,3 +853,61 @@ msgstr "OpenSSL n’est pas disponible sur ce serveur. Définissez plutôt le mo
 #: includes/modules/class-wwb-module-smtp.php:548
 msgid "Save your settings first: the test uses the saved configuration."
 msgstr "Enregistrez d’abord vos réglages : le test utilise la configuration enregistrée."
+
+#: includes/class-wwb-settings.php:203
+msgid "Every feature is independent and, apart from the updates, disabled by default: only turn on what your website needs."
+msgstr "Chaque fonctionnalité est indépendante et, hormis les mises à jour, désactivée par défaut : n’activez que ce dont votre site a besoin."
+
+#: includes/modules/class-wwb-module-updates.php:67
+msgid "Updates"
+msgstr "Mises à jour"
+
+#: includes/modules/class-wwb-module-updates.php:85
+msgid "New versions are published as releases of the plugin GitHub repository and appear in Dashboard → Updates like any other plugin, automatic updates included. This is the only feature enabled by default: disable it to stop looking for new versions."
+msgstr "Les nouvelles versions sont publiées comme releases du dépôt GitHub de l’extension et apparaissent dans Tableau de bord → Mises à jour comme pour toute autre extension, mises à jour automatiques comprises. C’est la seule fonctionnalité activée par défaut : désactivez-la pour ne plus chercher de nouvelles versions."
+
+#: includes/modules/class-wwb-module-updates.php:96
+msgid "Update channel"
+msgstr "Canal de mise à jour"
+
+#: includes/modules/class-wwb-module-updates.php:110
+msgid "Channel"
+msgstr "Canal"
+
+#: includes/modules/class-wwb-module-updates.php:114
+msgid "Stable: final versions only (recommended)"
+msgstr "Stable : versions finales uniquement (recommandé)"
+
+#: includes/modules/class-wwb-module-updates.php:115
+msgid "Beta: also the pre-release versions, to test them before everybody"
+msgstr "Bêta : aussi les préversions, pour les tester avant tout le monde"
+
+#: includes/modules/class-wwb-module-updates.php:117
+msgid "A beta version can contain bugs: only choose this channel on a test website."
+msgstr "Une version bêta peut contenir des bugs : ne choisissez ce canal que sur un site de test."
+
+#: includes/modules/class-wwb-module-updates.php:143
+msgid "Check now"
+msgstr "Vérifier maintenant"
+
+#. translators: %s: installed version.
+#: includes/modules/class-wwb-module-updates.php:151
+#, php-format
+msgid "Installed version: %s. The releases could not be read from GitHub, the next attempt is in 30 minutes."
+msgstr "Version installée : %s. Les releases n’ont pas pu être lues sur GitHub, nouvel essai dans 30 minutes."
+
+#. translators: 1: installed version, 2: available version, 3: updates screen URL.
+#: includes/modules/class-wwb-module-updates.php:164
+#, php-format
+msgid "Installed version: %1$s. Version %2$s is available in <a href=\"%3$s\">Dashboard → Updates</a>."
+msgstr "Version installée : %1$s. La version %2$s est disponible dans <a href=\"%3$s\">Tableau de bord → Mises à jour</a>."
+
+#. translators: %s: installed version.
+#: includes/modules/class-wwb-module-updates.php:178
+#, php-format
+msgid "Installed version: %s, up to date."
+msgstr "Version installée : %s, à jour."
+
+#: includes/modules/class-wwb-module-updates.php:392
+msgid "You are not allowed to update plugins."
+msgstr "Vous n’avez pas l’autorisation de mettre à jour les extensions."

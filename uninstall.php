@@ -19,6 +19,7 @@ $wwb_options = array(
 	'wwb_opcache',
 	'wwb_smtp',
 	'wwb_media',
+	'wwb_updates',
 	'wwb_logo_showcase_used',
 	'wwb_smtp_archive_used',
 );
@@ -27,6 +28,8 @@ foreach ( $wwb_options as $wwb_option ) {
 	delete_option( $wwb_option );
 }
 
+delete_site_transient( 'wwb_update_release_stable' );
+delete_site_transient( 'wwb_update_release_beta' );
 wp_clear_scheduled_hook( 'wwb_cleanup_email_archive' );
 wp_clear_scheduled_hook( 'wwb_bot_filter_purge' );
 

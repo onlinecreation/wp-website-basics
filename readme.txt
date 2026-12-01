@@ -69,6 +69,8 @@ The plugin does not submit site content to third-party services. By default, vis
 2. Activate the plugin.
 3. Go to *Settings → Website Basics* and enable the features you need, one tab per feature.
 
+Download the plugin from the *Releases* page of its GitHub repository: take the `wp-website-basics.zip` asset, not the "Source code" archives, whose folder name would break the updates.
+
 == Frequently Asked Questions ==
 
 = Are the features enabled after activation? =
@@ -78,6 +80,10 @@ No. Every feature is disabled by default, you choose the ones you want in *Setti
 = Do the protected email addresses work without JavaScript? =
 
 No, and that is the point: without JavaScript the address stays a katakana string. You can display a custom placeholder instead of the katakana characters.
+
+= How is the plugin updated? =
+
+It is not hosted on wordpress.org: new versions are published as releases of its GitHub repository and appear in *Dashboard → Updates* like any other plugin, automatic updates included. In *Settings → Website Basics → Updates*, the beta channel also offers the pre-release versions; keep the stable channel on production websites.
 
 = Does the media separation hide the files from the front-end? =
 
@@ -99,9 +105,7 @@ Contact Form 7 forms, and the login, registration and lost password forms of wp-
 
 == Changelog ==
 
-= Unreleased =
-* The spam trap is replaced by the onlcBotFilter bot filter (PHP 8.2+), its settings are imported.
-* New settings screen: navigation with the state of every feature, settings grouped in sections, main switch, dependent options hidden.
-
 = 1.0.0 =
-* Initial release: comments disabling, unsecure API disabling, email encryption, logo showcase, spam trap, OPcache clearing, SMTP sending and media separation.
+* First release: comments disabling, unsecure API disabling, email encryption, logo showcase, bot filter (onlcBotFilter 1.0.1, PHP 8.2+), OPcache clearing, SMTP sending and media separation.
+* Settings screen with a navigation showing the state of every feature, settings grouped in sections and a main switch per feature.
+* Updates from the GitHub releases of the plugin, with a stable and a beta channel.
