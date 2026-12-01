@@ -109,6 +109,7 @@ Contact Form 7 forms, and the login, registration and lost password forms of wp-
 * Add a private, read-only SMTP archive with configurable reader roles and administrator-only deletion.
 * Show recipients in the archive list, and sender, headers, message body and raw source in the message view.
 * Keep SMTP settings accessible when archiving is enabled.
+* Rename the "Comments" settings tab to "No comments" ("Pas de commentaires" in French), which says what the feature does.
 
 = 1.0.0 =
 * First release: comments disabling, unsecure API disabling, email encryption, logo showcase, bot filter (onlcBotFilter 1.0.1, PHP 8.2+), OPcache clearing, SMTP sending and media separation.

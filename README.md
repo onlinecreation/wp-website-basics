@@ -17,7 +17,7 @@ Every feature has its own settings panel in *Settings → All-in-one basics*, an
 
 | Feature | What it does |
 | --- | --- |
-| **Comments** | One click and nobody can comment anything: comments and pingbacks closed everywhere, existing comments hidden, comment REST routes closed, admin screens removed. |
+| **No comments** | One click and nobody can comment anything: comments and pingbacks closed everywhere, existing comments hidden, comment REST routes closed, admin screens removed. |
 | **Unsecure API** | Disables XML-RPC, restricts the REST API to logged in users (with an allowed namespaces list), blocks the users route and the `?author=1` enumeration, removes the API traces from the `<head>`, can disable application passwords. |
 | **Email encryption** | Every email address is reversed and replaced by random katakana characters server-side, then restored by JavaScript as a `mailto:` link with a copy button. |
 | **Logo showcase** | A *Logos* post type (title, image, url, order) with a *Group* taxonomy and the `[logoshowcase]` shortcode, rendered with [SwiperJS](https://swiperjs.com/), loaded only where the shortcode is used. |

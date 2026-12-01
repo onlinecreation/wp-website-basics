@@ -25,7 +25,7 @@ class WWB_Module_Comments extends WWB_Module {
 	 * @return string
 	 */
 	public function get_title() {
-		return __( 'Comments', 'wp-website-basics' );
+		return __( 'No comments', 'wp-website-basics' );
 	}
 
 	/**

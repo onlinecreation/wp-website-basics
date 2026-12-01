@@ -13,11 +13,11 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Domain: wp-website-basics\n"
 
-#: includes/modules/class-wwb-module-smtp.php:432
+#: includes/modules/class-wwb-module-smtp.php:485
 msgid "(no subject)"
 msgstr "(sans objet)"
 
-#: includes/modules/class-wwb-module-smtp.php:201
+#: includes/modules/class-wwb-module-smtp.php:202
 msgid "0 keeps the archive forever."
 msgstr "0 conserve les archives indéfiniment."
 
@@ -95,15 +95,15 @@ msgstr "Toute taille d’image enregistrée dans WordPress : thumbnail, medium, 
 msgid "Applies the same rule to /wp-json/wp/v2/media, used by the block editor and headless front-ends."
 msgstr "Applique la même règle à /wp-json/wp/v2/media, utilisée par l’éditeur de blocs et les front-ends découplés."
 
-#: includes/modules/class-wwb-module-smtp.php:196
+#: includes/modules/class-wwb-module-smtp.php:197
 msgid "Archive retention (days)"
 msgstr "Durée de conservation des archives (jours)"
 
-#: includes/modules/class-wwb-module-smtp.php:206
+#: includes/modules/class-wwb-module-smtp.php:207
 msgid "Archive the message body"
 msgstr "Archiver le corps du message"
 
-#: includes/modules/class-wwb-module-smtp.php:188
+#: includes/modules/class-wwb-module-smtp.php:180
 msgid "Archive the sent emails"
 msgstr "Archiver les e-mails envoyés"
 
@@ -115,8 +115,8 @@ msgstr "Flèches"
 msgid "Attachment pages (/?attachment_id=123) return a 404 for everybody but the owner and the exempt users. Visitors who are not logged in never see them."
 msgstr "Les pages de fichiers joints (/?attachment_id=123) renvoient une erreur 404 à tout le monde sauf au propriétaire et aux utilisateurs exemptés. Les visiteurs non connectés ne les voient jamais."
 
-#: includes/modules/class-wwb-module-smtp.php:96
-#: includes/modules/class-wwb-module-smtp.php:144
+#: includes/modules/class-wwb-module-smtp.php:88
+#: includes/modules/class-wwb-module-smtp.php:136
 msgid "Authentication"
 msgstr "Authentification"
 
@@ -163,10 +163,6 @@ msgstr "Liste, séparée par des virgules, des espaces de noms REST qui restent 
 #: includes/modules/class-wwb-module-media.php:89
 msgid "Comma separated list of role slugs that also keep access to every media (for example: shop_manager, seo_manager)."
 msgstr "Liste, séparée par des virgules, des identifiants de rôles qui conservent eux aussi l’accès à tous les médias (par exemple : shop_manager, seo_manager)."
-
-#: includes/modules/class-wwb-module-comments.php:28
-msgid "Comments"
-msgstr "Commentaires"
 
 #: includes/modules/class-wwb-module-comments.php:74
 msgid "Comments already published are not displayed on the front end anymore."
@@ -220,16 +216,13 @@ msgstr "La modification ou la suppression d’un média appartenant à quelqu’
 msgid "Editors and administrators"
 msgstr "Éditeurs et administrateurs"
 
-#: includes/modules/class-wwb-module-smtp.php:383
-msgid "Email"
-msgstr "E-mail"
-
 #: includes/modules/class-wwb-module-email-encryption.php:46
 msgid "Email encryption"
 msgstr "Chiffrement des e-mails"
 
-#: includes/modules/class-wwb-module-smtp.php:382
-#: includes/modules/class-wwb-module-smtp.php:384
+#: includes/class-wwb-email-archive.php:46
+#: includes/class-wwb-email-archive.php:47
+#: includes/class-wwb-email-archive.php:125
 msgid "Emails"
 msgstr "E-mails"
 
@@ -241,7 +234,7 @@ msgstr "Activer cette fonctionnalité"
 msgid "Every email address found in the page is reversed and replaced by random katakana characters before the page is sent. Visitors get the address back through JavaScript, with a mailto link and a one click copy button, while harvesting robots only read Japanese noise."
 msgstr "Chaque adresse e-mail trouvée dans la page est inversée puis remplacée par des katakanas aléatoires avant l’envoi de la page. Les visiteurs récupèrent l’adresse grâce à JavaScript, avec un lien mailto et un bouton de copie en un clic, tandis que les robots collecteurs ne lisent que du bruit japonais."
 
-#: includes/modules/class-wwb-module-smtp.php:191
+#: includes/modules/class-wwb-module-smtp.php:183
 msgid "Every message is stored as a private \"Emails\" post, together with its sending status."
 msgstr "Chaque message est enregistré comme un contenu privé « E-mails », avec son statut d’envoi."
 
@@ -257,15 +250,15 @@ msgstr "Filtre le mode liste, le mode grille et la fenêtre de sélection de mé
 msgid "Fix the media counters"
 msgstr "Corriger les compteurs de médias"
 
-#: includes/modules/class-wwb-module-smtp.php:181
+#: includes/modules/class-wwb-module-smtp.php:173
 msgid "Force the from address"
 msgstr "Forcer l’adresse d’expéditeur"
 
-#: includes/modules/class-wwb-module-smtp.php:169
+#: includes/modules/class-wwb-module-smtp.php:161
 msgid "From address"
 msgstr "Adresse de l’expéditeur"
 
-#: includes/modules/class-wwb-module-smtp.php:175
+#: includes/modules/class-wwb-module-smtp.php:167
 msgid "From name"
 msgstr "Nom de l’expéditeur"
 
@@ -318,7 +311,7 @@ msgstr "Classes CSS du lien"
 msgid "Link target"
 msgstr "Cible du lien"
 
-#: includes/modules/class-wwb-module-smtp.php:212
+#: includes/modules/class-wwb-module-smtp.php:214
 msgid "Log the SMTP dialog"
 msgstr "Journaliser le dialogue SMTP"
 
@@ -360,7 +353,7 @@ msgstr "Nombre minimum d’interactions"
 msgid "New logo"
 msgstr "Nouveau logo"
 
-#: includes/modules/class-wwb-module-smtp.php:386
+#: includes/class-wwb-email-archive.php:146
 msgid "No email archived"
 msgstr "Aucun e-mail archivé"
 
@@ -372,8 +365,8 @@ msgstr "Aucun logo trouvé"
 msgid "No logo found in the bin"
 msgstr "Aucun logo trouvé dans la corbeille"
 
-#: includes/modules/class-wwb-module-smtp.php:137
-#: includes/modules/class-wwb-module-smtp.php:148
+#: includes/modules/class-wwb-module-smtp.php:129
+#: includes/modules/class-wwb-module-smtp.php:140
 msgid "None"
 msgstr "Aucune"
 
@@ -409,15 +402,15 @@ msgstr "Un clic et plus personne ne pourra commenter quoi que ce soit : les comm
 msgid "Only administrators flush the object cache, editors always stay limited to the OPcache."
 msgstr "Seuls les administrateurs vident le cache d’objets, les éditeurs restent toujours limités à l’OPcache."
 
-#: includes/modules/class-wwb-module-smtp.php:229
+#: includes/modules/class-wwb-module-smtp.php:231
 msgid "OpenSSL is not available on this server, the password would be stored in clear text in the database: define it with the WWB_SMTP_PASSWORD constant in wp-config.php instead."
 msgstr "OpenSSL n’est pas disponible sur ce serveur, le mot de passe serait stocké en clair dans la base de données : définissez-le plutôt avec la constante WWB_SMTP_PASSWORD dans wp-config.php."
 
-#: includes/modules/class-wwb-module-smtp.php:184
+#: includes/modules/class-wwb-module-smtp.php:176
 msgid "Override the sender chosen by the other plugins, which is often required by SMTP providers."
 msgstr "Remplace l’expéditeur choisi par les autres extensions, ce qui est souvent exigé par les fournisseurs SMTP."
 
-#: includes/modules/class-wwb-module-smtp.php:162
+#: includes/modules/class-wwb-module-smtp.php:154
 msgid "Password"
 msgstr "Mot de passe"
 
@@ -425,7 +418,7 @@ msgstr "Mot de passe"
 msgid "Placeholder"
 msgstr "Texte de remplacement"
 
-#: includes/modules/class-wwb-module-smtp.php:125
+#: includes/modules/class-wwb-module-smtp.php:117
 msgid "Port"
 msgstr "Port"
 
@@ -445,7 +438,9 @@ msgstr "Protéger les médias des autres utilisateurs"
 msgid "Recalculates the \"All / Images / Audio…\" counters of the media screen so that they match what the user really sees."
 msgstr "Recalcule les compteurs « Tous / Images / Audio… » de l’écran des médias pour qu’ils correspondent à ce que l’utilisateur voit réellement."
 
-#: includes/modules/class-wwb-module-smtp.php:559
+#: includes/class-wwb-email-archive.php:133
+#: includes/class-wwb-email-archive.php:188
+#: includes/modules/class-wwb-module-smtp.php:597
 msgid "Recipient"
 msgstr "Destinataire"
 
@@ -485,19 +480,19 @@ msgstr "Restreindre la route REST des médias"
 msgid "Restrict the media library"
 msgstr "Restreindre la médiathèque"
 
-#: includes/modules/class-wwb-module-smtp.php:64
+#: includes/modules/class-wwb-module-smtp.php:56
 msgid "SMTP"
 msgstr "SMTP"
 
-#: includes/modules/class-wwb-module-smtp.php:119
+#: includes/modules/class-wwb-module-smtp.php:111
 msgid "SMTP host"
 msgstr "Serveur SMTP"
 
-#: includes/modules/class-wwb-module-smtp.php:139
+#: includes/modules/class-wwb-module-smtp.php:131
 msgid "SSL/TLS"
 msgstr "SSL/TLS"
 
-#: includes/modules/class-wwb-module-smtp.php:138
+#: includes/modules/class-wwb-module-smtp.php:130
 msgid "STARTTLS"
 msgstr "STARTTLS"
 
@@ -505,27 +500,23 @@ msgstr "STARTTLS"
 msgid "Scope"
 msgstr "Portée"
 
-#: includes/modules/class-wwb-module-smtp.php:385
-msgid "Search emails"
-msgstr "Rechercher des e-mails"
-
 #: includes/modules/class-wwb-module-logo-showcase.php:242
 msgid "Search logos"
 msgstr "Rechercher des logos"
 
-#: includes/modules/class-wwb-module-smtp.php:133
+#: includes/modules/class-wwb-module-smtp.php:125
 msgid "Security"
 msgstr "Sécurité"
 
-#: includes/modules/class-wwb-module-smtp.php:547
+#: includes/modules/class-wwb-module-smtp.php:585
 msgid "Send a test email"
 msgstr "Envoyer un e-mail de test"
 
-#: includes/modules/class-wwb-module-smtp.php:73
+#: includes/modules/class-wwb-module-smtp.php:65
 msgid "Send the WordPress emails through your own SMTP server instead of the PHP mail() function, which improves deliverability, and optionally keep a copy of every message as a private post type."
 msgstr "Envoyez les e-mails de WordPress via votre propre serveur SMTP plutôt qu’avec la fonction PHP mail(), ce qui améliore la délivrabilité, et conservez au besoin une copie de chaque message dans un type de contenu privé."
 
-#: includes/modules/class-wwb-module-smtp.php:562
+#: includes/modules/class-wwb-module-smtp.php:600
 msgid "Send the test email"
 msgstr "Envoyer l’e-mail de test"
 
@@ -534,7 +525,7 @@ msgstr "Envoyer l’e-mail de test"
 msgid "Settings"
 msgstr "Réglages"
 
-#: includes/modules/class-wwb-module-smtp.php:226
+#: includes/modules/class-wwb-module-smtp.php:228
 msgid "Stored encrypted with your WordPress salts. Leave empty to keep the current password. It can also be defined with the WWB_SMTP_PASSWORD constant in wp-config.php."
 msgstr "Stocké chiffré avec les clés de sécurité de WordPress. Laissez vide pour conserver le mot de passe actuel. Il peut aussi être défini avec la constante WWB_SMTP_PASSWORD dans wp-config.php."
 
@@ -550,11 +541,11 @@ msgstr "URL du script Swiper"
 msgid "Swiper stylesheet URL"
 msgstr "URL de la feuille de styles Swiper"
 
-#: includes/modules/class-wwb-module-smtp.php:586
+#: includes/modules/class-wwb-module-smtp.php:624
 msgid "Test email from your website"
 msgstr "E-mail de test de votre site"
 
-#: includes/modules/class-wwb-module-smtp.php:552
+#: includes/modules/class-wwb-module-smtp.php:590
 msgid "Test email sent."
 msgstr "E-mail de test envoyé."
 
@@ -566,7 +557,7 @@ msgstr "Texte affiché avant que JavaScript ne restaure l’adresse. Laissez vid
 msgid "The REST API is restricted to authenticated users on this website."
 msgstr "L’API REST est réservée aux utilisateurs authentifiés sur ce site."
 
-#: includes/modules/class-wwb-module-smtp.php:554
+#: includes/modules/class-wwb-module-smtp.php:592
 msgid "The test email could not be sent, check your settings and your debug log."
 msgstr "L’e-mail de test n’a pas pu être envoyé, vérifiez vos réglages et votre journal de débogage."
 
@@ -574,7 +565,7 @@ msgstr "L’e-mail de test n’a pas pu être envoyé, vérifiez vos réglages e
 msgid "The whole page mode buffers the front end output and protects addresses printed by the theme too."
 msgstr "Le mode page entière met en tampon la sortie du site et protège aussi les adresses affichées par le thème."
 
-#: includes/modules/class-wwb-module-smtp.php:587
+#: includes/modules/class-wwb-module-smtp.php:625
 msgid "This test email confirms that your SMTP settings are working."
 msgstr "Cet e-mail de test confirme que vos réglages SMTP fonctionnent."
 
@@ -590,7 +581,7 @@ msgstr "API non sécurisées"
 msgid "Use the featured image for the logo and the \"Order\" attribute to sort the slides."
 msgstr "Utilisez l’image mise en avant pour le logo et l’attribut « Ordre » pour trier les diapositives."
 
-#: includes/modules/class-wwb-module-smtp.php:156
+#: includes/modules/class-wwb-module-smtp.php:148
 msgid "Username"
 msgstr "Identifiant"
 
@@ -610,7 +601,7 @@ msgstr "Lorsque la case est décochée, une bordure est affichée autour de chaq
 msgid "Whole page (recommended)"
 msgstr "Page entière (recommandé)"
 
-#: includes/modules/class-wwb-module-smtp.php:215
+#: includes/modules/class-wwb-module-smtp.php:217
 msgid "Writes the SMTP conversation in the WordPress debug log, useful to troubleshoot a connection."
 msgstr "Écrit la conversation SMTP dans le journal de débogage de WordPress, utile pour diagnostiquer une connexion."
 
@@ -618,7 +609,7 @@ msgstr "Écrit la conversation SMTP dans le journal de débogage de WordPress, u
 msgid "You are not allowed to clear the OPcache."
 msgstr "Vous n’avez pas l’autorisation de vider l’OPcache."
 
-#: includes/modules/class-wwb-module-smtp.php:575
+#: includes/modules/class-wwb-module-smtp.php:613
 msgid "You are not allowed to send a test email."
 msgstr "Vous n’avez pas l’autorisation d’envoyer un e-mail de test."
 
@@ -827,27 +818,28 @@ msgstr "Qui garde toute la médiathèque"
 msgid "What is restricted"
 msgstr "Ce qui est restreint"
 
-#: includes/modules/class-wwb-module-smtp.php:93
+#: includes/modules/class-wwb-module-smtp.php:85
 msgid "Server"
 msgstr "Serveur"
 
-#: includes/modules/class-wwb-module-smtp.php:99
+#: includes/class-wwb-email-archive.php:186
+#: includes/modules/class-wwb-module-smtp.php:91
 msgid "Sender"
 msgstr "Expéditeur"
 
-#: includes/modules/class-wwb-module-smtp.php:102
+#: includes/modules/class-wwb-module-smtp.php:94
 msgid "Archive"
 msgstr "Archives"
 
-#: includes/modules/class-wwb-module-smtp.php:105
+#: includes/modules/class-wwb-module-smtp.php:97
 msgid "Troubleshooting"
 msgstr "Dépannage"
 
-#: includes/modules/class-wwb-module-smtp.php:300
+#: includes/modules/class-wwb-module-smtp.php:305
 msgid "OpenSSL is not available on this server. Define the SMTP password with the WWB_SMTP_PASSWORD constant in wp-config.php instead."
 msgstr "OpenSSL n’est pas disponible sur ce serveur. Définissez plutôt le mot de passe SMTP avec la constante WWB_SMTP_PASSWORD dans wp-config.php."
 
-#: includes/modules/class-wwb-module-smtp.php:548
+#: includes/modules/class-wwb-module-smtp.php:586
 msgid "Save your settings first: the test uses the saved configuration."
 msgstr "Enregistrez d’abord vos réglages : le test utilise la configuration enregistrée."
 
@@ -937,7 +929,8 @@ msgstr "E-mail archivé supprimé."
 msgid "Subject"
 msgstr "Objet"
 
-#: includes/class-wwb-email-archive.php:134 includes/class-wwb-email-archive.php:190
+#: includes/class-wwb-email-archive.php:134
+#: includes/class-wwb-email-archive.php:190
 msgid "Date"
 msgstr "Date"
 
@@ -949,7 +942,8 @@ msgstr "Pages de l’archive des e-mails"
 msgid "Back to emails"
 msgstr "Retour aux e-mails"
 
-#: includes/class-wwb-email-archive.php:187 includes/class-wwb-email-archive.php:189
+#: includes/class-wwb-email-archive.php:187
+#: includes/class-wwb-email-archive.php:189
 msgid "Unavailable"
 msgstr "Indisponible"
 
@@ -988,3 +982,7 @@ msgstr "Vous ne pouvez pas supprimer les e-mails archivés."
 #: includes/class-wwb-email-archive.php:253
 msgid "The archived email could not be deleted."
 msgstr "La suppression de l’e-mail archivé a échoué."
+
+#: includes/modules/class-wwb-module-comments.php:28
+msgid "No comments"
+msgstr "Pas de commentaires"
