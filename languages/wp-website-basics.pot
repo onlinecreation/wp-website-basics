@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-01T08:56:55+00:00\n"
+"POT-Creation-Date: 2026-12-01T11:33:22+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wp-website-basics\n"
@@ -40,6 +40,97 @@ msgstr ""
 #. Author URI of the plugin
 #: wp-website-basics.php
 msgid "https://onlc.pro"
+msgstr ""
+
+#: includes/class-wwb-email-archive.php:46
+#: includes/class-wwb-email-archive.php:47
+#: includes/class-wwb-email-archive.php:125
+msgid "Emails"
+msgstr ""
+
+#: includes/class-wwb-email-archive.php:65
+msgid "You cannot read the email archive."
+msgstr ""
+
+#: includes/class-wwb-email-archive.php:88
+msgid "Archived email not found."
+msgstr ""
+
+#: includes/class-wwb-email-archive.php:127
+msgid "Archived email deleted."
+msgstr ""
+
+#: includes/class-wwb-email-archive.php:132
+msgid "Subject"
+msgstr ""
+
+#: includes/class-wwb-email-archive.php:133
+#: includes/class-wwb-email-archive.php:188
+#: includes/modules/class-wwb-module-smtp.php:597
+msgid "Recipient"
+msgstr ""
+
+#: includes/class-wwb-email-archive.php:134
+#: includes/class-wwb-email-archive.php:190
+msgid "Date"
+msgstr ""
+
+#: includes/class-wwb-email-archive.php:146
+msgid "No email archived"
+msgstr ""
+
+#: includes/class-wwb-email-archive.php:161
+msgid "Email archive pages"
+msgstr ""
+
+#: includes/class-wwb-email-archive.php:183
+msgid "Back to emails"
+msgstr ""
+
+#: includes/class-wwb-email-archive.php:186
+#: includes/modules/class-wwb-module-smtp.php:91
+msgid "Sender"
+msgstr ""
+
+#: includes/class-wwb-email-archive.php:187
+#: includes/class-wwb-email-archive.php:189
+msgid "Unavailable"
+msgstr ""
+
+#: includes/class-wwb-email-archive.php:197
+msgid "Message body"
+msgstr ""
+
+#: includes/class-wwb-email-archive.php:199
+msgid "No message body was archived."
+msgstr ""
+
+#: includes/class-wwb-email-archive.php:212
+msgid "Other headers"
+msgstr ""
+
+#: includes/class-wwb-email-archive.php:217
+msgid "No additional headers were archived."
+msgstr ""
+
+#: includes/class-wwb-email-archive.php:223
+msgid "Raw message source"
+msgstr ""
+
+#: includes/class-wwb-email-archive.php:227
+msgid "No raw source was archived for this email."
+msgstr ""
+
+#: includes/class-wwb-email-archive.php:236
+msgid "Delete permanently"
+msgstr ""
+
+#: includes/class-wwb-email-archive.php:245
+msgid "You cannot delete archived emails."
+msgstr ""
+
+#: includes/class-wwb-email-archive.php:253
+msgid "The archived email could not be deleted."
 msgstr ""
 
 #: includes/class-wwb-settings.php:82
@@ -284,7 +375,7 @@ msgid "Leave this field empty"
 msgstr ""
 
 #: includes/modules/class-wwb-module-comments.php:28
-msgid "Comments"
+msgid "No comments"
 msgstr ""
 
 #: includes/modules/class-wwb-module-comments.php:37
@@ -681,178 +772,165 @@ msgstr ""
 msgid "OPcache is not enabled on this server."
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:64
+#: includes/modules/class-wwb-module-smtp.php:56
 msgid "SMTP"
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:73
+#: includes/modules/class-wwb-module-smtp.php:65
 msgid "Send the WordPress emails through your own SMTP server instead of the PHP mail() function, which improves deliverability, and optionally keep a copy of every message as a private post type."
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:93
+#: includes/modules/class-wwb-module-smtp.php:85
 msgid "Server"
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:96
-#: includes/modules/class-wwb-module-smtp.php:144
+#: includes/modules/class-wwb-module-smtp.php:88
+#: includes/modules/class-wwb-module-smtp.php:136
 msgid "Authentication"
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:99
-msgid "Sender"
-msgstr ""
-
-#: includes/modules/class-wwb-module-smtp.php:102
+#: includes/modules/class-wwb-module-smtp.php:94
 msgid "Archive"
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:105
+#: includes/modules/class-wwb-module-smtp.php:97
 msgid "Troubleshooting"
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:119
+#: includes/modules/class-wwb-module-smtp.php:111
 msgid "SMTP host"
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:125
+#: includes/modules/class-wwb-module-smtp.php:117
 msgid "Port"
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:133
+#: includes/modules/class-wwb-module-smtp.php:125
 msgid "Security"
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:137
-#: includes/modules/class-wwb-module-smtp.php:148
+#: includes/modules/class-wwb-module-smtp.php:129
+#: includes/modules/class-wwb-module-smtp.php:140
 msgid "None"
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:138
+#: includes/modules/class-wwb-module-smtp.php:130
 msgid "STARTTLS"
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:139
+#: includes/modules/class-wwb-module-smtp.php:131
 msgid "SSL/TLS"
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:156
+#: includes/modules/class-wwb-module-smtp.php:148
 msgid "Username"
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:162
+#: includes/modules/class-wwb-module-smtp.php:154
 msgid "Password"
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:169
+#: includes/modules/class-wwb-module-smtp.php:161
 msgid "From address"
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:175
+#: includes/modules/class-wwb-module-smtp.php:167
 msgid "From name"
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:181
+#: includes/modules/class-wwb-module-smtp.php:173
 msgid "Force the from address"
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:184
+#: includes/modules/class-wwb-module-smtp.php:176
 msgid "Override the sender chosen by the other plugins, which is often required by SMTP providers."
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:188
+#: includes/modules/class-wwb-module-smtp.php:180
 msgid "Archive the sent emails"
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:191
+#: includes/modules/class-wwb-module-smtp.php:183
 msgid "Every message is stored as a private \"Emails\" post, together with its sending status."
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:196
+#: includes/modules/class-wwb-module-smtp.php:188
+msgid "Roles allowed to read the archive"
+msgstr ""
+
+#: includes/modules/class-wwb-module-smtp.php:192
+msgid "Selected roles can read all archived emails. Users who can manage settings always have access and can also delete emails."
+msgstr ""
+
+#: includes/modules/class-wwb-module-smtp.php:197
 msgid "Archive retention (days)"
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:201
+#: includes/modules/class-wwb-module-smtp.php:202
 msgid "0 keeps the archive forever."
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:206
+#: includes/modules/class-wwb-module-smtp.php:207
 msgid "Archive the message body"
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:212
+#: includes/modules/class-wwb-module-smtp.php:210
+msgid "Also keeps the original MIME source of successful sends, including any encoded attachments."
+msgstr ""
+
+#: includes/modules/class-wwb-module-smtp.php:214
 msgid "Log the SMTP dialog"
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:215
+#: includes/modules/class-wwb-module-smtp.php:217
 msgid "Writes the SMTP conversation in the WordPress debug log, useful to troubleshoot a connection."
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:226
+#: includes/modules/class-wwb-module-smtp.php:228
 msgid "Stored encrypted with your WordPress salts. Leave empty to keep the current password. It can also be defined with the WWB_SMTP_PASSWORD constant in wp-config.php."
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:229
+#: includes/modules/class-wwb-module-smtp.php:231
 msgid "OpenSSL is not available on this server, the password would be stored in clear text in the database: define it with the WWB_SMTP_PASSWORD constant in wp-config.php instead."
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:300
+#: includes/modules/class-wwb-module-smtp.php:305
 msgid "OpenSSL is not available on this server. Define the SMTP password with the WWB_SMTP_PASSWORD constant in wp-config.php instead."
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:382
-#: includes/modules/class-wwb-module-smtp.php:384
-msgid "Emails"
-msgstr ""
-
-#: includes/modules/class-wwb-module-smtp.php:383
-msgid "Email"
-msgstr ""
-
-#: includes/modules/class-wwb-module-smtp.php:385
-msgid "Search emails"
-msgstr ""
-
-#: includes/modules/class-wwb-module-smtp.php:386
-msgid "No email archived"
-msgstr ""
-
-#: includes/modules/class-wwb-module-smtp.php:432
+#: includes/modules/class-wwb-module-smtp.php:485
 msgid "(no subject)"
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:547
+#: includes/modules/class-wwb-module-smtp.php:585
 msgid "Send a test email"
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:548
+#: includes/modules/class-wwb-module-smtp.php:586
 msgid "Save your settings first: the test uses the saved configuration."
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:552
+#: includes/modules/class-wwb-module-smtp.php:590
 msgid "Test email sent."
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:554
+#: includes/modules/class-wwb-module-smtp.php:592
 msgid "The test email could not be sent, check your settings and your debug log."
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:559
-msgid "Recipient"
-msgstr ""
-
-#: includes/modules/class-wwb-module-smtp.php:562
+#: includes/modules/class-wwb-module-smtp.php:600
 msgid "Send the test email"
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:575
+#: includes/modules/class-wwb-module-smtp.php:613
 msgid "You are not allowed to send a test email."
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:586
+#: includes/modules/class-wwb-module-smtp.php:624
 msgid "Test email from your website"
 msgstr ""
 
-#: includes/modules/class-wwb-module-smtp.php:587
+#: includes/modules/class-wwb-module-smtp.php:625
 msgid "This test email confirms that your SMTP settings are working."
 msgstr ""
 
@@ -908,84 +986,4 @@ msgstr ""
 
 #: includes/modules/class-wwb-module-updates.php:392
 msgid "You are not allowed to update plugins."
-msgstr ""
-
-#: includes/modules/class-wwb-module-smtp.php:188
-msgid "Roles allowed to read the archive"
-msgstr ""
-
-#: includes/modules/class-wwb-module-smtp.php:192
-msgid "Selected roles can read all archived emails. Users who can manage settings always have access and can also delete emails."
-msgstr ""
-
-#: includes/modules/class-wwb-module-smtp.php:210
-msgid "Also keeps the original MIME source of successful sends, including any encoded attachments."
-msgstr ""
-
-#: includes/class-wwb-email-archive.php:65
-msgid "You cannot read the email archive."
-msgstr ""
-
-#: includes/class-wwb-email-archive.php:88
-msgid "Archived email not found."
-msgstr ""
-
-#: includes/class-wwb-email-archive.php:127
-msgid "Archived email deleted."
-msgstr ""
-
-#: includes/class-wwb-email-archive.php:132
-msgid "Subject"
-msgstr ""
-
-#: includes/class-wwb-email-archive.php:134 includes/class-wwb-email-archive.php:190
-msgid "Date"
-msgstr ""
-
-#: includes/class-wwb-email-archive.php:161
-msgid "Email archive pages"
-msgstr ""
-
-#: includes/class-wwb-email-archive.php:183
-msgid "Back to emails"
-msgstr ""
-
-#: includes/class-wwb-email-archive.php:187 includes/class-wwb-email-archive.php:189
-msgid "Unavailable"
-msgstr ""
-
-#: includes/class-wwb-email-archive.php:197
-msgid "Message body"
-msgstr ""
-
-#: includes/class-wwb-email-archive.php:199
-msgid "No message body was archived."
-msgstr ""
-
-#: includes/class-wwb-email-archive.php:212
-msgid "Other headers"
-msgstr ""
-
-#: includes/class-wwb-email-archive.php:217
-msgid "No additional headers were archived."
-msgstr ""
-
-#: includes/class-wwb-email-archive.php:223
-msgid "Raw message source"
-msgstr ""
-
-#: includes/class-wwb-email-archive.php:227
-msgid "No raw source was archived for this email."
-msgstr ""
-
-#: includes/class-wwb-email-archive.php:236
-msgid "Delete permanently"
-msgstr ""
-
-#: includes/class-wwb-email-archive.php:245
-msgid "You cannot delete archived emails."
-msgstr ""
-
-#: includes/class-wwb-email-archive.php:253
-msgid "The archived email could not be deleted."
 msgstr ""
