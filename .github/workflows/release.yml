@@ -29,7 +29,7 @@ jobs:
         run: find . -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n1 php -l
 
       - name: Build the plugin zip
-        run: git archive --format=zip --prefix=wp-website-basics/ -o wp-website-basics.zip "$GITHUB_REF_NAME"
+        run: git archive --format=zip --prefix=wp-website-basics/ -o wp-website-basics.zip HEAD
 
       - name: Extract the release notes from readme.txt
         run: |
