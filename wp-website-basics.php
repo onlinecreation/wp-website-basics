@@ -3,7 +3,7 @@
  * Plugin Name:       All-in-one basics
  * Plugin URI:        https://onlc.pro/wp-website-basics
  * Description:       Why should you install several plugins when you can install just one that do all you need? Captcha, email encryption, unsecure API and comments disabling, logo showcase, opcache clearing, smtp email sending, per-user media separation.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 5.9
  * Requires PHP:      7.4
  * Author:            OnlineCreation (Raphaël Renaudon)
@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'WWB_VERSION', '1.0.0' );
+define( 'WWB_VERSION', '1.0.1' );
 define( 'WWB_FILE', __FILE__ );
 define( 'WWB_PATH', plugin_dir_path( __FILE__ ) );
 define( 'WWB_URL', plugin_dir_url( __FILE__ ) );
@@ -27,6 +27,7 @@ define( 'WWB_URL', plugin_dir_url( __FILE__ ) );
 require_once WWB_PATH . 'includes/class-wwb-crypto.php';
 require_once WWB_PATH . 'includes/class-wwb-module.php';
 require_once WWB_PATH . 'includes/class-wwb-settings.php';
+require_once WWB_PATH . 'includes/class-wwb-email-archive.php';
 require_once WWB_PATH . 'includes/class-wwb-plugin.php';
 require_once WWB_PATH . 'includes/modules/class-wwb-module-comments.php';
 require_once WWB_PATH . 'includes/modules/class-wwb-module-api.php';

@@ -204,6 +204,14 @@ abstract class WWB_Module {
 					$output[ $key ] = in_array( $value, $choices, true ) ? $value : $fallback;
 					break;
 
+				case 'multiselect':
+					$output[ $key ] = array_values(
+						array_filter( array_keys( $field['options'] ), static function ( $choice ) use ( $value ) {
+							return in_array( $choice, (array) $value, true );
+						} )
+					);
+					break;
+
 				case 'textarea':
 					$output[ $key ] = sanitize_textarea_field( (string) $value );
 					break;

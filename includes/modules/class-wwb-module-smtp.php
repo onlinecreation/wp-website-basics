@@ -48,14 +48,6 @@ class WWB_Module_Smtp extends WWB_Module {
 	const USED_OPTION = 'wwb_smtp_archive_used';
 
 	/**
-	 * Stack of archived email ids, one per wp_mail() call, so that nested
-	 * sends correlate the status callbacks with their own archive record.
-	 *
-	 * @var int[]
-	 */
-	protected $archive_ids = array();
-
-	/**
 	 * Module title.
 	 *
 	 * @return string
@@ -190,6 +182,15 @@ class WWB_Module_Smtp extends WWB_Module {
 				'default'     => 0,
 				'description' => __( 'Every message is stored as a private "Emails" post, together with its sending status.', 'wp-website-basics' ),
 			),
+			'archive_roles' => array(
+				'section'     => 'archive',
+				'depends'     => 'archive',
+				'label'       => __( 'Roles allowed to read the archive', 'wp-website-basics' ),
+				'type'        => 'multiselect',
+				'default'     => array(),
+				'options'     => array_map( 'translate_user_role', wp_roles()->get_names() ),
+				'description' => __( 'Selected roles can read all archived emails. Users who can manage settings always have access and can also delete emails.', 'wp-website-basics' ),
+			),
 			'archive_days' => array(
 				'section'     => 'archive',
 				'depends'     => 'archive',
@@ -201,11 +202,12 @@ class WWB_Module_Smtp extends WWB_Module {
 				'description' => __( '0 keeps the archive forever.', 'wp-website-basics' ),
 			),
 			'archive_body' => array(
-				'section' => 'archive',
-				'depends' => 'archive',
-				'label'   => __( 'Archive the message body', 'wp-website-basics' ),
-				'type'    => 'checkbox',
-				'default' => 1,
+				'section'     => 'archive',
+				'depends'     => 'archive',
+				'label'       => __( 'Archive the message body', 'wp-website-basics' ),
+				'type'        => 'checkbox',
+				'default'     => 1,
+				'description' => __( 'Also keeps the original MIME source of successful sends, including any encoded attachments.', 'wp-website-basics' ),
 			),
 			'debug'        => array(
 				'section'     => 'debug',
@@ -246,9 +248,8 @@ class WWB_Module_Smtp extends WWB_Module {
 		}
 
 		if ( $this->get_setting( 'archive' ) ) {
-			add_filter( 'wp_mail', array( $this, 'archive_email' ), 99 );
-			add_action( 'wp_mail_succeeded', array( $this, 'archive_success' ) );
-			add_action( 'wp_mail_failed', array( $this, 'archive_failure' ) );
+			add_action( 'wp_mail_succeeded', array( $this, 'archive_success' ), 0 );
+			add_action( 'wp_mail_failed', array( $this, 'archive_failure' ), 0 );
 			add_action( 'admin_init', array( $this, 'schedule_cleanup' ) );
 			add_action( self::CRON_HOOK, array( $this, 'cleanup_archive' ) );
 		}
@@ -269,6 +270,10 @@ class WWB_Module_Smtp extends WWB_Module {
 		}
 
 		add_action( 'init', array( $this, 'register_post_type' ) );
+
+		if ( is_admin() ) {
+			new WWB_Email_Archive( $this );
+		}
 	}
 
 	/**
@@ -370,7 +375,7 @@ class WWB_Module_Smtp extends WWB_Module {
 	}
 
 	/**
-	 * Register the email archive post type.
+	 * Register storage for the archive. Admin access is through the dedicated archive screen.
 	 *
 	 * @return void
 	 */
@@ -378,108 +383,141 @@ class WWB_Module_Smtp extends WWB_Module {
 		register_post_type(
 			self::POST_TYPE,
 			array(
-				'labels'          => array(
-					'name'          => __( 'Emails', 'wp-website-basics' ),
-					'singular_name' => __( 'Email', 'wp-website-basics' ),
-					'menu_name'     => __( 'Emails', 'wp-website-basics' ),
-					'search_items'  => __( 'Search emails', 'wp-website-basics' ),
-					'not_found'     => __( 'No email archived', 'wp-website-basics' ),
+				'public'              => false,
+				'publicly_queryable'  => false,
+				'exclude_from_search' => true,
+				'show_ui'             => false,
+				'show_in_rest'        => false,
+				'has_archive'         => false,
+				'rewrite'             => false,
+				'query_var'           => false,
+				'can_export'          => false,
+				'delete_with_user'    => false,
+				'supports'            => false,
+				'capability_type'     => 'wwb_email_log',
+				'capabilities'        => array(
+					'edit_post'     => 'do_not_allow',
+					'read_post'     => 'do_not_allow',
+					'delete_post'   => 'do_not_allow',
+					'edit_posts'    => 'do_not_allow',
+					'create_posts'  => 'do_not_allow',
+					'publish_posts' => 'do_not_allow',
 				),
-				'public'          => false,
-				'show_ui'         => true,
-				'show_in_menu'    => true,
-				'menu_icon'       => 'dashicons-email-alt',
-				'supports'        => array( 'title', 'editor' ),
-				'capability_type' => 'wwb_email_log',
-				'capabilities'    => array(
-					'edit_post'              => 'manage_options',
-					'read_post'              => 'manage_options',
-					'delete_post'            => 'manage_options',
-					'edit_posts'             => 'manage_options',
-					'edit_others_posts'      => 'manage_options',
-					'delete_posts'           => 'manage_options',
-					'publish_posts'          => 'manage_options',
-					'read_private_posts'     => 'manage_options',
-					'delete_private_posts'   => 'manage_options',
-					'delete_published_posts' => 'manage_options',
-					'delete_others_posts'    => 'manage_options',
-					'edit_private_posts'     => 'manage_options',
-					'edit_published_posts'   => 'manage_options',
-					'create_posts'           => 'do_not_allow',
-				),
-				'map_meta_cap'    => false,
-				'rewrite'         => false,
+				'map_meta_cap'        => false,
 			)
 		);
 	}
 
 	/**
-	 * Store a copy of an outgoing email.
+	 * Archive the message accepted by the configured mail transport.
 	 *
-	 * @param array $args wp_mail() arguments.
-	 * @return array
-	 */
-	public function archive_email( $args ) {
-		$to      = isset( $args['to'] ) ? $args['to'] : '';
-		$to      = is_array( $to ) ? implode( ', ', $to ) : (string) $to;
-		$subject = isset( $args['subject'] ) ? (string) $args['subject'] : '';
-		$body    = $this->get_setting( 'archive_body' ) && isset( $args['message'] ) ? (string) $args['message'] : '';
-
-		$post_id = wp_insert_post(
-			array(
-				'post_type'    => self::POST_TYPE,
-				'post_status'  => 'private',
-				'post_title'   => '' === $subject ? __( '(no subject)', 'wp-website-basics' ) : $subject,
-				'post_content' => $body,
-			),
-			true
-		);
-
-		if ( ! is_wp_error( $post_id ) ) {
-			$this->archive_ids[] = (int) $post_id;
-
-			update_option( self::USED_OPTION, '1' );
-
-			update_post_meta( $post_id, '_wwb_email_to', sanitize_text_field( $to ) );
-			update_post_meta( $post_id, '_wwb_email_status', 'pending' );
-		}
-
-		return $args;
-	}
-
-	/**
-	 * Flag the archived email as sent.
-	 *
-	 * @param array $args wp_mail() arguments (unused).
+	 * @param array $args WordPress mail data.
 	 * @return void
 	 */
-	public function archive_success( $args = array() ) {
-		unset( $args );
+	public function archive_success( $args ) {
+		global $phpmailer;
 
-		$archive_id = array_pop( $this->archive_ids );
-
-		if ( ! $archive_id ) {
+		if ( ! $phpmailer instanceof \PHPMailer\PHPMailer\PHPMailer ) {
+			$this->archive_email( $args, 'sent' );
 			return;
 		}
 
-		update_post_meta( $archive_id, '_wwb_email_status', 'sent' );
+		$source  = $phpmailer->getSentMIMEMessage();
+		$headers = preg_split( '/\r?\n\r?\n/', $source, 2 );
+		$to      = array();
+
+		foreach ( $phpmailer->getToAddresses() as list( $email, $name ) ) {
+			$to[] = $this->format_address( $email, $name );
+		}
+
+		$args['to']           = $to;
+		$args['subject']      = $phpmailer->Subject;
+		$args['message']      = $phpmailer->Body;
+		$args['from']         = $this->format_address( $phpmailer->From, $phpmailer->FromName );
+		$args['content_type'] = $phpmailer->ContentType;
+		$args['headers']      = $headers[0];
+		$args['source']       = $source;
+		$this->archive_email( $args, 'sent' );
 	}
 
 	/**
-	 * Flag the archived email as failed.
+	 * Archive an unsuccessful send using the data WordPress provides for that attempt.
 	 *
 	 * @param WP_Error $error Mail error.
 	 * @return void
 	 */
 	public function archive_failure( $error ) {
-		$archive_id = array_pop( $this->archive_ids );
+		$args = $error->get_error_data();
 
-		if ( ! $archive_id ) {
+		if ( is_array( $args ) && isset( $args['to'], $args['subject'] ) ) {
+			$args['error'] = $error->get_error_message();
+			$this->archive_email( $args, 'failed' );
+		}
+	}
+
+	/**
+	 * Store one archive entry and its message metadata.
+	 *
+	 * @param array  $args   Mail data.
+	 * @param string $status Transport result.
+	 * @return void
+	 */
+	protected function archive_email( $args, $status ) {
+		$to           = implode( ', ', (array) ( $args['to'] ?? array() ) );
+		$subject      = (string) ( $args['subject'] ?? '' );
+		$archive_body = $this->get_setting( 'archive_body' );
+		$headers      = $args['headers'] ?? '';
+		$from         = $args['from'] ?? '';
+
+		if ( is_array( $headers ) ) {
+			$lines = array();
+			foreach ( $headers as $name => $value ) {
+				$lines[] = is_string( $name ) ? $name . ': ' . $value : $value;
+			}
+			$headers = implode( "\r\n", $lines );
+		}
+
+		$post_id = wp_insert_post(
+			wp_slash(
+				array(
+					'post_type'    => self::POST_TYPE,
+					'post_status'  => 'private',
+					'post_title'   => '' === $subject ? __( '(no subject)', 'wp-website-basics' ) : $subject,
+					'post_content' => $archive_body ? (string) ( $args['message'] ?? '' ) : '',
+					'meta_input'   => array(
+						'_wwb_email_to'           => $to,
+						'_wwb_email_from'         => $from,
+						'_wwb_email_headers'      => $headers,
+						'_wwb_email_content_type' => $args['content_type'] ?? '',
+						'_wwb_email_status'       => $status,
+						'_wwb_email_error'        => $args['error'] ?? '',
+					),
+				)
+			),
+			true
+		);
+
+		if ( is_wp_error( $post_id ) ) {
 			return;
 		}
 
-		update_post_meta( $archive_id, '_wwb_email_status', 'failed' );
-		update_post_meta( $archive_id, '_wwb_email_error', sanitize_text_field( $error->get_error_message() ) );
+		update_option( self::USED_OPTION, '1' );
+
+		if ( $archive_body && ! empty( $args['source'] ) ) {
+			// Store the MIME bytes intact, including non-UTF-8 transfer encodings.
+			update_post_meta( $post_id, '_wwb_email_source', base64_encode( $args['source'] ) );
+		}
+	}
+
+	/**
+	 * Format a PHPMailer address for display.
+	 *
+	 * @param string $email Address.
+	 * @param string $name  Display name.
+	 * @return string
+	 */
+	protected function format_address( $email, $name ) {
+		return '' === $name ? $email : $name . ' <' . $email . '>';
 	}
 
 	/**

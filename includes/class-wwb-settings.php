@@ -354,6 +354,9 @@ class WWB_Settings {
 		$type  = isset( $field['type'] ) ? $field['type'] : 'text';
 		$name  = $module->get_option_name() . '[' . $key . ']';
 		$value = $module->get_setting( $key );
+		if ( 'multiselect' === $type ) {
+			$name .= '[]';
+		}
 		$attrs = sprintf( 'id="%1$s" name="%2$s"', esc_attr( $id ), esc_attr( $name ) );
 
 		if ( $has_help ) {
@@ -380,12 +383,16 @@ class WWB_Settings {
 				break;
 
 			case 'select':
-				echo '<select ' . $attrs . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+			case 'multiselect':
+				$multiple = 'multiselect' === $type;
+				echo '<select ' . $attrs . ( $multiple ? ' multiple size="5"' : '' ) . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
 				foreach ( $field['options'] as $option_value => $option_label ) {
 					printf(
 						'<option value="%1$s" %2$s>%3$s</option>',
 						esc_attr( $option_value ),
-						selected( $value, $option_value, false ),
+						$multiple
+							? selected( in_array( $option_value, (array) $value, true ), true, false )
+							: selected( $value, $option_value, false ),
 						esc_html( $option_label )
 					);
 				}
