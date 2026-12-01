@@ -407,7 +407,7 @@ class WWB_Module_Smtp extends WWB_Module {
 					'edit_published_posts'   => 'manage_options',
 					'create_posts'           => 'do_not_allow',
 				),
-				'map_meta_cap'    => true,
+				'map_meta_cap'    => false,
 				'rewrite'         => false,
 			)
 		);
