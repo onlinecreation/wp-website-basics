@@ -74,7 +74,7 @@ Two filters are available for the edge cases: `wwb_media_user_is_exempt` and the
 
 ## How the bot filter works
 
-The module bundles [onlcBotFilter](https://github.com/onlinecreation/onlcBotFilter) 1.0.0 in `lib/onlc-bot-filter/` (PHP verifier and prebuilt browser client). It requires **PHP 8.2**; on older servers the module stays inactive and its settings tab says so.
+The module bundles [onlcBotFilter](https://github.com/onlinecreation/onlcBotFilter) 1.0.1 in `lib/onlc-bot-filter/` (PHP verifier and prebuilt browser client). It requires **PHP 8.2**; on older servers the module stays inactive and its settings tab says so.
 
 1. A protected form receives a hidden marker and, optionally, a honeypot field (`wwb_hp`). `assets/js/bot-filter.js` attaches the onlcBotFilter client to it.
 2. The client asks `GET /wp-json/wwb-bot-filter/v1/key?action=…` for a **single-use key** (the route stays public when the *Unsecure API* module restricts the REST API). Keys are fetched by JavaScript, so a full page cache is not a problem.

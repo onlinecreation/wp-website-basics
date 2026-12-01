@@ -591,7 +591,7 @@ class WWB_Module_Bot_Filter extends WWB_Module {
 			return;
 		}
 
-		wp_register_script( 'onlc-bot-filter', WWB_URL . 'lib/onlc-bot-filter/dist/onlc-bot-filter.js', array(), '1.0.0', true );
+		wp_register_script( 'onlc-bot-filter', WWB_URL . 'lib/onlc-bot-filter/dist/onlc-bot-filter.js', array(), '1.0.1', true );
 		wp_register_script( 'wwb-bot-filter', WWB_URL . 'assets/js/bot-filter.js', array( 'onlc-bot-filter' ), WWB_VERSION, true );
 		wp_localize_script(
 			'wwb-bot-filter',
