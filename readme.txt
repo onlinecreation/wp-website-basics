@@ -1,4 +1,4 @@
-=== All-in-one basics showcase website - captcha, email encryption, unsecure API and comments disabling, logo showcase, opcache clearing, smtp email sending, media separation ===
+=== All-in-one basics - captcha, email encryption, unsecure API and comments disabling, logo showcase, opcache clearing, smtp email sending, media separation ===
 Contributors: onlinecreation
 Author: OnlineCreation (Raphaël Renaudon)
 Author URI: https://onlc.pro
@@ -14,7 +14,7 @@ Why should you install several plugins when you can install just one that do all
 
 == Description ==
 
-Most showcase websites need the same handful of things: no comments, no open API, protected email addresses, a logo carousel, a working contact form that robots cannot flood, a way to clear the PHP OPcache, a reliable SMTP configuration and, as soon as several people write on the site, a media library where everybody only sees his own files. Instead of installing (and updating, and trusting) eight plugins, **All-in-one basics showcase website** brings those eight features together, each of them with its own settings panel, and **each of them disabled by default**: you only turn on what you really need.
+Most showcase websites need the same handful of things: no comments, no open API, protected email addresses, a logo carousel, a working contact form that robots cannot flood, a way to clear the PHP OPcache, a reliable SMTP configuration and, as soon as several people write on the site, a media library where everybody only sees his own files. Instead of installing (and updating, and trusting) eight plugins, **All-in-one basics** brings those eight features together, each of them with its own settings panel, and **each of them disabled by default**: you only turn on what you really need.
 
 = Features =
 
@@ -67,7 +67,7 @@ The plugin does not submit site content to third-party services. By default, vis
 
 1. Upload the `wp-website-basics` folder to `/wp-content/plugins/`, or install the plugin through the *Plugins* screen.
 2. Activate the plugin.
-3. Go to *Settings → Website Basics* and enable the features you need, one tab per feature.
+3. Go to *Settings → All-in-one basics* and enable the features you need, one tab per feature.
 
 Download the plugin from the *Releases* page of its GitHub repository: take the `wp-website-basics.zip` asset, not the "Source code" archives, whose folder name would break the updates.
 
@@ -75,7 +75,7 @@ Download the plugin from the *Releases* page of its GitHub repository: take the 
 
 = Are the features enabled after activation? =
 
-No. Every feature is disabled by default, you choose the ones you want in *Settings → Website Basics*.
+No. Every feature is disabled by default, you choose the ones you want in *Settings → All-in-one basics*.
 
 = Do the protected email addresses work without JavaScript? =
 
@@ -83,7 +83,7 @@ No, and that is the point: without JavaScript the address stays a katakana strin
 
 = How is the plugin updated? =
 
-It is not hosted on wordpress.org: new versions are published as releases of its GitHub repository and appear in *Dashboard → Updates* like any other plugin, automatic updates included. In *Settings → Website Basics → Updates*, the beta channel also offers the pre-release versions; keep the stable channel on production websites.
+It is not hosted on wordpress.org: new versions are published as releases of its GitHub repository and appear in *Dashboard → Updates* like any other plugin, automatic updates included. In *Settings → All-in-one basics → Updates*, the beta channel also offers the pre-release versions; keep the stable channel on production websites.
 
 = Does the media separation hide the files from the front-end? =
 

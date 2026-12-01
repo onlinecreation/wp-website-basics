@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: All-in-one basics showcase website 1.0.0\n"
+"Project-Id-Version: All-in-one basics 1.0.0\n"
 "Report-Msgid-Bugs-To: https://onlc.pro\n"
 "Last-Translator: OnlineCreation (Raphaël Renaudon)\n"
 "Language-Team: French\n"
@@ -65,8 +65,11 @@ msgstr "Administrateurs uniquement"
 
 #. Plugin Name of the plugin
 #: wp-website-basics.php
-msgid "All-in-one basics showcase website"
-msgstr "Tout-en-un des bases d’un site vitrine"
+#: includes/class-wwb-settings.php:52
+#: includes/class-wwb-settings.php:53
+#: includes/class-wwb-settings.php:202
+msgid "All-in-one basics"
+msgstr "Tout-en-un basiques"
 
 #: includes/modules/class-wwb-module-opcache.php:78
 msgid "Allow editors"
@@ -598,12 +601,6 @@ msgstr "Utilisateurs pouvant supprimer les articles des autres"
 #: includes/modules/class-wwb-module-media.php:74
 msgid "Users who keep the full library"
 msgstr "Utilisateurs qui conservent toute la médiathèque"
-
-#: includes/class-wwb-settings.php:52
-#: includes/class-wwb-settings.php:53
-#: includes/class-wwb-settings.php:202
-msgid "Website Basics"
-msgstr "Bases du site"
 
 #: includes/modules/class-wwb-module-logo-showcase.php:169
 msgid "When unchecked, a border is displayed around each logo."

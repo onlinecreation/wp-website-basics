@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       All-in-one basics showcase website
+ * Plugin Name:       All-in-one basics
  * Plugin URI:        https://onlc.pro/wp-website-basics
  * Description:       Why should you install several plugins when you can install just one that do all you need? Captcha, email encryption, unsecure API and comments disabling, logo showcase, opcache clearing, smtp email sending, per-user media separation.
  * Version:           1.0.0

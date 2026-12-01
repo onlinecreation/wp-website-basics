@@ -1,4 +1,4 @@
-# All-in-one basics showcase website
+# All-in-one basics
 
 > Why should you install several plugins when you can install just one that do all you need?
 
@@ -9,7 +9,7 @@ WordPress plugin bundling the eight features every showcase website ends up need
 * **License:** MIT
 * **Languages:** English (main), French
 
-Every feature has its own settings panel in *Settings → Website Basics*, and **every feature is disabled by default**, except the updates.
+Every feature has its own settings panel in *Settings → All-in-one basics*, and **every feature is disabled by default**, except the updates.
 
 **Install:** download `wp-website-basics.zip` from the [latest release](https://github.com/onlinecreation/wp-website-basics/releases/latest) (not the "Source code" archives) and upload it in *Plugins → Add New → Upload Plugin*.
 
@@ -103,7 +103,7 @@ The plugin is not on wordpress.org. Its header declares `Update URI: https://git
 | `stable` (default) | The latest release (`/releases/latest`): never drafts nor pre-releases. |
 | `beta` | The highest version among the last 20 releases, pre-releases included. |
 
-The channel is chosen per website in *Settings → Website Basics → Updates*, or forced with the `wwb_update_channel` filter.
+The channel is chosen per website in *Settings → All-in-one basics → Updates*, or forced with the `wwb_update_channel` filter.
 
 To publish a version:
 
