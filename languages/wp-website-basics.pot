@@ -2,7 +2,7 @@
 # This file is distributed under the MIT.
 msgid ""
 msgstr ""
-"Project-Id-Version: All-in-one basics 1.0.0\n"
+"Project-Id-Version: All-in-one basics 1.0.1\n"
 "Report-Msgid-Bugs-To: https://onlc.pro\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -908,4 +908,84 @@ msgstr ""
 
 #: includes/modules/class-wwb-module-updates.php:392
 msgid "You are not allowed to update plugins."
+msgstr ""
+
+#: includes/modules/class-wwb-module-smtp.php:188
+msgid "Roles allowed to read the archive"
+msgstr ""
+
+#: includes/modules/class-wwb-module-smtp.php:192
+msgid "Selected roles can read all archived emails. Users who can manage settings always have access and can also delete emails."
+msgstr ""
+
+#: includes/modules/class-wwb-module-smtp.php:210
+msgid "Also keeps the original MIME source of successful sends, including any encoded attachments."
+msgstr ""
+
+#: includes/class-wwb-email-archive.php:65
+msgid "You cannot read the email archive."
+msgstr ""
+
+#: includes/class-wwb-email-archive.php:88
+msgid "Archived email not found."
+msgstr ""
+
+#: includes/class-wwb-email-archive.php:127
+msgid "Archived email deleted."
+msgstr ""
+
+#: includes/class-wwb-email-archive.php:132
+msgid "Subject"
+msgstr ""
+
+#: includes/class-wwb-email-archive.php:134 includes/class-wwb-email-archive.php:190
+msgid "Date"
+msgstr ""
+
+#: includes/class-wwb-email-archive.php:161
+msgid "Email archive pages"
+msgstr ""
+
+#: includes/class-wwb-email-archive.php:183
+msgid "Back to emails"
+msgstr ""
+
+#: includes/class-wwb-email-archive.php:187 includes/class-wwb-email-archive.php:189
+msgid "Unavailable"
+msgstr ""
+
+#: includes/class-wwb-email-archive.php:197
+msgid "Message body"
+msgstr ""
+
+#: includes/class-wwb-email-archive.php:199
+msgid "No message body was archived."
+msgstr ""
+
+#: includes/class-wwb-email-archive.php:212
+msgid "Other headers"
+msgstr ""
+
+#: includes/class-wwb-email-archive.php:217
+msgid "No additional headers were archived."
+msgstr ""
+
+#: includes/class-wwb-email-archive.php:223
+msgid "Raw message source"
+msgstr ""
+
+#: includes/class-wwb-email-archive.php:227
+msgid "No raw source was archived for this email."
+msgstr ""
+
+#: includes/class-wwb-email-archive.php:236
+msgid "Delete permanently"
+msgstr ""
+
+#: includes/class-wwb-email-archive.php:245
+msgid "You cannot delete archived emails."
+msgstr ""
+
+#: includes/class-wwb-email-archive.php:253
+msgid "The archived email could not be deleted."
 msgstr ""

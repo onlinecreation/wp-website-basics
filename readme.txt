@@ -6,7 +6,7 @@ Tags: comments, security, email, logo showcase, smtp, media library
 Requires at least: 5.9
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -104,6 +104,11 @@ Contact Form 7 forms, and the login, registration and lost password forms of wp-
 3. The "Clear OPcache" button in the admin toolbar.
 
 == Changelog ==
+
+= 1.0.1 =
+* Add a private, read-only SMTP archive with configurable reader roles and administrator-only deletion.
+* Show recipients in the archive list, and sender, headers, message body and raw source in the message view.
+* Keep SMTP settings accessible when archiving is enabled.
 
 = 1.0.0 =
 * First release: comments disabling, unsecure API disabling, email encryption, logo showcase, bot filter (onlcBotFilter 1.0.1, PHP 8.2+), OPcache clearing, SMTP sending and media separation.
