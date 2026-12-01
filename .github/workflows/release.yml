@@ -1,0 +1,46 @@
+# Publishes a GitHub release when a version tag is pushed.
+#   vX.Y.Z           stable release, offered to every website
+#   vX.Y.Z-beta.N    pre-release, only offered to the websites on the beta channel
+# The release carries wp-website-basics.zip, the package installed by WordPress.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check that the tag matches the plugin version
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          header=$(sed -n 's/^ \* Version: *//p' wp-website-basics.php)
+          constant=$(sed -n "s/^define( 'WWB_VERSION', '\(.*\)' );$/\1/p" wp-website-basics.php)
+          echo "tag=$tag header=$header constant=$constant"
+          test "$tag" = "$header" && test "$tag" = "$constant"
+
+      - name: Lint PHP
+        run: find . -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n1 php -l
+
+      - name: Build the plugin zip
+        run: git archive --format=zip --prefix=wp-website-basics/ -o wp-website-basics.zip HEAD
+
+      - name: Extract the release notes from readme.txt
+        run: |
+          awk -v v="= ${GITHUB_REF_NAME#v} =" '$0 == v { on = 1; next } on && /^= / { exit } on' readme.txt > notes.md
+          test -s notes.md || echo "Version ${GITHUB_REF_NAME#v}." > notes.md
+          cat notes.md
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          flags=""
+          case "$GITHUB_REF_NAME" in *-*) flags="--prerelease" ;; esac
+          gh release create "$GITHUB_REF_NAME" wp-website-basics.zip --verify-tag --title "$GITHUB_REF_NAME" --notes-file notes.md $flags

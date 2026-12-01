@@ -38,51 +38,87 @@ class WWB_Module_Api extends WWB_Module {
 	}
 
 	/**
+	 * Settings tab icon.
+	 *
+	 * @return string
+	 */
+	public function get_icon() {
+		return 'dashicons-lock';
+	}
+
+	/**
+	 * Settings sections.
+	 *
+	 * @return array
+	 */
+	public function get_sections() {
+		return array(
+			'xmlrpc'     => array(
+				'title' => __( 'XML-RPC', 'wp-website-basics' ),
+			),
+			'rest'       => array(
+				'title' => __( 'REST API', 'wp-website-basics' ),
+			),
+			'discretion' => array(
+				'title' => __( 'User enumeration and traces', 'wp-website-basics' ),
+			),
+		);
+	}
+
+	/**
 	 * Settings fields.
 	 *
 	 * @return array
 	 */
 	public function get_fields() {
 		return array(
-			'disable_xmlrpc'      => array(
+			'disable_xmlrpc'       => array(
+				'section'     => 'xmlrpc',
 				'label'       => __( 'Disable XML-RPC', 'wp-website-basics' ),
 				'type'        => 'checkbox',
 				'default'     => 1,
 				'description' => __( 'Disable xmlrpc.php, used by brute force and pingback amplification attacks.', 'wp-website-basics' ),
 			),
-			'restrict_rest'       => array(
+			'restrict_rest'        => array(
+				'section'     => 'rest',
 				'label'       => __( 'Restrict the REST API to logged in users', 'wp-website-basics' ),
 				'type'        => 'checkbox',
 				'default'     => 1,
 				'description' => __( 'Anonymous requests receive a 401 error, except for the allowed namespaces below.', 'wp-website-basics' ),
 			),
-			'allowed_namespaces'  => array(
+			'allowed_namespaces'   => array(
+				'section'     => 'rest',
+				'depends'     => 'restrict_rest',
 				'label'       => __( 'Always allowed namespaces', 'wp-website-basics' ),
 				'type'        => 'textarea',
 				'default'     => 'contact-form-7/v1, oembed/1.0',
 				'description' => __( 'Comma separated list of REST namespaces that stay public (for example: contact-form-7/v1, oembed/1.0, wc/store).', 'wp-website-basics' ),
 			),
-			'block_users_route'   => array(
+			'block_users_route'    => array(
+				'section' => 'rest',
 				'label'   => __( 'Block the users REST route', 'wp-website-basics' ),
 				'type'    => 'checkbox',
 				'default' => 1,
 			),
-			'block_author_scan'   => array(
+			'disable_app_password' => array(
+				'section' => 'rest',
+				'label'   => __( 'Disable application passwords', 'wp-website-basics' ),
+				'type'    => 'checkbox',
+				'default' => 0,
+			),
+			'block_author_scan'    => array(
+				'section'     => 'discretion',
 				'label'       => __( 'Block author URL scanning', 'wp-website-basics' ),
 				'type'        => 'checkbox',
 				'default'     => 1,
 				'description' => __( 'Requests such as /?author=1 no longer reveal user login names.', 'wp-website-basics' ),
 			),
-			'remove_head_traces'  => array(
+			'remove_head_traces'   => array(
+				'section'     => 'discretion',
 				'label'       => __( 'Remove API traces from the head', 'wp-website-basics' ),
 				'type'        => 'checkbox',
 				'default'     => 1,
 				'description' => __( 'Removes the REST, RSD, WLW manifest and oEmbed discovery links.', 'wp-website-basics' ),
-			),
-			'disable_app_password' => array(
-				'label'   => __( 'Disable application passwords', 'wp-website-basics' ),
-				'type'    => 'checkbox',
-				'default' => 0,
 			),
 		);
 	}

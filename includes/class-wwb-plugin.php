@@ -67,10 +67,11 @@ class WWB_Plugin {
 			'WWB_Module_Api',
 			'WWB_Module_Email_Encryption',
 			'WWB_Module_Logo_Showcase',
-			'WWB_Module_Spam_Trap',
+			'WWB_Module_Bot_Filter',
 			'WWB_Module_Opcache',
 			'WWB_Module_Smtp',
 			'WWB_Module_Media',
+			'WWB_Module_Updates',
 		);
 
 		/**
@@ -135,6 +136,7 @@ class WWB_Plugin {
 	 */
 	public static function deactivate() {
 		wp_clear_scheduled_hook( 'wwb_cleanup_email_archive' );
+		wp_clear_scheduled_hook( 'wwb_bot_filter_purge' );
 		flush_rewrite_rules();
 	}
 }

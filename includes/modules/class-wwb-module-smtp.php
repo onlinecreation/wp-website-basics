@@ -74,25 +74,62 @@ class WWB_Module_Smtp extends WWB_Module {
 	}
 
 	/**
+	 * Settings tab icon.
+	 *
+	 * @return string
+	 */
+	public function get_icon() {
+		return 'dashicons-email-alt';
+	}
+
+	/**
+	 * Settings sections.
+	 *
+	 * @return array
+	 */
+	public function get_sections() {
+		return array(
+			'server'  => array(
+				'title' => __( 'Server', 'wp-website-basics' ),
+			),
+			'auth'    => array(
+				'title' => __( 'Authentication', 'wp-website-basics' ),
+			),
+			'sender'  => array(
+				'title' => __( 'Sender', 'wp-website-basics' ),
+			),
+			'archive' => array(
+				'title' => __( 'Archive', 'wp-website-basics' ),
+			),
+			'debug'   => array(
+				'title' => __( 'Troubleshooting', 'wp-website-basics' ),
+			),
+		);
+	}
+
+	/**
 	 * Settings fields.
 	 *
 	 * @return array
 	 */
 	public function get_fields() {
 		return array(
-			'host'          => array(
+			'host'         => array(
+				'section' => 'server',
 				'label'   => __( 'SMTP host', 'wp-website-basics' ),
 				'type'    => 'text',
 				'default' => '',
 			),
-			'port'          => array(
+			'port'         => array(
+				'section' => 'server',
 				'label'   => __( 'Port', 'wp-website-basics' ),
 				'type'    => 'number',
 				'default' => 587,
 				'min'     => 1,
 				'max'     => 65535,
 			),
-			'encryption'    => array(
+			'encryption'   => array(
+				'section' => 'server',
 				'label'   => __( 'Security', 'wp-website-basics' ),
 				'type'    => 'select',
 				'default' => 'tls',
@@ -102,51 +139,60 @@ class WWB_Module_Smtp extends WWB_Module {
 					'ssl'  => __( 'SSL/TLS', 'wp-website-basics' ),
 				),
 			),
-			'auth'          => array(
+			'auth'         => array(
+				'section' => 'auth',
 				'label'   => __( 'Authentication', 'wp-website-basics' ),
 				'type'    => 'select',
 				'default' => 'login',
 				'options' => array(
-					'none'      => __( 'None', 'wp-website-basics' ),
-					'login'     => 'LOGIN',
-					'plain'     => 'PLAIN',
+					'none'  => __( 'None', 'wp-website-basics' ),
+					'login' => 'LOGIN',
+					'plain' => 'PLAIN',
 					'cram-md5'  => 'CRAM-MD5',
 				),
 			),
-			'username'      => array(
+			'username'     => array(
+				'section' => 'auth',
 				'label'   => __( 'Username', 'wp-website-basics' ),
 				'type'    => 'text',
 				'default' => '',
 			),
-			'password'      => array(
+			'password'     => array(
+				'section'     => 'auth',
 				'label'       => __( 'Password', 'wp-website-basics' ),
 				'type'        => 'password',
 				'default'     => '',
 				'description' => $this->get_password_description(),
 			),
-			'from_email'    => array(
+			'from_email'   => array(
+				'section' => 'sender',
 				'label'   => __( 'From address', 'wp-website-basics' ),
 				'type'    => 'email',
 				'default' => '',
 			),
-			'from_name'     => array(
+			'from_name'    => array(
+				'section' => 'sender',
 				'label'   => __( 'From name', 'wp-website-basics' ),
 				'type'    => 'text',
 				'default' => '',
 			),
-			'force_from'    => array(
+			'force_from'   => array(
+				'section'     => 'sender',
 				'label'       => __( 'Force the from address', 'wp-website-basics' ),
 				'type'        => 'checkbox',
 				'default'     => 1,
 				'description' => __( 'Override the sender chosen by the other plugins, which is often required by SMTP providers.', 'wp-website-basics' ),
 			),
-			'archive'       => array(
+			'archive'      => array(
+				'section'     => 'archive',
 				'label'       => __( 'Archive the sent emails', 'wp-website-basics' ),
 				'type'        => 'checkbox',
 				'default'     => 0,
 				'description' => __( 'Every message is stored as a private "Emails" post, together with its sending status.', 'wp-website-basics' ),
 			),
-			'archive_days'  => array(
+			'archive_days' => array(
+				'section'     => 'archive',
+				'depends'     => 'archive',
 				'label'       => __( 'Archive retention (days)', 'wp-website-basics' ),
 				'type'        => 'number',
 				'default'     => 30,
@@ -154,12 +200,15 @@ class WWB_Module_Smtp extends WWB_Module {
 				'max'         => 3650,
 				'description' => __( '0 keeps the archive forever.', 'wp-website-basics' ),
 			),
-			'archive_body'  => array(
+			'archive_body' => array(
+				'section' => 'archive',
+				'depends' => 'archive',
 				'label'   => __( 'Archive the message body', 'wp-website-basics' ),
 				'type'    => 'checkbox',
 				'default' => 1,
 			),
-			'debug'         => array(
+			'debug'        => array(
+				'section'     => 'debug',
 				'label'       => __( 'Log the SMTP dialog', 'wp-website-basics' ),
 				'type'        => 'checkbox',
 				'default'     => 0,
@@ -493,21 +542,26 @@ class WWB_Module_Smtp extends WWB_Module {
 
 		$sent = isset( $_GET['wwb_test_email'] ) ? sanitize_key( wp_unslash( $_GET['wwb_test_email'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		?>
-		<h2><?php esc_html_e( 'Send a test email', 'wp-website-basics' ); ?></h2>
-		<?php if ( 'sent' === $sent ) : ?>
-			<div class="notice notice-success"><p><?php esc_html_e( 'Test email sent.', 'wp-website-basics' ); ?></p></div>
-		<?php elseif ( 'failed' === $sent ) : ?>
-			<div class="notice notice-error"><p><?php esc_html_e( 'The test email could not be sent, check your settings and your debug log.', 'wp-website-basics' ); ?></p></div>
-		<?php endif; ?>
-		<form action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post">
-			<input type="hidden" name="action" value="wwb_send_test_email" />
-			<?php wp_nonce_field( 'wwb_send_test_email' ); ?>
-			<p>
-				<label for="wwb-test-email"><?php esc_html_e( 'Recipient', 'wp-website-basics' ); ?></label>
-				<input type="email" class="regular-text" id="wwb-test-email" name="wwb_test_recipient" value="<?php echo esc_attr( wp_get_current_user()->user_email ); ?>" required />
-			</p>
-			<?php submit_button( __( 'Send the test email', 'wp-website-basics' ), 'secondary' ); ?>
-		</form>
+		<section class="wwb-card" aria-labelledby="wwb-test-email-title">
+			<header class="wwb-card__header">
+				<h3 id="wwb-test-email-title"><?php esc_html_e( 'Send a test email', 'wp-website-basics' ); ?></h3>
+				<p><?php esc_html_e( 'Save your settings first: the test uses the saved configuration.', 'wp-website-basics' ); ?></p>
+			</header>
+			<form class="wwb-tool" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post">
+				<?php if ( 'sent' === $sent ) : ?>
+					<div class="notice notice-success inline"><p><?php esc_html_e( 'Test email sent.', 'wp-website-basics' ); ?></p></div>
+				<?php elseif ( 'failed' === $sent ) : ?>
+					<div class="notice notice-error inline"><p><?php esc_html_e( 'The test email could not be sent, check your settings and your debug log.', 'wp-website-basics' ); ?></p></div>
+				<?php endif; ?>
+				<input type="hidden" name="action" value="wwb_send_test_email" />
+				<?php wp_nonce_field( 'wwb_send_test_email' ); ?>
+				<div class="wwb-field">
+					<label class="wwb-field__label" for="wwb-test-email"><?php esc_html_e( 'Recipient', 'wp-website-basics' ); ?></label>
+					<input type="email" class="regular-text" id="wwb-test-email" name="wwb_test_recipient" value="<?php echo esc_attr( wp_get_current_user()->user_email ); ?>" required />
+				</div>
+				<?php submit_button( __( 'Send the test email', 'wp-website-basics' ), 'secondary', 'submit', false ); ?>
+			</form>
+		</section>
 		<?php
 	}
 

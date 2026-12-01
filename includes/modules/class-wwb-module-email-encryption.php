@@ -56,6 +56,31 @@ class WWB_Module_Email_Encryption extends WWB_Module {
 	}
 
 	/**
+	 * Settings tab icon.
+	 *
+	 * @return string
+	 */
+	public function get_icon() {
+		return 'dashicons-hidden';
+	}
+
+	/**
+	 * Settings sections.
+	 *
+	 * @return array
+	 */
+	public function get_sections() {
+		return array(
+			'encoding' => array(
+				'title' => __( 'Encoding', 'wp-website-basics' ),
+			),
+			'link'     => array(
+				'title' => __( 'Link and copy button', 'wp-website-basics' ),
+			),
+		);
+	}
+
+	/**
 	 * Settings fields.
 	 *
 	 * @return array
@@ -63,6 +88,7 @@ class WWB_Module_Email_Encryption extends WWB_Module {
 	public function get_fields() {
 		return array(
 			'scope'        => array(
+				'section'     => 'encoding',
 				'label'       => __( 'Scope', 'wp-website-basics' ),
 				'type'        => 'select',
 				'default'     => 'page',
@@ -73,31 +99,38 @@ class WWB_Module_Email_Encryption extends WWB_Module {
 				'description' => __( 'The whole page mode buffers the front end output and protects addresses printed by the theme too.', 'wp-website-basics' ),
 			),
 			'placeholder'  => array(
+				'section'     => 'encoding',
 				'label'       => __( 'Placeholder', 'wp-website-basics' ),
 				'type'        => 'text',
 				'default'     => '',
 				'description' => __( 'Text displayed before JavaScript restores the address. Leave empty to display the katakana characters.', 'wp-website-basics' ),
 			),
+			'link_class'   => array(
+				'section'     => 'link',
+				'label'       => __( 'Link CSS classes', 'wp-website-basics' ),
+				'type'        => 'text',
+				'default'     => '',
+				'description' => __( 'Extra classes added to the restored mailto links.', 'wp-website-basics' ),
+			),
 			'copy_button'  => array(
+				'section' => 'link',
 				'label'   => __( 'Add a copy button', 'wp-website-basics' ),
 				'type'    => 'checkbox',
 				'default' => 1,
 			),
 			'copy_label'   => array(
+				'section' => 'link',
+				'depends' => 'copy_button',
 				'label'   => __( 'Copy button label', 'wp-website-basics' ),
 				'type'    => 'text',
 				'default' => __( 'Copy', 'wp-website-basics' ),
 			),
 			'copied_label' => array(
+				'section' => 'link',
+				'depends' => 'copy_button',
 				'label'   => __( 'Confirmation label', 'wp-website-basics' ),
 				'type'    => 'text',
 				'default' => __( 'Copied!', 'wp-website-basics' ),
-			),
-			'link_class'   => array(
-				'label'       => __( 'Link CSS classes', 'wp-website-basics' ),
-				'type'        => 'text',
-				'default'     => '',
-				'description' => __( 'Extra classes added to the restored mailto links.', 'wp-website-basics' ),
 			),
 		);
 	}

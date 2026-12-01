@@ -52,10 +52,45 @@ abstract class WWB_Module {
 	}
 
 	/**
+	 * Dashicons class displayed next to the module in the settings navigation.
+	 *
+	 * @return string
+	 */
+	public function get_icon() {
+		return 'dashicons-admin-generic';
+	}
+
+	/**
+	 * Settings sections, each one displayed as a separate card.
+	 *
+	 * Keyed by section id, each section is an array with a `title` and an
+	 * optional `description`. Fields join a section with their `section` key.
+	 *
+	 * @return array
+	 */
+	public function get_sections() {
+		return array();
+	}
+
+	/**
+	 * Notices displayed on top of the settings tab.
+	 *
+	 * @return array[] Arrays with a `type` (info, success, warning, error) and a `message` (HTML allowed).
+	 */
+	public function get_notices() {
+		return array();
+	}
+
+	/**
 	 * Settings fields definition.
 	 *
 	 * Each field is an array with at least a `label` and a `type` key. Supported
-	 * types: checkbox, text, password, number, textarea, select.
+	 * types: checkbox, text, email, password, number, textarea, select.
+	 *
+	 * Optional keys: `default`, `description`, `section` (see get_sections()),
+	 * `depends` (key of a checkbox field: the field is only shown when it is
+	 * checked), `unit` (number fields), `min`, `max`, `step`, `options` (select),
+	 * `placeholder`.
 	 *
 	 * @return array
 	 */

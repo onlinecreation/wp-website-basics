@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       All-in-one basics showcase website
+ * Plugin Name:       All-in-one basics
  * Plugin URI:        https://onlc.pro/wp-website-basics
  * Description:       Why should you install several plugins when you can install just one that do all you need? Captcha, email encryption, unsecure API and comments disabling, logo showcase, opcache clearing, smtp email sending, per-user media separation.
  * Version:           1.0.0
@@ -12,6 +12,7 @@
  * License URI:       https://opensource.org/licenses/MIT
  * Text Domain:       wp-website-basics
  * Domain Path:       /languages
+ * Update URI:        https://github.com/onlinecreation/wp-website-basics
  *
  * @package WP_Website_Basics
  */
@@ -31,10 +32,11 @@ require_once WWB_PATH . 'includes/modules/class-wwb-module-comments.php';
 require_once WWB_PATH . 'includes/modules/class-wwb-module-api.php';
 require_once WWB_PATH . 'includes/modules/class-wwb-module-email-encryption.php';
 require_once WWB_PATH . 'includes/modules/class-wwb-module-logo-showcase.php';
-require_once WWB_PATH . 'includes/modules/class-wwb-module-spam-trap.php';
+require_once WWB_PATH . 'includes/modules/class-wwb-module-bot-filter.php';
 require_once WWB_PATH . 'includes/modules/class-wwb-module-opcache.php';
 require_once WWB_PATH . 'includes/modules/class-wwb-module-smtp.php';
 require_once WWB_PATH . 'includes/modules/class-wwb-module-media.php';
+require_once WWB_PATH . 'includes/modules/class-wwb-module-updates.php';
 
 /**
  * Main plugin instance.

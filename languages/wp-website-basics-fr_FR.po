@@ -1,53 +1,43 @@
-# Copyright (C) 2026 OnlineCreation (Raphaël Renaudon)
-# This file is distributed under the MIT license.
 msgid ""
 msgstr ""
-"Project-Id-Version: All-in-one basics showcase website 1.0.0\n"
+"Project-Id-Version: All-in-one basics 1.0.0\n"
 "Report-Msgid-Bugs-To: https://onlc.pro\n"
-"POT-Creation-Date: 2026-09-05 21:53+0000\n"
-"PO-Revision-Date: 2026-09-05 21:53+0000\n"
 "Last-Translator: OnlineCreation (Raphaël Renaudon)\n"
 "Language-Team: French\n"
-"Language: fr_FR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-09-05 21:53+0000\n"
+"PO-Revision-Date: 2026-09-05 21:53+0000\n"
+"Language: fr_FR\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Domain: wp-website-basics\n"
 
-#: includes/modules/class-wwb-module-smtp.php:336
+#: includes/modules/class-wwb-module-smtp.php:432
 msgid "(no subject)"
 msgstr "(sans objet)"
 
-#: includes/modules/class-wwb-module-smtp.php:147
+#: includes/modules/class-wwb-module-smtp.php:201
 msgid "0 keeps the archive forever."
 msgstr "0 conserve les archives indéfiniment."
 
-#: includes/modules/class-wwb-module-spam-trap.php:76
-msgid "A form submitted faster than this is considered as spam."
-msgstr "Un formulaire envoyé plus rapidement est considéré comme du spam."
-
-#: includes/modules/class-wwb-module-media.php:92
+#: includes/modules/class-wwb-module-media.php:124
 msgid "A media uploaded by somebody else but attached to one of the user own posts stays visible, so that existing content keeps working."
 msgstr "Un média envoyé par quelqu’un d’autre mais attaché à l’un des articles de l’utilisateur reste visible, afin que les contenus existants continuent de fonctionner."
 
-#: includes/class-wwb-settings.php:145
-msgid "Active"
-msgstr "Actif"
-
-#: includes/modules/class-wwb-module-email-encryption.php:82
+#: includes/modules/class-wwb-module-email-encryption.php:117
 msgid "Add a copy button"
 msgstr "Ajouter un bouton de copie"
 
-#: includes/modules/class-wwb-module-logo-showcase.php:223
+#: includes/modules/class-wwb-module-logo-showcase.php:264
 msgid "Add a group"
 msgstr "Ajouter un groupe"
 
-#: includes/modules/class-wwb-module-logo-showcase.php:198
+#: includes/modules/class-wwb-module-logo-showcase.php:239
 msgid "Add a logo"
 msgstr "Ajouter un logo"
 
-#: includes/modules/class-wwb-module-media.php:59
+#: includes/modules/class-wwb-module-media.php:86
 msgid "Additional exempt roles"
 msgstr "Rôles exemptés supplémentaires"
 
@@ -55,111 +45,110 @@ msgstr "Rôles exemptés supplémentaires"
 msgid "Adds a \"Clear OPcache\" button in the admin toolbar, running opcache_reset() so that your last PHP changes are taken into account immediately."
 msgstr "Ajoute un bouton « Vider l’OPcache » dans la barre d’administration, qui exécute opcache_reset() afin que vos dernières modifications PHP soient prises en compte immédiatement."
 
+#. translators: %s: shortcode example.
 #: includes/modules/class-wwb-module-logo-showcase.php:67
+#, php-format
 msgid "Adds a \"Logos\" post type (title, image, link, order and a \"Group\" taxonomy) and the %s shortcode, displayed with a Swiper slider loaded only on the pages that need it. Every setting below is the default value of the shortcode and can be overridden attribute by attribute."
 msgstr "Ajoute un type de contenu « Logos » (titre, image, lien, ordre et une taxonomie « Groupe ») ainsi que le code court %s, affiché avec un carrousel Swiper chargé uniquement sur les pages qui en ont besoin. Chaque réglage ci-dessous est la valeur par défaut du code court et peut être remplacé attribut par attribut."
 
-#: includes/modules/class-wwb-module-spam-trap.php:44
-msgid "Adds a honeypot, a hidden nonce, a hidden field describing the user interactions (keystrokes, mouse moves, touches, clicks, scrolls and filling time) and a signature checking all of them to Contact Form 7 and to the login forms. It is not the best anti-spam ever, but it is a very good trap for naive robots and it does not annoy your visitors with a captcha."
-msgstr "Ajoute aux formulaires Contact Form 7 et de connexion un pot de miel, un nonce caché, un champ caché décrivant les interactions de l’internaute (frappes clavier, mouvements de souris, touchers, clics, défilements et temps de remplissage) et une signature qui vérifie l’ensemble. Ce n’est pas le meilleur anti-spam du monde, mais c’est un très bon piège pour les robots naïfs et cela n’impose aucun captcha à vos visiteurs."
-
-#: includes/modules/class-wwb-module-opcache.php:58
+#: includes/modules/class-wwb-module-opcache.php:81
 msgid "Administrators always see the button. Uncheck to hide it from editors."
 msgstr "Les administrateurs voient toujours le bouton. Décochez pour le masquer aux éditeurs."
 
-#: includes/modules/class-wwb-module-media.php:56
+#: includes/modules/class-wwb-module-media.php:82
 msgid "Administrators are always exempt so that you never lock yourself out of the media library."
 msgstr "Les administrateurs sont toujours exemptés, afin de ne jamais vous couper l’accès à la médiathèque."
 
-#: includes/modules/class-wwb-module-media.php:52
+#: includes/modules/class-wwb-module-media.php:78
 msgid "Administrators only"
 msgstr "Administrateurs uniquement"
 
-#: includes/class-wwb-settings.php:119
-msgid "All-in-one basics showcase website"
-msgstr "Tout-en-un des bases d’un site vitrine"
+#. Plugin Name of the plugin
+#: wp-website-basics.php
+#: includes/class-wwb-settings.php:52
+#: includes/class-wwb-settings.php:53
+#: includes/class-wwb-settings.php:202
+msgid "All-in-one basics"
+msgstr "Tout-en-un basiques"
 
-#: includes/modules/class-wwb-module-opcache.php:55
+#: includes/modules/class-wwb-module-opcache.php:78
 msgid "Allow editors"
 msgstr "Autoriser les éditeurs"
 
-#: includes/modules/class-wwb-module-opcache.php:61
+#: includes/modules/class-wwb-module-opcache.php:85
 msgid "Also flush the WordPress object cache"
 msgstr "Vider aussi le cache d’objets de WordPress"
 
-#: includes/modules/class-wwb-module-api.php:60
+#: includes/modules/class-wwb-module-api.php:92
 msgid "Always allowed namespaces"
 msgstr "Espaces de noms toujours autorisés"
 
-#: includes/modules/class-wwb-module-api.php:57
+#: includes/modules/class-wwb-module-api.php:87
 msgid "Anonymous requests receive a 401 error, except for the allowed namespaces below."
 msgstr "Les requêtes anonymes reçoivent une erreur 401, sauf pour les espaces de noms autorisés ci-dessous."
 
-#: includes/modules/class-wwb-module-logo-showcase.php:119
+#: includes/modules/class-wwb-module-logo-showcase.php:154
 msgid "Any registered WordPress image size: thumbnail, medium, large, full…"
 msgstr "Toute taille d’image enregistrée dans WordPress : thumbnail, medium, large, full…"
 
-#: includes/modules/class-wwb-module-media.php:74
+#: includes/modules/class-wwb-module-media.php:103
 msgid "Applies the same rule to /wp-json/wp/v2/media, used by the block editor and headless front-ends."
 msgstr "Applique la même règle à /wp-json/wp/v2/media, utilisée par l’éditeur de blocs et les front-ends découplés."
 
-#: includes/modules/class-wwb-module-smtp.php:142
+#: includes/modules/class-wwb-module-smtp.php:196
 msgid "Archive retention (days)"
 msgstr "Durée de conservation des archives (jours)"
 
-#: includes/modules/class-wwb-module-smtp.php:150
+#: includes/modules/class-wwb-module-smtp.php:206
 msgid "Archive the message body"
 msgstr "Archiver le corps du message"
 
-#: includes/modules/class-wwb-module-smtp.php:136
+#: includes/modules/class-wwb-module-smtp.php:188
 msgid "Archive the sent emails"
 msgstr "Archiver les e-mails envoyés"
 
-#: includes/modules/class-wwb-module-logo-showcase.php:85
+#: includes/modules/class-wwb-module-logo-showcase.php:118
 msgid "Arrows"
 msgstr "Flèches"
 
-#: includes/modules/class-wwb-module-media.php:98
+#: includes/modules/class-wwb-module-media.php:131
 msgid "Attachment pages (/?attachment_id=123) return a 404 for everybody but the owner and the exempt users. Visitors who are not logged in never see them."
 msgstr "Les pages de fichiers joints (/?attachment_id=123) renvoient une erreur 404 à tout le monde sauf au propriétaire et aux utilisateurs exemptés. Les visiteurs non connectés ne les voient jamais."
 
-#: includes/modules/class-wwb-module-smtp.php:98
+#: includes/modules/class-wwb-module-smtp.php:96
+#: includes/modules/class-wwb-module-smtp.php:144
 msgid "Authentication"
 msgstr "Authentification"
 
-#: includes/modules/class-wwb-module-logo-showcase.php:90
+#: includes/modules/class-wwb-module-logo-showcase.php:130
 msgid "Autoplay"
 msgstr "Défilement automatique"
 
-#: includes/modules/class-wwb-module-logo-showcase.php:95
+#: includes/modules/class-wwb-module-logo-showcase.php:137
 msgid "Autoplay interval (ms)"
 msgstr "Intervalle du défilement automatique (ms)"
 
-#: includes/modules/class-wwb-module-api.php:71
+#: includes/modules/class-wwb-module-api.php:111
 msgid "Block author URL scanning"
 msgstr "Bloquer le scan des URL d’auteur"
 
-#: includes/modules/class-wwb-module-api.php:66
+#: includes/modules/class-wwb-module-api.php:99
 msgid "Block the users REST route"
 msgstr "Bloquer la route REST des utilisateurs"
 
-#: includes/modules/class-wwb-module-logo-showcase.php:102
+#: includes/modules/class-wwb-module-logo-showcase.php:145
 msgid "Center mode"
 msgstr "Mode centré"
 
-#: includes/modules/class-wwb-module-spam-trap.php:86
-msgid "Check the nonce"
-msgstr "Vérifier le nonce"
-
-#: includes/modules/class-wwb-module-comments.php:54
+#: includes/modules/class-wwb-module-comments.php:78
 msgid "Clean the administration"
 msgstr "Nettoyer l’administration"
 
-#: includes/modules/class-wwb-module-opcache.php:109
+#: includes/modules/class-wwb-module-opcache.php:133
 msgid "Clear OPcache"
 msgstr "Vider l’OPcache"
 
-#: includes/modules/class-wwb-module-comments.php:65
+#: includes/modules/class-wwb-module-comments.php:91
 msgid "Close the comments REST endpoints"
 msgstr "Fermer les points d’entrée REST des commentaires"
 
@@ -167,11 +156,11 @@ msgstr "Fermer les points d’entrée REST des commentaires"
 msgid "Close the doors used by most automated attacks: XML-RPC, the anonymous REST API and the user enumeration endpoints."
 msgstr "Fermez les portes utilisées par la plupart des attaques automatisées : XML-RPC, l’API REST anonyme et les points d’entrée d’énumération des utilisateurs."
 
-#: includes/modules/class-wwb-module-api.php:63
+#: includes/modules/class-wwb-module-api.php:95
 msgid "Comma separated list of REST namespaces that stay public (for example: contact-form-7/v1, oembed/1.0, wc/store)."
 msgstr "Liste, séparée par des virgules, des espaces de noms REST qui restent publics (par exemple : contact-form-7/v1, oembed/1.0, wc/store)."
 
-#: includes/modules/class-wwb-module-media.php:62
+#: includes/modules/class-wwb-module-media.php:89
 msgid "Comma separated list of role slugs that also keep access to every media (for example: shop_manager, seo_manager)."
 msgstr "Liste, séparée par des virgules, des identifiants de rôles qui conservent eux aussi l’accès à tous les médias (par exemple : shop_manager, seo_manager)."
 
@@ -179,63 +168,59 @@ msgstr "Liste, séparée par des virgules, des identifiants de rôles qui conser
 msgid "Comments"
 msgstr "Commentaires"
 
-#: includes/modules/class-wwb-module-comments.php:51
+#: includes/modules/class-wwb-module-comments.php:74
 msgid "Comments already published are not displayed on the front end anymore."
 msgstr "Les commentaires déjà publiés ne sont plus affichés sur le site."
 
-#: includes/modules/class-wwb-module-email-encryption.php:92
+#: includes/modules/class-wwb-module-email-encryption.php:131
 msgid "Confirmation label"
 msgstr "Libellé de confirmation"
 
-#: includes/modules/class-wwb-module-email-encryption.php:87
+#: includes/modules/class-wwb-module-email-encryption.php:124
 msgid "Copy button label"
 msgstr "Libellé du bouton de copie"
 
-#: includes/modules/class-wwb-module-email-encryption.php:89
+#: includes/modules/class-wwb-module-email-encryption.php:126
 msgid "Copy"
 msgstr "Copier"
 
-#: includes/modules/class-wwb-module-email-encryption.php:94
+#: includes/modules/class-wwb-module-email-encryption.php:133
 msgid "Copied!"
 msgstr "Copié !"
 
-#: includes/modules/class-wwb-module-api.php:48
+#: includes/modules/class-wwb-module-api.php:77
 msgid "Disable XML-RPC"
 msgstr "Désactiver XML-RPC"
 
-#: includes/modules/class-wwb-module-api.php:83
+#: includes/modules/class-wwb-module-api.php:105
 msgid "Disable application passwords"
 msgstr "Désactiver les mots de passe d’application"
 
-#: includes/modules/class-wwb-module-comments.php:60
+#: includes/modules/class-wwb-module-comments.php:85
 msgid "Disable pingbacks and trackbacks"
 msgstr "Désactiver les pings et rétroliens"
 
-#: includes/modules/class-wwb-module-spam-trap.php:89
-msgid "Disable this option if your pages are cached for more than 24 hours, the nonce would be expired."
-msgstr "Désactivez cette option si vos pages sont mises en cache plus de 24 heures, le nonce serait expiré."
-
-#: includes/modules/class-wwb-module-api.php:51
+#: includes/modules/class-wwb-module-api.php:80
 msgid "Disable xmlrpc.php, used by brute force and pingback amplification attacks."
 msgstr "Désactive xmlrpc.php, utilisé par les attaques par force brute et par amplification de pingback."
 
-#: includes/modules/class-wwb-module-logo-showcase.php:80
+#: includes/modules/class-wwb-module-logo-showcase.php:124
 msgid "Dots"
 msgstr "Points"
 
-#: includes/modules/class-wwb-module-logo-showcase.php:199
+#: includes/modules/class-wwb-module-logo-showcase.php:240
 msgid "Edit logo"
 msgstr "Modifier le logo"
 
-#: includes/modules/class-wwb-module-media.php:80
+#: includes/modules/class-wwb-module-media.php:110
 msgid "Editing or deleting a media owned by somebody else is denied, even when its identifier is guessed. Keep this enabled: hiding media from a list is not a security measure on its own."
 msgstr "La modification ou la suppression d’un média appartenant à quelqu’un d’autre est refusée, même si son identifiant est deviné. Gardez cette option active : masquer des médias dans une liste n’est pas une mesure de sécurité en soi."
 
-#: includes/modules/class-wwb-module-media.php:53
+#: includes/modules/class-wwb-module-media.php:79
 msgid "Editors and administrators"
 msgstr "Éditeurs et administrateurs"
 
-#: includes/modules/class-wwb-module-smtp.php:302
+#: includes/modules/class-wwb-module-smtp.php:383
 msgid "Email"
 msgstr "E-mail"
 
@@ -243,47 +228,44 @@ msgstr "E-mail"
 msgid "Email encryption"
 msgstr "Chiffrement des e-mails"
 
-#: includes/modules/class-wwb-module-smtp.php:301
+#: includes/modules/class-wwb-module-smtp.php:382
+#: includes/modules/class-wwb-module-smtp.php:384
 msgid "Emails"
 msgstr "E-mails"
 
-#: includes/class-wwb-settings.php:141
+#: includes/class-wwb-settings.php:236
 msgid "Enable this feature"
 msgstr "Activer cette fonctionnalité"
-
-#: includes/modules/class-wwb-module-spam-trap.php:92
-msgid "Error message"
-msgstr "Message d’erreur"
 
 #: includes/modules/class-wwb-module-email-encryption.php:55
 msgid "Every email address found in the page is reversed and replaced by random katakana characters before the page is sent. Visitors get the address back through JavaScript, with a mailto link and a one click copy button, while harvesting robots only read Japanese noise."
 msgstr "Chaque adresse e-mail trouvée dans la page est inversée puis remplacée par des katakanas aléatoires avant l’envoi de la page. Les visiteurs récupèrent l’adresse grâce à JavaScript, avec un lien mailto et un bouton de copie en un clic, tandis que les robots collecteurs ne lisent que du bruit japonais."
 
-#: includes/modules/class-wwb-module-smtp.php:139
+#: includes/modules/class-wwb-module-smtp.php:191
 msgid "Every message is stored as a private \"Emails\" post, together with its sending status."
 msgstr "Chaque message est enregistré comme un contenu privé « E-mails », avec son statut d’envoi."
 
-#: includes/modules/class-wwb-module-email-encryption.php:100
+#: includes/modules/class-wwb-module-email-encryption.php:113
 msgid "Extra classes added to the restored mailto links."
 msgstr "Classes supplémentaires ajoutées aux liens mailto restaurés."
 
-#: includes/modules/class-wwb-module-media.php:68
+#: includes/modules/class-wwb-module-media.php:96
 msgid "Filters the list mode, the grid mode and the media modal used by the editor."
 msgstr "Filtre le mode liste, le mode grille et la fenêtre de sélection de médias de l’éditeur."
 
-#: includes/modules/class-wwb-module-media.php:83
+#: includes/modules/class-wwb-module-media.php:114
 msgid "Fix the media counters"
 msgstr "Corriger les compteurs de médias"
 
-#: includes/modules/class-wwb-module-smtp.php:130
+#: includes/modules/class-wwb-module-smtp.php:181
 msgid "Force the from address"
 msgstr "Forcer l’adresse d’expéditeur"
 
-#: includes/modules/class-wwb-module-smtp.php:120
+#: includes/modules/class-wwb-module-smtp.php:169
 msgid "From address"
 msgstr "Adresse de l’expéditeur"
 
-#: includes/modules/class-wwb-module-smtp.php:125
+#: includes/modules/class-wwb-module-smtp.php:175
 msgid "From name"
 msgstr "Nom de l’expéditeur"
 
@@ -291,59 +273,60 @@ msgstr "Nom de l’expéditeur"
 msgid "Give every user a private media library: authors only browse, edit and delete the files they uploaded themselves. Useful on multi author websites where the shared media library quickly becomes unusable."
 msgstr "Donne à chaque utilisateur une médiathèque privée : les auteurs ne parcourent, ne modifient et ne suppriment que les fichiers qu’ils ont eux-mêmes envoyés. Utile sur les sites à plusieurs rédacteurs, où la médiathèque partagée devient vite inutilisable."
 
-#: includes/modules/class-wwb-module-logo-showcase.php:222
+#: includes/modules/class-wwb-module-logo-showcase.php:263
 msgid "Group"
 msgstr "Groupe"
 
-#: includes/modules/class-wwb-module-logo-showcase.php:221
+#: includes/modules/class-wwb-module-logo-showcase.php:262
+#: includes/modules/class-wwb-module-logo-showcase.php:265
 msgid "Groups"
 msgstr "Groupes"
 
-#: includes/modules/class-wwb-module-comments.php:48
+#: includes/modules/class-wwb-module-comments.php:71
 msgid "Hide existing comments"
 msgstr "Masquer les commentaires existants"
 
-#: includes/modules/class-wwb-module-logo-showcase.php:122
+#: includes/modules/class-wwb-module-logo-showcase.php:166
 msgid "Hide the border"
 msgstr "Masquer la bordure"
 
-#: includes/modules/class-wwb-module-logo-showcase.php:327
+#: includes/modules/class-wwb-module-logo-showcase.php:368
 msgid "Image"
 msgstr "Image"
 
-#: includes/modules/class-wwb-module-logo-showcase.php:116
+#: includes/modules/class-wwb-module-logo-showcase.php:151
 msgid "Image size"
 msgstr "Taille de l’image"
 
-#: includes/modules/class-wwb-module-media.php:89
+#: includes/modules/class-wwb-module-media.php:121
 msgid "Include media attached to my content"
 msgstr "Inclure les médias attachés à mes contenus"
 
-#: includes/modules/class-wwb-module-spam-trap.php:158
+#: includes/modules/class-wwb-module-bot-filter.php:631
 msgid "Leave this field empty"
 msgstr "Laissez ce champ vide"
 
-#: includes/modules/class-wwb-module-logo-showcase.php:328
+#: includes/modules/class-wwb-module-logo-showcase.php:369
 msgid "Link"
 msgstr "Lien"
 
-#: includes/modules/class-wwb-module-email-encryption.php:97
+#: includes/modules/class-wwb-module-email-encryption.php:110
 msgid "Link CSS classes"
 msgstr "Classes CSS du lien"
 
-#: includes/modules/class-wwb-module-logo-showcase.php:107
+#: includes/modules/class-wwb-module-logo-showcase.php:173
 msgid "Link target"
 msgstr "Cible du lien"
 
-#: includes/modules/class-wwb-module-smtp.php:155
+#: includes/modules/class-wwb-module-smtp.php:212
 msgid "Log the SMTP dialog"
 msgstr "Journaliser le dialogue SMTP"
 
-#: includes/modules/class-wwb-module-logo-showcase.php:197
+#: includes/modules/class-wwb-module-logo-showcase.php:238
 msgid "Logo"
 msgstr "Logo"
 
-#: includes/modules/class-wwb-module-logo-showcase.php:257
+#: includes/modules/class-wwb-module-logo-showcase.php:298
 msgid "Logo link"
 msgstr "Lien du logo"
 
@@ -351,15 +334,17 @@ msgstr "Lien du logo"
 msgid "Logo showcase"
 msgstr "Vitrine de logos"
 
-#: includes/modules/class-wwb-module-logo-showcase.php:196
+#: includes/modules/class-wwb-module-logo-showcase.php:92
+#: includes/modules/class-wwb-module-logo-showcase.php:237
+#: includes/modules/class-wwb-module-logo-showcase.php:245
 msgid "Logos"
 msgstr "Logos"
 
-#: includes/modules/class-wwb-module-logo-showcase.php:135
+#: includes/modules/class-wwb-module-logo-showcase.php:109
 msgid "Logos per view"
 msgstr "Logos affichés"
 
-#: includes/modules/class-wwb-module-logo-showcase.php:128
+#: includes/modules/class-wwb-module-logo-showcase.php:158
 msgid "Maximum logo height (px)"
 msgstr "Hauteur maximale des logos (px)"
 
@@ -367,39 +352,36 @@ msgstr "Hauteur maximale des logos (px)"
 msgid "Media separation"
 msgstr "Séparation des médias"
 
-#: includes/modules/class-wwb-module-spam-trap.php:71
-msgid "Minimum filling time (seconds)"
-msgstr "Temps de remplissage minimum (secondes)"
-
-#: includes/modules/class-wwb-module-spam-trap.php:79
+#: includes/modules/class-wwb-module-bot-filter.php:167
 msgid "Minimum number of interactions"
 msgstr "Nombre minimum d’interactions"
 
-#: includes/modules/class-wwb-module-logo-showcase.php:200
+#: includes/modules/class-wwb-module-logo-showcase.php:241
 msgid "New logo"
 msgstr "Nouveau logo"
 
-#: includes/modules/class-wwb-module-smtp.php:305
+#: includes/modules/class-wwb-module-smtp.php:386
 msgid "No email archived"
 msgstr "Aucun e-mail archivé"
 
-#: includes/modules/class-wwb-module-logo-showcase.php:202
+#: includes/modules/class-wwb-module-logo-showcase.php:243
 msgid "No logo found"
 msgstr "Aucun logo trouvé"
 
-#: includes/modules/class-wwb-module-logo-showcase.php:203
+#: includes/modules/class-wwb-module-logo-showcase.php:244
 msgid "No logo found in the bin"
 msgstr "Aucun logo trouvé dans la corbeille"
 
-#: includes/modules/class-wwb-module-smtp.php:92
+#: includes/modules/class-wwb-module-smtp.php:137
+#: includes/modules/class-wwb-module-smtp.php:148
 msgid "None"
 msgstr "Aucune"
 
-#: includes/modules/class-wwb-module-api.php:218
+#: includes/modules/class-wwb-module-api.php:254
 msgid "Not found."
 msgstr "Introuvable."
 
-#: includes/modules/class-wwb-module-logo-showcase.php:140
+#: includes/modules/class-wwb-module-logo-showcase.php:114
 msgid "Number of logos displayed on desktop. Smaller screens automatically show fewer logos."
 msgstr "Nombre de logos affichés sur ordinateur. Les écrans plus petits en affichent automatiquement moins."
 
@@ -407,15 +389,15 @@ msgstr "Nombre de logos affichés sur ordinateur. Les écrans plus petits en aff
 msgid "OPcache"
 msgstr "OPcache"
 
-#: includes/modules/class-wwb-module-opcache.php:159
+#: includes/modules/class-wwb-module-opcache.php:183
 msgid "OPcache cleared."
 msgstr "OPcache vidé."
 
-#: includes/modules/class-wwb-module-opcache.php:160
+#: includes/modules/class-wwb-module-opcache.php:184
 msgid "OPcache could not be cleared."
 msgstr "L’OPcache n’a pas pu être vidé."
 
-#: includes/modules/class-wwb-module-opcache.php:161
+#: includes/modules/class-wwb-module-opcache.php:185
 msgid "OPcache is not enabled on this server."
 msgstr "L’OPcache n’est pas activé sur ce serveur."
 
@@ -423,199 +405,180 @@ msgstr "L’OPcache n’est pas activé sur ce serveur."
 msgid "One click and nobody will be able to comment anything: comments and pingbacks are closed everywhere, existing discussions are hidden and the comment screens are removed from the admin."
 msgstr "Un clic et plus personne ne pourra commenter quoi que ce soit : les commentaires et les pings sont fermés partout, les discussions existantes sont masquées et les écrans de commentaires disparaissent de l’administration."
 
-#: includes/modules/class-wwb-module-opcache.php:64
+#: includes/modules/class-wwb-module-opcache.php:88
 msgid "Only administrators flush the object cache, editors always stay limited to the OPcache."
 msgstr "Seuls les administrateurs vident le cache d’objets, les éditeurs restent toujours limités à l’OPcache."
 
-#: includes/modules/class-wwb-module-smtp.php:172
+#: includes/modules/class-wwb-module-smtp.php:229
 msgid "OpenSSL is not available on this server, the password would be stored in clear text in the database: define it with the WWB_SMTP_PASSWORD constant in wp-config.php instead."
 msgstr "OpenSSL n’est pas disponible sur ce serveur, le mot de passe serait stocké en clair dans la base de données : définissez-le plutôt avec la constante WWB_SMTP_PASSWORD dans wp-config.php."
 
-#: includes/modules/class-wwb-module-smtp.php:133
+#: includes/modules/class-wwb-module-smtp.php:184
 msgid "Override the sender chosen by the other plugins, which is often required by SMTP providers."
 msgstr "Remplace l’expéditeur choisi par les autres extensions, ce qui est souvent exigé par les fournisseurs SMTP."
 
-#: includes/modules/class-wwb-module-smtp.php:114
+#: includes/modules/class-wwb-module-smtp.php:162
 msgid "Password"
 msgstr "Mot de passe"
 
-#: includes/modules/class-wwb-module-email-encryption.php:76
+#: includes/modules/class-wwb-module-email-encryption.php:103
 msgid "Placeholder"
 msgstr "Texte de remplacement"
 
-#: includes/modules/class-wwb-module-smtp.php:81
+#: includes/modules/class-wwb-module-smtp.php:125
 msgid "Port"
 msgstr "Port"
 
-#: includes/modules/class-wwb-module-email-encryption.php:71
+#: includes/modules/class-wwb-module-email-encryption.php:97
 msgid "Post content, excerpts and widgets only"
 msgstr "Contenus, extraits et widgets uniquement"
 
-#: includes/modules/class-wwb-module-spam-trap.php:55
-msgid "Protect Contact Form 7 forms"
-msgstr "Protéger les formulaires Contact Form 7"
-
-#: includes/modules/class-wwb-module-media.php:95
+#: includes/modules/class-wwb-module-media.php:128
 msgid "Protect attachment pages"
 msgstr "Protéger les pages de fichiers joints"
 
-#: includes/modules/class-wwb-module-media.php:77
+#: includes/modules/class-wwb-module-media.php:107
 msgid "Protect other users media"
 msgstr "Protéger les médias des autres utilisateurs"
 
-#: includes/modules/class-wwb-module-spam-trap.php:60
-msgid "Protect the login form"
-msgstr "Protéger le formulaire de connexion"
-
-#: includes/modules/class-wwb-module-spam-trap.php:66
-msgid "Protect the registration and lost password forms"
-msgstr "Protéger les formulaires d’inscription et de mot de passe oublié"
-
-#: includes/modules/class-wwb-module-media.php:86
+#: includes/modules/class-wwb-module-media.php:117
 msgid "Recalculates the \"All / Images / Audio…\" counters of the media screen so that they match what the user really sees."
 msgstr "Recalcule les compteurs « Tous / Images / Audio… » de l’écran des médias pour qu’ils correspondent à ce que l’utilisateur voit réellement."
 
-#: includes/modules/class-wwb-module-smtp.php:448
+#: includes/modules/class-wwb-module-smtp.php:559
 msgid "Recipient"
 msgstr "Destinataire"
 
-#: includes/modules/class-wwb-module-api.php:77
+#: includes/modules/class-wwb-module-api.php:118
 msgid "Remove API traces from the head"
 msgstr "Retirer les traces d’API de l’en-tête"
 
-#: includes/modules/class-wwb-module-comments.php:57
+#: includes/modules/class-wwb-module-comments.php:81
 msgid "Remove the comments menu, the dashboard widget and the admin bar bubble."
 msgstr "Retire le menu des commentaires, le widget du tableau de bord et la bulle de la barre d’administration."
 
-#: includes/modules/class-wwb-module-comments.php:68
+#: includes/modules/class-wwb-module-comments.php:94
 msgid "Removes /wp-json/wp/v2/comments from the available routes."
 msgstr "Retire /wp-json/wp/v2/comments des routes disponibles."
 
-#: includes/modules/class-wwb-module-api.php:80
+#: includes/modules/class-wwb-module-api.php:121
 msgid "Removes the REST, RSD, WLW manifest and oEmbed discovery links."
 msgstr "Retire les liens de découverte REST, RSD, WLW manifest et oEmbed."
 
-#: includes/modules/class-wwb-module-api.php:74
+#: includes/modules/class-wwb-module-api.php:114
 msgid "Requests such as /?author=1 no longer reveal user login names."
 msgstr "Les requêtes du type /?author=1 ne révèlent plus les identifiants des comptes."
 
-#: includes/modules/class-wwb-module-opcache.php:111
+#: includes/modules/class-wwb-module-opcache.php:135
 msgid "Reset the PHP OPcache of this website"
 msgstr "Réinitialiser l’OPcache PHP de ce site"
 
-#: includes/modules/class-wwb-module-api.php:54
+#: includes/modules/class-wwb-module-api.php:84
 msgid "Restrict the REST API to logged in users"
 msgstr "Réserver l’API REST aux utilisateurs connectés"
 
-#: includes/modules/class-wwb-module-media.php:71
+#: includes/modules/class-wwb-module-media.php:100
 msgid "Restrict the media REST route"
 msgstr "Restreindre la route REST des médias"
 
-#: includes/modules/class-wwb-module-media.php:65
+#: includes/modules/class-wwb-module-media.php:93
 msgid "Restrict the media library"
 msgstr "Restreindre la médiathèque"
 
-#: includes/modules/class-wwb-module-spam-trap.php:63
-msgid "Robots posting directly to wp-login.php are rejected. JavaScript is required to log in when this option is active."
-msgstr "Les robots qui envoient directement des données à wp-login.php sont rejetés. JavaScript devient nécessaire pour se connecter lorsque cette option est active."
-
-#: includes/modules/class-wwb-module-smtp.php:56
+#: includes/modules/class-wwb-module-smtp.php:64
 msgid "SMTP"
 msgstr "SMTP"
 
-#: includes/modules/class-wwb-module-smtp.php:76
+#: includes/modules/class-wwb-module-smtp.php:119
 msgid "SMTP host"
 msgstr "Serveur SMTP"
 
-#: includes/modules/class-wwb-module-smtp.php:94
+#: includes/modules/class-wwb-module-smtp.php:139
 msgid "SSL/TLS"
 msgstr "SSL/TLS"
 
-#: includes/modules/class-wwb-module-smtp.php:93
+#: includes/modules/class-wwb-module-smtp.php:138
 msgid "STARTTLS"
 msgstr "STARTTLS"
 
-#: includes/modules/class-wwb-module-email-encryption.php:66
+#: includes/modules/class-wwb-module-email-encryption.php:92
 msgid "Scope"
 msgstr "Portée"
 
-#: includes/modules/class-wwb-module-smtp.php:304
+#: includes/modules/class-wwb-module-smtp.php:385
 msgid "Search emails"
 msgstr "Rechercher des e-mails"
 
-#: includes/modules/class-wwb-module-logo-showcase.php:201
+#: includes/modules/class-wwb-module-logo-showcase.php:242
 msgid "Search logos"
 msgstr "Rechercher des logos"
 
-#: includes/modules/class-wwb-module-smtp.php:88
+#: includes/modules/class-wwb-module-smtp.php:133
 msgid "Security"
 msgstr "Sécurité"
 
-#: includes/modules/class-wwb-module-smtp.php:438
+#: includes/modules/class-wwb-module-smtp.php:547
 msgid "Send a test email"
 msgstr "Envoyer un e-mail de test"
 
-#: includes/modules/class-wwb-module-smtp.php:65
+#: includes/modules/class-wwb-module-smtp.php:73
 msgid "Send the WordPress emails through your own SMTP server instead of the PHP mail() function, which improves deliverability, and optionally keep a copy of every message as a private post type."
 msgstr "Envoyez les e-mails de WordPress via votre propre serveur SMTP plutôt qu’avec la fonction PHP mail(), ce qui améliore la délivrabilité, et conservez au besoin une copie de chaque message dans un type de contenu privé."
 
-#: includes/modules/class-wwb-module-smtp.php:451
+#: includes/modules/class-wwb-module-smtp.php:562
 msgid "Send the test email"
 msgstr "Envoyer l’e-mail de test"
 
-#: includes/class-wwb-settings.php:61
+#: includes/class-wwb-settings.php:82
+#: includes/class-wwb-settings.php:164
 msgid "Settings"
 msgstr "Réglages"
 
-#: includes/modules/class-wwb-module-spam-trap.php:35
-msgid "Spam trap"
-msgstr "Piège à spam"
-
-#: includes/modules/class-wwb-module-smtp.php:169
+#: includes/modules/class-wwb-module-smtp.php:226
 msgid "Stored encrypted with your WordPress salts. Leave empty to keep the current password. It can also be defined with the WWB_SMTP_PASSWORD constant in wp-config.php."
 msgstr "Stocké chiffré avec les clés de sécurité de WordPress. Laissez vide pour conserver le mot de passe actuel. Il peut aussi être défini avec la constante WWB_SMTP_PASSWORD dans wp-config.php."
 
-#: includes/modules/class-wwb-module-logo-showcase.php:146
+#: includes/modules/class-wwb-module-logo-showcase.php:186
 msgid "Swiper is only loaded on the pages containing the shortcode."
 msgstr "Swiper n’est chargé que sur les pages contenant le code court."
 
-#: includes/modules/class-wwb-module-logo-showcase.php:143
+#: includes/modules/class-wwb-module-logo-showcase.php:183
 msgid "Swiper script URL"
 msgstr "URL du script Swiper"
 
-#: includes/modules/class-wwb-module-logo-showcase.php:149
+#: includes/modules/class-wwb-module-logo-showcase.php:190
 msgid "Swiper stylesheet URL"
 msgstr "URL de la feuille de styles Swiper"
 
-#: includes/modules/class-wwb-module-smtp.php:474
+#: includes/modules/class-wwb-module-smtp.php:586
 msgid "Test email from your website"
 msgstr "E-mail de test de votre site"
 
-#: includes/modules/class-wwb-module-smtp.php:440
+#: includes/modules/class-wwb-module-smtp.php:552
 msgid "Test email sent."
 msgstr "E-mail de test envoyé."
 
-#: includes/modules/class-wwb-module-email-encryption.php:79
+#: includes/modules/class-wwb-module-email-encryption.php:106
 msgid "Text displayed before JavaScript restores the address. Leave empty to display the katakana characters."
 msgstr "Texte affiché avant que JavaScript ne restaure l’adresse. Laissez vide pour afficher les katakanas."
 
-#: includes/modules/class-wwb-module-api.php:173
+#: includes/modules/class-wwb-module-api.php:209
 msgid "The REST API is restricted to authenticated users on this website."
 msgstr "L’API REST est réservée aux utilisateurs authentifiés sur ce site."
 
-#: includes/modules/class-wwb-module-smtp.php:442
+#: includes/modules/class-wwb-module-smtp.php:554
 msgid "The test email could not be sent, check your settings and your debug log."
 msgstr "L’e-mail de test n’a pas pu être envoyé, vérifiez vos réglages et votre journal de débogage."
 
-#: includes/modules/class-wwb-module-email-encryption.php:73
+#: includes/modules/class-wwb-module-email-encryption.php:99
 msgid "The whole page mode buffers the front end output and protects addresses printed by the theme too."
 msgstr "Le mode page entière met en tampon la sortie du site et protège aussi les adresses affichées par le thème."
 
-#: includes/modules/class-wwb-module-smtp.php:475
+#: includes/modules/class-wwb-module-smtp.php:587
 msgid "This test email confirms that your SMTP settings are working."
 msgstr "Cet e-mail de test confirme que vos réglages SMTP fonctionnent."
 
-#: includes/modules/class-wwb-module-logo-showcase.php:276
+#: includes/modules/class-wwb-module-logo-showcase.php:317
 msgid "URL"
 msgstr "URL"
 
@@ -623,50 +586,325 @@ msgstr "URL"
 msgid "Unsecure API"
 msgstr "API non sécurisées"
 
-#: includes/modules/class-wwb-module-logo-showcase.php:279
+#: includes/modules/class-wwb-module-logo-showcase.php:320
 msgid "Use the featured image for the logo and the \"Order\" attribute to sort the slides."
 msgstr "Utilisez l’image mise en avant pour le logo et l’attribut « Ordre » pour trier les diapositives."
 
-#: includes/modules/class-wwb-module-smtp.php:109
+#: includes/modules/class-wwb-module-smtp.php:156
 msgid "Username"
 msgstr "Identifiant"
 
-#: includes/modules/class-wwb-module-media.php:54
+#: includes/modules/class-wwb-module-media.php:80
 msgid "Users able to delete other users posts"
 msgstr "Utilisateurs pouvant supprimer les articles des autres"
 
-#: includes/modules/class-wwb-module-media.php:48
+#: includes/modules/class-wwb-module-media.php:74
 msgid "Users who keep the full library"
 msgstr "Utilisateurs qui conservent toute la médiathèque"
 
-#: includes/class-wwb-settings.php:44
-msgid "Website Basics"
-msgstr "Bases du site"
-
-#: includes/modules/class-wwb-module-logo-showcase.php:125
+#: includes/modules/class-wwb-module-logo-showcase.php:169
 msgid "When unchecked, a border is displayed around each logo."
 msgstr "Lorsque la case est décochée, une bordure est affichée autour de chaque logo."
 
-#: includes/modules/class-wwb-module-email-encryption.php:70
+#: includes/modules/class-wwb-module-email-encryption.php:96
 msgid "Whole page (recommended)"
 msgstr "Page entière (recommandé)"
 
-#: includes/modules/class-wwb-module-smtp.php:158
+#: includes/modules/class-wwb-module-smtp.php:215
 msgid "Writes the SMTP conversation in the WordPress debug log, useful to troubleshoot a connection."
 msgstr "Écrit la conversation SMTP dans le journal de débogage de WordPress, utile pour diagnostiquer une connexion."
 
-#: includes/class-wwb-settings.php:194
-msgid "Yes"
-msgstr "Oui"
-
-#: includes/modules/class-wwb-module-spam-trap.php:94
-msgid "Your submission looks automated. Please try again."
-msgstr "Votre envoi semble automatisé. Veuillez réessayer."
-
-#: includes/modules/class-wwb-module-opcache.php:123
+#: includes/modules/class-wwb-module-opcache.php:147
 msgid "You are not allowed to clear the OPcache."
 msgstr "Vous n’avez pas l’autorisation de vider l’OPcache."
 
-#: includes/modules/class-wwb-module-smtp.php:463
+#: includes/modules/class-wwb-module-smtp.php:575
 msgid "You are not allowed to send a test email."
 msgstr "Vous n’avez pas l’autorisation d’envoyer un e-mail de test."
+
+#. Plugin URI of the plugin
+#: wp-website-basics.php
+msgid "https://onlc.pro/wp-website-basics"
+msgstr ""
+
+#. Description of the plugin
+#: wp-website-basics.php
+msgid "Why should you install several plugins when you can install just one that do all you need? Captcha, email encryption, unsecure API and comments disabling, logo showcase, opcache clearing, smtp email sending, per-user media separation."
+msgstr ""
+
+#. Author of the plugin
+#: wp-website-basics.php
+msgid "OnlineCreation (Raphaël Renaudon)"
+msgstr ""
+
+#. Author URI of the plugin
+#: wp-website-basics.php
+msgid "https://onlc.pro"
+msgstr ""
+
+#: includes/class-wwb-settings.php:208
+msgid "Features"
+msgstr "Fonctionnalités"
+
+#: includes/class-wwb-settings.php:268
+msgid "Save changes"
+msgstr "Enregistrer les modifications"
+
+#: includes/class-wwb-settings.php:297
+msgid "On"
+msgstr "Actif"
+
+#: includes/class-wwb-settings.php:297
+msgid "Off"
+msgstr "Inactif"
+
+#: includes/modules/class-wwb-module-api.php:57
+msgid "XML-RPC"
+msgstr "XML-RPC"
+
+#: includes/modules/class-wwb-module-api.php:60
+msgid "REST API"
+msgstr "API REST"
+
+#: includes/modules/class-wwb-module-api.php:63
+msgid "User enumeration and traces"
+msgstr "Énumération des utilisateurs et traces"
+
+#: includes/modules/class-wwb-module-bot-filter.php:80
+msgid "Bot filter"
+msgstr "Filtre anti-robots"
+
+#: includes/modules/class-wwb-module-bot-filter.php:98
+msgid "Filters out the naive robots posting your forms, without a captcha. The browser counts how the form is used (numbers only, never what is typed) and signs that count with a single-use key checked by the server. Only when the signals are weak does a short accessible challenge appear: a slider, or a key to hold for keyboard and screen reader users."
+msgstr "Écarte les robots naïfs qui envoient vos formulaires, sans captcha. Le navigateur compte la façon dont le formulaire est utilisé (des nombres uniquement, jamais ce qui est saisi) et signe ce décompte avec une clé à usage unique vérifiée par le serveur. Ce n’est que lorsque les signaux sont faibles qu’un court défi accessible apparaît : un curseur à faire glisser, ou une touche à maintenir pour les personnes utilisant le clavier ou un lecteur d’écran."
+
+#: includes/modules/class-wwb-module-bot-filter.php:109
+msgid "Protected forms"
+msgstr "Formulaires protégés"
+
+#: includes/modules/class-wwb-module-bot-filter.php:110
+msgid "JavaScript is required to submit a protected form: robots posting directly to the form address are rejected."
+msgstr "JavaScript est nécessaire pour envoyer un formulaire protégé : les robots qui postent directement à l’adresse du formulaire sont rejetés."
+
+#: includes/modules/class-wwb-module-bot-filter.php:113
+msgid "Detection"
+msgstr "Détection"
+
+#: includes/modules/class-wwb-module-bot-filter.php:114
+msgid "Below these thresholds, the visitor is asked to complete the challenge. Visitors are never rejected for being too quick: only forged or replayed proofs and failed challenges are."
+msgstr "Sous ces seuils, le visiteur doit réussir le défi. Un visiteur n’est jamais rejeté parce qu’il est trop rapide : seuls les preuves falsifiées ou rejouées et les défis échoués le sont."
+
+#: includes/modules/class-wwb-module-bot-filter.php:117
+msgid "Messages"
+msgstr "Messages"
+
+#: includes/modules/class-wwb-module-bot-filter.php:131
+msgid "Contact Form 7 forms"
+msgstr "Formulaires Contact Form 7"
+
+#: includes/modules/class-wwb-module-bot-filter.php:134
+msgid "Every form displayed by Contact Form 7. A rejected submission is flagged as spam."
+msgstr "Tous les formulaires affichés par Contact Form 7. Un envoi rejeté est marqué comme spam."
+
+#: includes/modules/class-wwb-module-bot-filter.php:138
+msgid "Login form"
+msgstr "Formulaire de connexion"
+
+#: includes/modules/class-wwb-module-bot-filter.php:141
+msgid "The wp-login.php form. Application passwords, XML-RPC and the REST API are not affected."
+msgstr "Le formulaire de wp-login.php. Les mots de passe d’application, XML-RPC et l’API REST ne sont pas concernés."
+
+#: includes/modules/class-wwb-module-bot-filter.php:145
+msgid "Registration form"
+msgstr "Formulaire d’inscription"
+
+#: includes/modules/class-wwb-module-bot-filter.php:151
+msgid "Lost password form"
+msgstr "Formulaire de mot de passe oublié"
+
+#: includes/modules/class-wwb-module-bot-filter.php:157
+msgid "Minimum filling time"
+msgstr "Temps de remplissage minimal"
+
+#: includes/modules/class-wwb-module-bot-filter.php:159
+msgid "seconds"
+msgstr "secondes"
+
+#: includes/modules/class-wwb-module-bot-filter.php:163
+msgid "Time between the display of the form and its submission."
+msgstr "Temps entre l’affichage du formulaire et son envoi."
+
+#: includes/modules/class-wwb-module-bot-filter.php:172
+msgid "Clicks, touches, keystrokes, inputs, focus changes and pastes inside the form."
+msgstr "Clics, touchers, frappes, saisies, changements de champ et collages dans le formulaire."
+
+#: includes/modules/class-wwb-module-bot-filter.php:176
+msgid "Add a honeypot field"
+msgstr "Ajouter un champ pot de miel"
+
+#: includes/modules/class-wwb-module-bot-filter.php:179
+msgid "An invisible field that only robots fill in. A filled honeypot is always rejected."
+msgstr "Un champ invisible que seuls les robots remplissent. Un pot de miel rempli est toujours rejeté."
+
+#: includes/modules/class-wwb-module-bot-filter.php:183
+msgid "Rejection message"
+msgstr "Message de rejet"
+
+#: includes/modules/class-wwb-module-bot-filter.php:185
+msgid "Your submission looks automated. Please reload the page and try again."
+msgstr "Votre envoi semble automatisé. Rechargez la page et réessayez."
+
+#: includes/modules/class-wwb-module-bot-filter.php:186
+msgid "Displayed when the proof is missing, forged, replayed or expired, or when the challenge failed."
+msgstr "Affiché quand la preuve est absente, falsifiée, rejouée ou expirée, ou quand le défi a échoué."
+
+#: includes/modules/class-wwb-module-bot-filter.php:190
+msgid "Challenge message"
+msgstr "Message de défi"
+
+#: includes/modules/class-wwb-module-bot-filter.php:192
+msgid "Please complete the short verification, then submit the form again."
+msgstr "Merci de passer la courte vérification, puis d’envoyer à nouveau le formulaire."
+
+#: includes/modules/class-wwb-module-bot-filter.php:193
+msgid "Displayed when the server asks for the challenge. The challenge opens on the next submission."
+msgstr "Affiché quand le serveur exige le défi. Le défi s’ouvre au prochain envoi."
+
+#. translators: %s: current PHP version.
+#: includes/modules/class-wwb-module-bot-filter.php:219
+#, php-format
+msgid "The bot filter requires PHP 8.2 or later and this server runs PHP %s: it stays inactive, even when enabled."
+msgstr "Le filtre anti-robots nécessite PHP 8.2 ou plus récent et ce serveur utilise PHP %s : il reste inactif, même activé."
+
+#: includes/modules/class-wwb-module-bot-filter.php:236
+msgid "Contact Form 7 is not active: its forms will be protected as soon as it is."
+msgstr "Contact Form 7 n’est pas actif : ses formulaires seront protégés dès qu’il le sera."
+
+#: includes/modules/class-wwb-module-bot-filter.php:433
+msgid "Single-use keys storage: provided by the wwb_bot_filter_key_store filter."
+msgstr "Stockage des clés à usage unique : fourni par le filtre wwb_bot_filter_key_store."
+
+#: includes/modules/class-wwb-module-bot-filter.php:438
+msgid "Single-use keys storage: persistent object cache."
+msgstr "Stockage des clés à usage unique : cache objet persistant."
+
+#: includes/modules/class-wwb-module-bot-filter.php:441
+msgid "Single-use keys storage: APCu."
+msgstr "Stockage des clés à usage unique : APCu."
+
+#. translators: %s: directory path.
+#: includes/modules/class-wwb-module-bot-filter.php:446
+#, php-format
+msgid "Single-use keys storage: files in %s, expired keys are purged every day. A persistent object cache or APCu is faster."
+msgstr "Stockage des clés à usage unique : fichiers dans %s, les clés expirées sont purgées chaque jour. Un cache objet persistant ou APCu est plus rapide."
+
+#: includes/modules/class-wwb-module-comments.php:57
+#: includes/modules/class-wwb-module-opcache.php:64
+msgid "Options"
+msgstr "Options"
+
+#: includes/modules/class-wwb-module-email-encryption.php:75
+msgid "Encoding"
+msgstr "Encodage"
+
+#: includes/modules/class-wwb-module-email-encryption.php:78
+msgid "Link and copy button"
+msgstr "Lien et bouton de copie"
+
+#: includes/modules/class-wwb-module-logo-showcase.php:89
+msgid "Slider"
+msgstr "Carrousel"
+
+#: includes/modules/class-wwb-module-logo-showcase.php:95
+msgid "Swiper library"
+msgstr "Bibliothèque Swiper"
+
+#: includes/modules/class-wwb-module-media.php:57
+msgid "Who keeps the full library"
+msgstr "Qui garde toute la médiathèque"
+
+#: includes/modules/class-wwb-module-media.php:60
+msgid "What is restricted"
+msgstr "Ce qui est restreint"
+
+#: includes/modules/class-wwb-module-smtp.php:93
+msgid "Server"
+msgstr "Serveur"
+
+#: includes/modules/class-wwb-module-smtp.php:99
+msgid "Sender"
+msgstr "Expéditeur"
+
+#: includes/modules/class-wwb-module-smtp.php:102
+msgid "Archive"
+msgstr "Archives"
+
+#: includes/modules/class-wwb-module-smtp.php:105
+msgid "Troubleshooting"
+msgstr "Dépannage"
+
+#: includes/modules/class-wwb-module-smtp.php:300
+msgid "OpenSSL is not available on this server. Define the SMTP password with the WWB_SMTP_PASSWORD constant in wp-config.php instead."
+msgstr "OpenSSL n’est pas disponible sur ce serveur. Définissez plutôt le mot de passe SMTP avec la constante WWB_SMTP_PASSWORD dans wp-config.php."
+
+#: includes/modules/class-wwb-module-smtp.php:548
+msgid "Save your settings first: the test uses the saved configuration."
+msgstr "Enregistrez d’abord vos réglages : le test utilise la configuration enregistrée."
+
+#: includes/class-wwb-settings.php:203
+msgid "Every feature is independent and, apart from the updates, disabled by default: only turn on what your website needs."
+msgstr "Chaque fonctionnalité est indépendante et, hormis les mises à jour, désactivée par défaut : n’activez que ce dont votre site a besoin."
+
+#: includes/modules/class-wwb-module-updates.php:67
+msgid "Updates"
+msgstr "Mises à jour"
+
+#: includes/modules/class-wwb-module-updates.php:85
+msgid "New versions are published as releases of the plugin GitHub repository and appear in Dashboard → Updates like any other plugin, automatic updates included. This is the only feature enabled by default: disable it to stop looking for new versions."
+msgstr "Les nouvelles versions sont publiées comme releases du dépôt GitHub de l’extension et apparaissent dans Tableau de bord → Mises à jour comme pour toute autre extension, mises à jour automatiques comprises. C’est la seule fonctionnalité activée par défaut : désactivez-la pour ne plus chercher de nouvelles versions."
+
+#: includes/modules/class-wwb-module-updates.php:96
+msgid "Update channel"
+msgstr "Canal de mise à jour"
+
+#: includes/modules/class-wwb-module-updates.php:110
+msgid "Channel"
+msgstr "Canal"
+
+#: includes/modules/class-wwb-module-updates.php:114
+msgid "Stable: final versions only (recommended)"
+msgstr "Stable : versions finales uniquement (recommandé)"
+
+#: includes/modules/class-wwb-module-updates.php:115
+msgid "Beta: also the pre-release versions, to test them before everybody"
+msgstr "Bêta : aussi les préversions, pour les tester avant tout le monde"
+
+#: includes/modules/class-wwb-module-updates.php:117
+msgid "A beta version can contain bugs: only choose this channel on a test website."
+msgstr "Une version bêta peut contenir des bugs : ne choisissez ce canal que sur un site de test."
+
+#: includes/modules/class-wwb-module-updates.php:143
+msgid "Check now"
+msgstr "Vérifier maintenant"
+
+#. translators: %s: installed version.
+#: includes/modules/class-wwb-module-updates.php:151
+#, php-format
+msgid "Installed version: %s. The releases could not be read from GitHub, the next attempt is in 30 minutes."
+msgstr "Version installée : %s. Les releases n’ont pas pu être lues sur GitHub, nouvel essai dans 30 minutes."
+
+#. translators: 1: installed version, 2: available version, 3: updates screen URL.
+#: includes/modules/class-wwb-module-updates.php:164
+#, php-format
+msgid "Installed version: %1$s. Version %2$s is available in <a href=\"%3$s\">Dashboard → Updates</a>."
+msgstr "Version installée : %1$s. La version %2$s est disponible dans <a href=\"%3$s\">Tableau de bord → Mises à jour</a>."
+
+#. translators: %s: installed version.
+#: includes/modules/class-wwb-module-updates.php:178
+#, php-format
+msgid "Installed version: %s, up to date."
+msgstr "Version installée : %s, à jour."
+
+#: includes/modules/class-wwb-module-updates.php:392
+msgid "You are not allowed to update plugins."
+msgstr "Vous n’avez pas l’autorisation de mettre à jour les extensions."

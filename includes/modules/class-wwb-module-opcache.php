@@ -45,19 +45,43 @@ class WWB_Module_Opcache extends WWB_Module {
 	}
 
 	/**
+	 * Settings tab icon.
+	 *
+	 * @return string
+	 */
+	public function get_icon() {
+		return 'dashicons-performance';
+	}
+
+	/**
+	 * Settings sections.
+	 *
+	 * @return array
+	 */
+	public function get_sections() {
+		return array(
+			'options' => array(
+				'title' => __( 'Options', 'wp-website-basics' ),
+			),
+		);
+	}
+
+	/**
 	 * Settings fields.
 	 *
 	 * @return array
 	 */
 	public function get_fields() {
 		return array(
-			'allow_editors'    => array(
+			'allow_editors'      => array(
+				'section'     => 'options',
 				'label'       => __( 'Allow editors', 'wp-website-basics' ),
 				'type'        => 'checkbox',
 				'default'     => 1,
 				'description' => __( 'Administrators always see the button. Uncheck to hide it from editors.', 'wp-website-basics' ),
 			),
 			'flush_object_cache' => array(
+				'section'     => 'options',
 				'label'       => __( 'Also flush the WordPress object cache', 'wp-website-basics' ),
 				'type'        => 'checkbox',
 				'default'     => 0,

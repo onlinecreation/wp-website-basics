@@ -38,13 +38,39 @@ class WWB_Module_Media extends WWB_Module {
 	}
 
 	/**
+	 * Settings tab icon.
+	 *
+	 * @return string
+	 */
+	public function get_icon() {
+		return 'dashicons-admin-media';
+	}
+
+	/**
+	 * Settings sections.
+	 *
+	 * @return array
+	 */
+	public function get_sections() {
+		return array(
+			'who'  => array(
+				'title' => __( 'Who keeps the full library', 'wp-website-basics' ),
+			),
+			'what' => array(
+				'title' => __( 'What is restricted', 'wp-website-basics' ),
+			),
+		);
+	}
+
+	/**
 	 * Settings fields.
 	 *
 	 * @return array
 	 */
 	public function get_fields() {
 		return array(
-			'exempt_capability'  => array(
+			'exempt_capability' => array(
+				'section'     => 'who',
 				'label'       => __( 'Users who keep the full library', 'wp-website-basics' ),
 				'type'        => 'select',
 				'default'     => 'manage_options',
@@ -55,43 +81,50 @@ class WWB_Module_Media extends WWB_Module {
 				),
 				'description' => __( 'Administrators are always exempt so that you never lock yourself out of the media library.', 'wp-website-basics' ),
 			),
-			'exempt_roles'       => array(
+			'exempt_roles'      => array(
+				'section'     => 'who',
 				'label'       => __( 'Additional exempt roles', 'wp-website-basics' ),
 				'type'        => 'text',
 				'default'     => '',
 				'description' => __( 'Comma separated list of role slugs that also keep access to every media (for example: shop_manager, seo_manager).', 'wp-website-basics' ),
 			),
-			'restrict_library'   => array(
+			'restrict_library'  => array(
+				'section'     => 'what',
 				'label'       => __( 'Restrict the media library', 'wp-website-basics' ),
 				'type'        => 'checkbox',
 				'default'     => 1,
 				'description' => __( 'Filters the list mode, the grid mode and the media modal used by the editor.', 'wp-website-basics' ),
 			),
-			'restrict_rest'      => array(
+			'restrict_rest'     => array(
+				'section'     => 'what',
 				'label'       => __( 'Restrict the media REST route', 'wp-website-basics' ),
 				'type'        => 'checkbox',
 				'default'     => 1,
 				'description' => __( 'Applies the same rule to /wp-json/wp/v2/media, used by the block editor and headless front-ends.', 'wp-website-basics' ),
 			),
-			'restrict_caps'      => array(
+			'restrict_caps'     => array(
+				'section'     => 'what',
 				'label'       => __( 'Protect other users media', 'wp-website-basics' ),
 				'type'        => 'checkbox',
 				'default'     => 1,
 				'description' => __( 'Editing or deleting a media owned by somebody else is denied, even when its identifier is guessed. Keep this enabled: hiding media from a list is not a security measure on its own.', 'wp-website-basics' ),
 			),
-			'fix_counts'         => array(
+			'fix_counts'        => array(
+				'section'     => 'what',
 				'label'       => __( 'Fix the media counters', 'wp-website-basics' ),
 				'type'        => 'checkbox',
 				'default'     => 1,
 				'description' => __( 'Recalculates the "All / Images / Audio…" counters of the media screen so that they match what the user really sees.', 'wp-website-basics' ),
 			),
-			'include_attached'   => array(
+			'include_attached'  => array(
+				'section'     => 'what',
 				'label'       => __( 'Include media attached to my content', 'wp-website-basics' ),
 				'type'        => 'checkbox',
 				'default'     => 1,
 				'description' => __( 'A media uploaded by somebody else but attached to one of the user own posts stays visible, so that existing content keeps working.', 'wp-website-basics' ),
 			),
-			'protect_pages'      => array(
+			'protect_pages'     => array(
+				'section'     => 'what',
 				'label'       => __( 'Protect attachment pages', 'wp-website-basics' ),
 				'type'        => 'checkbox',
 				'default'     => 0,
